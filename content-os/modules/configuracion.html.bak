@@ -1,0 +1,2447 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración — Content OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../design-tokens.css">
+    <link rel="stylesheet" href="../design-system.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            font-family: var(--f-body);
+        }
+        
+        .container {
+            flex: 1;
+            height: auto;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .config-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .config-card-title {
+            font-family: var(--f-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border2);
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .config-card-title i {
+            color: var(--accent);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: var(--fs-sm);
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border2);
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text2);
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: var(--text);
+            font-weight: 600;
+            text-align: right;
+            word-break: break-all;
+        }
+
+        .badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        
+        .badge-success {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .badge-danger {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .field {
+            margin-bottom: 1rem;
+        }
+        
+        .field label {
+            display: block;
+            font-size: 11px;
+            color: var(--text2);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+        
+        .field input {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border2);
+            color: var(--text);
+            border-radius: var(--radius);
+            font-family: var(--f-body);
+            font-size: var(--fs-sm);
+        }
+        
+        .field input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            border: none;
+            font-family: var(--f-body);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #14262D;
+        }
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .status-box {
+            background: rgba(42, 191, 176, 0.06);
+            border-left: 3px solid var(--accent);
+            padding: 12px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: var(--fs-xs);
+            color: var(--text2);
+            line-height: 1.4;
+        }
+
+        /* Estilos del explorador de carpetas */
+        .folder-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border2);
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 13px;
+            color: var(--text);
+        }
+        .folder-item:last-child {
+            border-bottom: none;
+        }
+        .folder-item:hover {
+            background: var(--surface2);
+        }
+        .folder-item.restricted {
+            opacity: 0.65;
+        }
+        .folder-item.restricted:hover {
+            background: rgba(231, 76, 60, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <header class="vb-header">
+        <div class="vb-header-main">
+            <h1 class="vb-title">Configuración del <em>Sistema</em></h1>
+            <div class="vb-badges">
+                <span class="vb-badge"><i class="ti ti-settings"></i> Parámetros</span>
+                <span class="vb-badge"><i class="ti ti-cpu"></i> Motor de IA</span>
+                <span class="vb-badge"><i class="ti ti-folder"></i> Sandbox Assets</span>
+            </div>
+        </div>
+        <div class="vb-header-actions">
+        </div>
+    </header>
+
+    <div class="container fade-in" data-module="configuracion">
+        <div class="tabs" style="margin-bottom: 1.5rem; display: flex; gap: 1rem; border-bottom: 1px solid var(--border2);">
+            <button class="tab active" id="tab-system" style="padding: 0.75rem 0.5rem; font-weight: 600; cursor: pointer;"><i class="ti ti-settings"></i> Configuración de Sistema</button>
+            <button class="tab" id="tab-video-formats" style="padding: 0.75rem 0.5rem; font-weight: 600; cursor: pointer;"><i class="ti ti-video"></i> Formatos de Video</button>
+            <button class="tab" id="tab-topics" style="padding: 0.75rem 0.5rem; font-weight: 600; cursor: pointer;"><i class="ti ti-tags"></i> Temas Personalizables</button>
+            <button class="tab" id="tab-dropdowns" style="padding: 0.75rem 0.5rem; font-weight: 600; cursor: pointer;"><i class="ti ti-list-details"></i> Listas de Dropdowns</button>
+            <button class="tab" id="tab-activity" style="padding: 0.75rem 0.5rem; font-weight: 600; cursor: pointer;"><i class="ti ti-history"></i> Historial de Actividad</button>
+            <button class="tab" id="tab-user-profile" style="padding: 0.75rem 0.5rem; font-weight: 600; cursor: pointer;"><i class="ti ti-user"></i> Mi Perfil</button>
+        </div>
+
+        <div id="section-system">
+            <div class="config-grid">
+                <!-- TARJETA 1: SERVIDOR LOCAL Y DIRECCIONAMIENTO DE ASSETS -->
+                <div class="config-card">
+                    <h2 class="config-card-title"><i class="ti ti-device-laptop"></i> Servidor Local & Directorio</h2>
+                    <div class="status-box">
+                        <i class="ti ti-shield-lock" style="color:var(--accent); font-size: 14px;"></i>
+                        <strong>Seguridad Restringida:</strong> El re-escaneo y renombrado de archivos por parte del motor local está estrictamente limitado a la carpeta <code>assets/</code> de tu proyecto o sus subcarpetas, garantizando que el sistema no acceda a otras rutas privadas.
+                    </div>
+
+                    <div class="field" style="margin-bottom: 0.5rem;">
+                        <label>Ruta de la Carpeta de Assets</label>
+                        <div style="position:relative; display:flex; gap:8px;">
+                            <input type="text" id="assets-path-input" placeholder="Calculando..." readonly style="font-family:monospace; font-size:11px;">
+                            <button class="btn btn-outline" style="padding: 10px;" onclick="openFolderBrowser()" title="Explorar Carpetas"><i class="ti ti-folder"></i></button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <div class="info-row">
+                            <span class="info-label">Estado del Servidor:</span>
+                            <span class="info-value" id="server-status"><span class="badge badge-danger">Desconectado</span></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Fotos en Base de Datos:</span>
+                            <span class="info-value" id="count-images">0</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Logos Detectados:</span>
+                            <span class="info-value" id="count-logos">0</span>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; margin-top:5px;">
+                        <button class="btn btn-primary" style="flex:1;" onclick="saveAssetsDirectory()"><i class="ti ti-device-floppy"></i> Guardar Ruta</button>
+                        <button class="btn btn-outline" style="flex:1;" onclick="checkBackendConnection()"><i class="ti ti-refresh"></i> Verificar Conexión</button>
+                    </div>
+                </div>
+
+                <!-- TARJETA EXTRA: AJUSTES DE APARIENCIA -->
+                <div class="config-card">
+                    <h2 class="config-card-title"><i class="ti ti-palette"></i> Apariencia & Tema</h2>
+                    <div class="status-box" style="border-left-color: var(--accent);">
+                        <i class="ti ti-eye" style="color:var(--accent); font-size: 14px;"></i>
+                        <strong>Estilo Premium:</strong> Elige la visualización que prefieras para trabajar con mayor comodidad.
+                    </div>
+
+                    <div class="field" style="margin-bottom: 0.5rem;">
+                        <label>Tema del Sistema</label>
+                        <select id="theme-selector" style="width: 100%;">
+                            <option value="dark">Modo Oscuro (Predeterminado)</option>
+                            <option value="light">Modo Claro</option>
+                        </select>
+                    </div>
+                    
+                    <div style="font-size: 11.5px; color: var(--text3); line-height: 1.4; margin-top: 5px;">
+                        El tema se guardará en tu navegador y se sincronizará automáticamente en todas las pestañas y módulos abiertos.
+                    </div>
+                </div>
+
+                <!-- TARJETA 2: MOTOR DE IA MULTI-MODELO -->
+                <div class="config-card" style="grid-column: 1 / -1;">
+                    <h2 class="config-card-title"><i class="ti ti-cpu"></i> Motor de Inteligencia Artificial</h2>
+                    <div class="status-box" style="border-left-color: var(--accent);">
+                        <i class="ti ti-lock" style="color:var(--accent); font-size: 14px;"></i>
+                        <strong>Privacidad Garantizada:</strong> Todas tus API Keys se almacenan localmente en tu navegador (localStorage). Nunca se comparten con servidores externos.
+                    </div>
+
+                    <!-- Selector de Modelo Activo -->
+                    <div style="background:var(--bg2); border:1px solid var(--border2); border-radius:var(--r-sm); padding:14px; display:flex; flex-direction:column; gap:12px;">
+                        <div style="font-size:12px; font-weight:700; color:var(--text); text-transform:uppercase; letter-spacing:0.06em;">Modelo Activo por Defecto</div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <label id="model-card-flash" style="flex:1; min-width:140px; cursor:pointer; border:2px solid var(--accent); border-radius:var(--r-sm); padding:12px 14px; display:flex; align-items:center; gap:10px; transition:all 0.2s; background:rgba(42,191,176,0.06);">
+                                <input type="radio" name="active-model" value="gemini-flash" id="radio-flash" style="display:none;">
+                                <span style="font-size:20px;">⚡</span>
+                                <div>
+                                    <div style="font-size:13px; font-weight:600; color:var(--text);">Gemini 2.5 Flash</div>
+                                    <div style="font-size:11px; color:var(--text3);">Rápido y eficiente</div>
+                                </div>
+                            </label>
+                            <label id="model-card-pro" style="flex:1; min-width:140px; cursor:pointer; border:2px solid var(--border2); border-radius:var(--r-sm); padding:12px 14px; display:flex; align-items:center; gap:10px; transition:all 0.2s;">
+                                <input type="radio" name="active-model" value="gemini-pro" id="radio-pro" style="display:none;">
+                                <span style="font-size:20px;">🧠</span>
+                                <div>
+                                    <div style="font-size:13px; font-weight:600; color:var(--text);">Gemini 2.5 Pro</div>
+                                    <div style="font-size:11px; color:var(--text3);">Profundo y creativo</div>
+                                </div>
+                            </label>
+                            <label id="model-card-claude" style="flex:1; min-width:140px; cursor:pointer; border:2px solid var(--border2); border-radius:var(--r-sm); padding:12px 14px; display:flex; align-items:center; gap:10px; transition:all 0.2s;">
+                                <input type="radio" name="active-model" value="claude" id="radio-claude" style="display:none;">
+                                <span style="font-size:20px;">✦</span>
+                                <div>
+                                    <div style="font-size:13px; font-weight:600; color:var(--text);">Claude Sonnet</div>
+                                    <div style="font-size:11px; color:var(--text3);">Narrativo y profundo</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- API Keys Row -->
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:4px;">
+                        <!-- Gemini Flash Key -->
+                        <div style="background:var(--bg2); border:1px solid var(--border2); border-radius:var(--r-sm); padding:14px; display:flex; flex-direction:column; gap:10px;">
+                            <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--text);"><span>⚡</span>Gemini Flash <span style="font-size:10px; font-weight:500; color:var(--text3);">(Google AI Studio)</span></div>
+                            <div class="field" style="margin:0;">
+                                <div style="position:relative; display:flex; gap:8px;">
+                                    <input type="password" id="key-gemini-flash" placeholder="AIzaSy..." style="flex:1;">
+                                    <button class="btn btn-outline" style="padding: 10px; flex-shrink:0;" onclick="toggleVis('key-gemini-flash','eye-flash')" title="Mostrar/Ocultar"><i class="ti ti-eye" id="eye-flash"></i></button>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <button class="btn btn-primary" style="flex:1; font-size:12px; padding:7px 10px;" onclick="guardarClave('gemini-flash')"><i class="ti ti-device-floppy"></i> Guardar</button>
+                                <button class="btn btn-outline" style="flex:1; font-size:12px; padding:7px 10px;" onclick="probarClave('gemini-flash')" id="btn-test-flash"><i class="ti ti-flask"></i> Probar</button>
+                            </div>
+                        </div>
+                        <!-- Gemini Pro Key -->
+                        <div style="background:var(--bg2); border:1px solid var(--border2); border-radius:var(--r-sm); padding:14px; display:flex; flex-direction:column; gap:10px;">
+                            <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--text);"><span>🧠</span>Gemini Pro <span style="font-size:10px; font-weight:500; color:var(--text3);">(Google AI Studio)</span></div>
+                            <div class="field" style="margin:0;">
+                                <div style="position:relative; display:flex; gap:8px;">
+                                    <input type="password" id="key-gemini-pro" placeholder="AIzaSy..." style="flex:1;">
+                                    <button class="btn btn-outline" style="padding: 10px; flex-shrink:0;" onclick="toggleVis('key-gemini-pro','eye-pro')" title="Mostrar/Ocultar"><i class="ti ti-eye" id="eye-pro"></i></button>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <button class="btn btn-primary" style="flex:1; font-size:12px; padding:7px 10px;" onclick="guardarClave('gemini-pro')"><i class="ti ti-device-floppy"></i> Guardar</button>
+                                <button class="btn btn-outline" style="flex:1; font-size:12px; padding:7px 10px;" onclick="probarClave('gemini-pro')" id="btn-test-pro"><i class="ti ti-flask"></i> Probar</button>
+                            </div>
+                        </div>
+                        <!-- Claude Key -->
+                        <div style="background:var(--bg2); border:1px solid var(--border2); border-radius:var(--r-sm); padding:14px; display:flex; flex-direction:column; gap:10px;">
+                            <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--text);"><span>✦</span>Claude Sonnet <span style="font-size:10px; font-weight:500; color:var(--text3);">(Anthropic)</span></div>
+                            <div class="field" style="margin:0;">
+                                <div style="position:relative; display:flex; gap:8px;">
+                                    <input type="password" id="key-claude" placeholder="sk-ant-api03-..." style="flex:1;">
+                                    <button class="btn btn-outline" style="padding: 10px; flex-shrink:0;" onclick="toggleVis('key-claude','eye-claude')" title="Mostrar/Ocultar"><i class="ti ti-eye" id="eye-claude"></i></button>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <button class="btn btn-primary" style="flex:1; font-size:12px; padding:7px 10px;" onclick="guardarClave('claude')"><i class="ti ti-device-floppy"></i> Guardar</button>
+                                <button class="btn btn-outline" style="flex:1; font-size:12px; padding:7px 10px;" onclick="probarClave('claude')" id="btn-test-claude"><i class="ti ti-flask"></i> Probar</button>
+                            </div>
+                        </div>
+                        <!-- Instagram Scraper (Hybrid Setup) -->
+                        <div style="background:var(--bg2); border:1px solid var(--border2); border-radius:var(--r-sm); padding:14px; display:flex; flex-direction:column; gap:10px;">
+                            <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--text);"><span>📸</span>Instagram Scraper <span style="font-size:10px; font-weight:500; color:var(--text3);">(Spy System)</span></div>
+                            
+                            <div class="field" style="margin:0;">
+                                <label style="font-size:11px; color:var(--text2); margin-bottom:4px; display:block;">Método de Conexión</label>
+                                <select id="insta-method" onchange="toggleInstaFields()" style="width:100%; padding:8px; background:var(--bg); border:1px solid var(--border); border-radius:var(--r-xs); color:var(--text); outline:none;">
+                                    <option value="hikerapi">HikerAPI (Pago/Premium - Seguro, Rápido)</option>
+                                    <option value="session">Instagram Session Cookie (100% Gratis - Requiere Cuenta Señuelo)</option>
+                                </select>
+                            </div>
+
+                            <!-- HikerAPI Field -->
+                            <div id="field-hikerapi" class="field" style="margin:0;">
+                                <label style="font-size:11px; color:var(--text2); margin-bottom:4px; display:block;">HikerAPI Key</label>
+                                <div style="position:relative; display:flex; gap:8px;">
+                                    <input type="password" id="key-hikerapi" placeholder="Clave de HikerAPI..." style="flex:1;">
+                                    <button class="btn btn-outline" style="padding: 10px; flex-shrink:0;" onclick="toggleVis('key-hikerapi','eye-hiker')" title="Mostrar/Ocultar"><i class="ti ti-eye" id="eye-hiker"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Session Field -->
+                            <div id="field-session" class="field" style="margin:0; display:none;">
+                                <label style="font-size:11px; color:var(--text2); margin-bottom:4px; display:block;">Instagram Session ID (sessionid=...)</label>
+                                <div style="position:relative; display:flex; gap:8px;">
+                                    <input type="password" id="key-instagram-session" placeholder="sessionid=..." style="flex:1;">
+                                    <button class="btn btn-outline" style="padding: 10px; flex-shrink:0;" onclick="toggleVis('key-instagram-session','eye-insta')" title="Mostrar/Ocultar"><i class="ti ti-eye" id="eye-insta"></i></button>
+                                </div>
+                                <p style="font-size:10px; color:var(--text3); margin:4px 0 8px 0; line-height:1.3;">
+                                    ⚠️ <strong>Recomendación:</strong> Crea una cuenta de Instagram secundaria (señuelo). Inicia sesión en ella en tu navegador, obtén las cookies completas y pégalas aquí. Nunca uses tu cuenta personal.
+                                </p>
+                                <!-- Guía de Cookies -->
+                                <details style="background:rgba(255,193,7,0.05); border:1px dashed rgba(255,193,7,0.3); border-radius:var(--r-xs); padding:8px 10px; cursor:pointer; margin-top:4px;">
+                                    <summary style="font-size:11px; font-weight:600; color:#ffb703; list-style:none; display:flex; align-items:center; gap:6px; outline:none; user-select:none;">
+                                        <span>💡</span> ¿Cómo obtener tus Cookies de Instagram?
+                                    </summary>
+                                    <div style="font-size:10px; color:var(--text2); margin-top:8px; line-height:1.4; display:flex; flex-direction:column; gap:6px; cursor:default;" onclick="event.stopPropagation()">
+                                        <p>1. Inicia sesión en Instagram Web en tu navegador con una <strong>cuenta secundaria/señuelo</strong>.</p>
+                                        <p>2. Presiona <code>F12</code> (Chrome/Firefox) y ve a la pestaña <strong>Red (Network)</strong>.</p>
+                                        <p>3. Recarga la página y haz clic en cualquier petición (ej. <code>timeline/</code>, <code>graphql/</code> o que empiece por <code>username/</code>).</p>
+                                        <p>4. En la parte derecha, ve a <strong>Headers (Cabeceras)</strong> y baja hasta <strong>Request Headers (Cabeceras de Petición)</strong>.</p>
+                                        <p>5. Copia todo el valor del campo <strong><code>cookie:</code></strong> (debe empezar con algo como <code>mid=...</code> y contener <code>sessionid=...</code>) y pégalo arriba.</p>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <!-- Badge de estado — siempre visible, muestra qué hay guardado -->
+                            <div id="insta-saved-status" style="font-size:11.5px; padding:7px 10px; background:var(--bg); border:1px solid var(--border2); border-radius:var(--r-xs); line-height:1.4; margin-bottom:6px;">
+                                Sin configurar
+                            </div>
+
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button class="btn btn-primary" style="flex:1; font-size:12px; padding:7px 10px;" onclick="guardarClaveInstagram()"><i class="ti ti-device-floppy"></i> Guardar</button>
+                                <button class="btn btn-outline" style="flex:1; font-size:12px; padding:7px 10px;" onclick="probarClaveInstagram()" id="btn-test-insta-config"><i class="ti ti-flask"></i> Probar</button>
+                                <button class="btn btn-outline" style="flex:1; font-size:12px; padding:7px 10px; border-color:#f5a623; color:#f5a623;" onclick="debugInstagram()" id="btn-debug-insta"><i class="ti ti-bug"></i> Debug</button>
+                            </div>
+
+                            <!-- Panel de resultados de debug -->
+                            <div id="insta-debug-result" style="display:none; margin-top:8px; background:var(--bg); border:1px solid #f5a62366; border-radius:var(--r-xs); padding:10px; font-size:10.5px; font-family:monospace; line-height:1.6; max-height:320px; overflow-y:auto; white-space:pre-wrap; word-break:break-all;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 3: ESTADO E INDEXACIÓN DE FOTOS -->
+            <div class="config-card" style="margin-bottom: 2rem;">
+                <h2 class="config-card-title"><i class="ti ti-scan"></i> Indexación con IA & Biblioteca</h2>
+                <p style="font-size: 13px; color: var(--text2); line-height: 1.4; margin: 0;">
+                    Cuando añadas nuevas fotografías en formato <strong>JPG, PNG o WebP</strong> a la carpeta de imágenes, presiona el botón inferior. La Inteligencia Artificial analizará la composición de cada imagen, identificará los sujetos, el estado de iluminación y determinará qué zonas vacías tiene la foto (espacio seguro) para que al diseñar el carrusel se recomiende la imagen óptima automáticamente según la distribución del texto.
+                </p>
+                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border2); padding-top:15px; margin-top:5px; flex-wrap:wrap; gap:15px;">
+                    <div style="font-size:12px; color:var(--text3);" id="scan-status-text">
+                        Haz clic en escanear para buscar nuevas fotografías no analizadas.
+                    </div>
+                    <button class="btn btn-primary" onclick="rescanAssetsIa()" id="btn-scan-main" style="padding:10px 20px;">
+                        <i class="ti ti-wand"></i> Escanear e Indexar con Gemini
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE FORMATOS DE VIDEO -->
+        <div id="section-video-formats" style="display: none;">
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: start; margin-bottom: 2rem;">
+                <!-- Lista de Formatos -->
+                <div class="config-card">
+                    <h2 class="config-card-title"><i class="ti ti-video"></i> Formatos de Video Registrados</h2>
+                    <p style="font-size: 12.5px; color: var(--text2); line-height: 1.4; margin: 0;">
+                        Estos son los formatos disponibles en el Constructor de Reels. Los cambios se guardan directamente en Supabase y son compartidos en tiempo real.
+                    </p>
+                    
+                    <div id="formats-loading" style="text-align: center; padding: 2rem; color: var(--text2);">
+                        <i class="ti ti-loader ti-spin" style="font-size: 1.5rem; color: var(--accent);"></i>
+                        <p style="margin-top: 8px; font-size: 12px;">Cargando formatos de video...</p>
+                    </div>
+
+                    <div id="formats-list-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 10px;">
+                        <!-- Renderizado dinámicamente con JS -->
+                    </div>
+
+                    <div id="formats-empty" style="display: none; text-align: center; padding: 2rem; color: var(--text3); border: 1px dashed var(--border2); border-radius: var(--radius);">
+                        <i class="ti ti-mood-empty" style="font-size: 2rem; color: var(--text3); display: block; margin-bottom: 8px;"></i>
+                        Sin formatos de video creados. Añade uno a la derecha.
+                    </div>
+                </div>
+
+                <!-- Formulario Agregar/Editar Formato -->
+                <div class="config-card">
+                    <h2 class="config-card-title" id="form-format-title"><i class="ti ti-plus"></i> Registrar Formato</h2>
+                    <form id="format-form" onsubmit="event.preventDefault(); saveFormat();" style="display: flex; flex-direction: column; gap: 12px;">
+                        <input type="hidden" id="format-id" value="">
+                        
+                        <div class="field">
+                            <label>Nombre del Formato</label>
+                            <input type="text" id="format-name" placeholder="Ej: Talking head" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Descripción Corta</label>
+                            <input type="text" id="format-desc" placeholder="Ej: Explicación directa a la cámara" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Imagen de Fondo / Miniatura</label>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <input type="text" id="format-image-url" placeholder="URL remota o ruta de archivo local">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="file" id="format-file-input" accept="image/*" style="display: none;" onchange="handleFormatFileChange(this)">
+                                    <button type="button" class="btn btn-outline" style="flex: 1; font-size: 11px; padding: 8px;" onclick="document.getElementById('format-file-input').click()"><i class="ti ti-upload"></i> Subir Imagen Local</button>
+                                    <span id="format-file-name" style="font-size: 11px; color: var(--text3); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 140px;">Sin archivo seleccionado</span>
+                                </div>
+                            </div>
+                            <div id="format-preview-box" style="margin-top: 10px; display: none; height: 100px; border-radius: var(--radius); border: 1px solid var(--border2); overflow: hidden; position: relative;">
+                                <img id="format-preview-img" style="width: 100%; height: 100%; object-fit: cover;">
+                                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); display: flex; align-items: flex-end; padding: 8px;">
+                                    <span style="font-size: 10px; color: var(--text2);">Previsualización de fondo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px; margin-top: 8px;">
+                            <button type="button" class="btn btn-outline" id="btn-cancel-edit" style="display: none; flex: 1;" onclick="clearFormatForm()">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" id="btn-submit-format" style="flex: 2;"><i class="ti ti-device-floppy"></i> Guardar Formato</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE TEMAS PERSONALIZABLES -->
+        <div id="section-topics" style="display: none;">
+            <div class="config-grid">
+                <!-- Tarjeta de listado de temas -->
+                <div class="config-card" style="flex: 1.5;">
+                    <h2 class="config-card-title"><i class="ti ti-tags"></i> Temas Activos</h2>
+                    <p style="font-size: 13px; color: var(--text2); margin-top: -5px; margin-bottom: 10px;">
+                        Estos temas clasifican tus ideas, reels y carruseles en el Content-OS.
+                    </p>
+                    
+                    <div id="topics-loading" style="text-align: center; padding: 20px; color: var(--text3);">
+                        <i class="ti ti-loader ti-spin" style="font-size: 24px; margin-bottom: 8px;"></i>
+                        <div>Cargando temas...</div>
+                    </div>
+                    
+                    <div id="topics-empty" style="display: none; text-align: center; padding: 30px; color: var(--text3); border: 1px dashed var(--border2); border-radius: var(--r-sm);">
+                        <i class="ti ti-info-circle" style="font-size: 32px; margin-bottom: 8px; color: var(--border2);"></i>
+                        <div>No hay temas creados aún.</div>
+                    </div>
+
+                    <div id="topics-list-container" style="display: none; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; max-height: 400px; overflow-y: auto; padding-right: 4px;">
+                        <!-- Dinámico -->
+                    </div>
+                </div>
+
+                <!-- Tarjeta de agregar/editar tema -->
+                <div class="config-card" style="flex: 1;">
+                    <h2 class="config-card-title" id="topic-form-title"><i class="ti ti-plus"></i> Crear Nuevo Tema</h2>
+                    <form id="topic-form" onsubmit="event.preventDefault(); saveTopic();">
+                        <input type="hidden" id="topic-id" value="">
+                        
+                        <div class="field" style="margin-bottom: 1rem;">
+                            <label>Nombre del Tema</label>
+                            <input type="text" id="topic-name-input" required placeholder="ej: Manga Gástrica">
+                        </div>
+
+                        <div style="display: flex; gap: 10px; margin-top: 8px;">
+                            <button type="button" class="btn btn-outline" id="btn-cancel-topic-edit" style="display: none; flex: 1;" onclick="clearTopicForm()">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" id="btn-submit-topic" style="flex: 2;"><i class="ti ti-device-floppy"></i> Guardar Tema</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE LISTAS DE LOS DROPDOWNS -->
+        <div id="section-dropdowns" style="display: none;">
+            <div style="margin-bottom: 1.5rem;">
+                <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                    <i class="ti ti-list-details" style="color:var(--accent);"></i> Gestión de Listas de Dropdowns
+                </h2>
+                <p style="font-size: 12.5px; color: var(--text2); margin-top: 4px; line-height: 1.4;">
+                    Personaliza las opciones que aparecen en los menús desplegables del Depósito de Ideas y otros módulos. Los elementos que agregues aquí o mediante la opción <em>"Otro"</em> se sincronizarán automáticamente.
+                </p>
+            </div>
+
+            <div class="config-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+                <!-- TARJETA: PILARES -->
+                <div class="config-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h2 class="config-card-title" style="margin: 0;"><i class="ti ti-pillar"></i> Pilares de Contenido</h2>
+                        <button class="btn btn-outline" style="font-size: 11px; padding: 4px 8px;" onclick="resetDropdownList('pilar')"><i class="ti ti-rotate"></i> Por defecto</button>
+                    </div>
+                    <p style="font-size: 11.5px; color: var(--text3); margin-bottom: 12px;">Ejes estratégicos del contenido (ej: Educación, Mitos, Autoridad humana).</p>
+                    
+                    <div id="dropdown-items-pilar" style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 80px; align-content: flex-start; padding: 10px; background: var(--bg); border: 1px solid var(--border2); border-radius: var(--radius); margin-bottom: 12px;">
+                        <!-- Se llena con JS -->
+                    </div>
+
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="input-new-pilar" placeholder="Nuevo pilar..." style="flex: 1;" onkeydown="if(event.key==='Enter'){addDropdownItem('pilar')}">
+                        <button class="btn btn-primary" onclick="addDropdownItem('pilar')" style="padding: 7px 12px; font-size: 12px;"><i class="ti ti-plus"></i> Agregar</button>
+                    </div>
+                </div>
+
+                <!-- TARJETA: FORMATOS -->
+                <div class="config-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h2 class="config-card-title" style="margin: 0;"><i class="ti ti-layout-grid"></i> Formatos de Idea</h2>
+                        <button class="btn btn-outline" style="font-size: 11px; padding: 4px 8px;" onclick="resetDropdownList('formato')"><i class="ti ti-rotate"></i> Por defecto</button>
+                    </div>
+                    <p style="font-size: 11.5px; color: var(--text3); margin-bottom: 12px;">Tipo de pieza visual o audiovisual a producir (ej: Reel, Carrusel, Historia).</p>
+                    
+                    <div id="dropdown-items-formato" style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 80px; align-content: flex-start; padding: 10px; background: var(--bg); border: 1px solid var(--border2); border-radius: var(--radius); margin-bottom: 12px;">
+                        <!-- Se llena con JS -->
+                    </div>
+
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="input-new-formato" placeholder="Nuevo formato..." style="flex: 1;" onkeydown="if(event.key==='Enter'){addDropdownItem('formato')}">
+                        <button class="btn btn-primary" onclick="addDropdownItem('formato')" style="padding: 7px 12px; font-size: 12px;"><i class="ti ti-plus"></i> Agregar</button>
+                    </div>
+                </div>
+
+                <!-- TARJETA: TEMAS -->
+                <div class="config-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h2 class="config-card-title" style="margin: 0;"><i class="ti ti-tags"></i> Temas de Contenido</h2>
+                        <button class="btn btn-outline" style="font-size: 11px; padding: 4px 8px;" onclick="resetDropdownList('tema')"><i class="ti ti-rotate"></i> Por defecto</button>
+                    </div>
+                    <p style="font-size: 11.5px; color: var(--text3); margin-bottom: 12px;">Áreas médicas o tópicos tratados (ej: Bariátrica, Hernia, Reflujo).</p>
+                    
+                    <div id="dropdown-items-tema" style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 80px; align-content: flex-start; padding: 10px; background: var(--bg); border: 1px solid var(--border2); border-radius: var(--radius); margin-bottom: 12px;">
+                        <!-- Se llena con JS -->
+                    </div>
+
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="input-new-tema" placeholder="Nuevo tema..." style="flex: 1;" onkeydown="if(event.key==='Enter'){addDropdownItem('tema')}">
+                        <button class="btn btn-primary" onclick="addDropdownItem('tema')" style="padding: 7px 12px; font-size: 12px;"><i class="ti ti-plus"></i> Agregar</button>
+                    </div>
+                </div>
+
+                <!-- TARJETA: PRIORIDAD -->
+                <div class="config-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h2 class="config-card-title" style="margin: 0;"><i class="ti ti-flag"></i> Niveles de Prioridad</h2>
+                        <button class="btn btn-outline" style="font-size: 11px; padding: 4px 8px;" onclick="resetDropdownList('prioridad')"><i class="ti ti-rotate"></i> Por defecto</button>
+                    </div>
+                    <p style="font-size: 11.5px; color: var(--text3); margin-bottom: 12px;">Urgencia para clasificar cada idea (ej: Alta, Media, Baja).</p>
+                    <div id="dropdown-items-prioridad" style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 80px; align-content: flex-start; padding: 10px; background: var(--bg); border: 1px solid var(--border2); border-radius: var(--radius); margin-bottom: 12px;"></div>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="input-new-prioridad" placeholder="Nueva prioridad..." style="flex: 1;" onkeydown="if(event.key==='Enter'){addDropdownItem('prioridad')}">
+                        <button class="btn btn-primary" onclick="addDropdownItem('prioridad')" style="padding: 7px 12px; font-size: 12px;"><i class="ti ti-plus"></i> Agregar</button>
+                    </div>
+                </div>
+
+                <!-- TARJETA: ETIQUETAS -->
+                <div class="config-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h2 class="config-card-title" style="margin: 0;"><i class="ti ti-bookmark"></i> Etiquetas (Tags)</h2>
+                        <button class="btn btn-outline" style="font-size: 11px; padding: 4px 8px;" onclick="resetDropdownList('etiquetas')"><i class="ti ti-rotate"></i> Por defecto</button>
+                    </div>
+                    <p style="font-size: 11.5px; color: var(--text3); margin-bottom: 12px;">Palabras clave para agrupar y filtrar ideas rápidamente.</p>
+                    <div id="dropdown-items-etiquetas" style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 80px; align-content: flex-start; padding: 10px; background: var(--bg); border: 1px solid var(--border2); border-radius: var(--radius); margin-bottom: 12px;"></div>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="input-new-etiquetas" placeholder="Nueva etiqueta..." style="flex: 1;" onkeydown="if(event.key==='Enter'){addDropdownItem('etiquetas')}">
+                        <button class="btn btn-primary" onclick="addDropdownItem('etiquetas')" style="padding: 7px 12px; font-size: 12px;"><i class="ti ti-plus"></i> Agregar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- SECCIÓN DE HISTORIAL DE ACTIVIDAD -->
+        <div id="section-activity" style="display: none;">
+            <div class="config-card" style="width: 100%; max-width: 100%; margin-bottom: 2rem;">
+                <h2 class="config-card-title"><i class="ti ti-history"></i> Registro de Actividad del Sistema</h2>
+                <p style="font-size: 13px; color: var(--text2); margin-top: -5px; margin-bottom: 10px;">
+                    Listado en tiempo real de las últimas 100 acciones realizadas por los colaboradores de la plataforma. Esta sección es de solo lectura.
+                </p>
+                
+                <!-- Filtros -->
+                <div style="display: flex; gap: 12px; margin-bottom: 1rem; align-items: flex-end; flex-wrap: wrap; background: var(--bg2); padding: 12px; border-radius: var(--r-sm); border: 1px solid var(--border2);">
+                    <div class="field" style="margin: 0; flex: 1; min-width: 200px;">
+                        <label style="font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase;">Buscar por Colaborador</label>
+                        <input type="text" id="log-search-user" placeholder="Nombre o correo..." style="padding: 8px 10px; font-size: 12px; background: var(--bg);">
+                    </div>
+                    <div class="field" style="margin: 0; width: 220px;">
+                        <label style="font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase;">Filtrar por Acción</label>
+                        <select id="log-filter-action" style="padding: 8px 10px; font-size: 12px; background: var(--bg);">
+                            <option value="">Todas las acciones</option>
+                            <option value="Inicio de Sesión">Inicio de Sesión</option>
+                            <option value="Cierre de Sesión">Cierre de Sesión</option>
+                            <option value="Registro de Cuenta">Registro de Cuenta</option>
+                            <option value="Creación">Creación</option>
+                            <option value="Edición">Edición</option>
+                            <option value="Eliminación">Eliminación</option>
+                            <option value="Aprobación">Aprobación</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-refresh-logs" style="padding: 9px 15px; font-size: 12px;"><i class="ti ti-refresh"></i> Actualizar Logs</button>
+                </div>
+
+                <div id="logs-loading" style="text-align: center; padding: 2rem; color: var(--text2);">
+                    <i class="ti ti-loader ti-spin" style="font-size: 2rem; color: var(--accent);"></i>
+                    <p style="margin-top: 8px; font-size: 13px;">Cargando registro de actividad...</p>
+                </div>
+
+                <!-- Tabla de Logs -->
+                <div id="logs-table-container" style="display: none; overflow-x: auto; border: 1px solid var(--border2); border-radius: var(--r-sm); background: var(--bg);">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                        <thead>
+                            <tr style="background: var(--surface2); border-bottom: 1px solid var(--border2); color: var(--text2);">
+                                <th style="padding: 10px 12px; font-weight: 600; width: 160px;">Fecha y Hora</th>
+                                <th style="padding: 10px 12px; font-weight: 600; width: 220px;">Colaborador</th>
+                                <th style="padding: 10px 12px; font-weight: 600; width: 180px;">Acción</th>
+                                <th style="padding: 10px 12px; font-weight: 600;">Detalles</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-table-body">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="logs-empty" style="display: none; text-align: center; padding: 3rem; color: var(--text2);">
+                    <i class="ti ti-history" style="font-size: 2.5rem; color: var(--text3); margin-bottom: 10px; display: block;"></i>
+                    <p style="margin: 0; font-size: 13px;">No se encontraron registros que coincidan con los filtros.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE PERFIL DE USUARIO -->
+        <div id="section-user-profile" style="display: none;">
+            <div class="config-grid">
+                <!-- Tarjeta 1: Información Personal y Fotografía de Perfil -->
+                <div class="config-card">
+                    <h2 class="config-card-title"><i class="ti ti-user-circle"></i> Mi Perfil de Usuario</h2>
+                    <p style="font-size: 12px; color: var(--text2); margin-top: -6px; margin-bottom: 16px;">
+                        Gestiona tus datos personales y tu fotografía de perfil en el Content-OS.
+                    </p>
+
+                    <!-- Avatar Uploader -->
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding: 14px; background: var(--surface2); border-radius: var(--radius); border: 1px solid var(--border2);">
+                        <div id="user-profile-avatar-preview" style="width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: #14262D; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; overflow: hidden; border: 2px solid var(--accent); flex-shrink: 0;">
+                            U
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px; flex: 1;">
+                            <span style="font-size: 11px; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: 0.05em;">Foto de Perfil</span>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <input type="file" id="user-avatar-file-input" accept="image/*" style="display: none;">
+                                <button type="button" class="btn btn-primary" id="btn-upload-avatar-trigger" style="font-size: 11px; padding: 6px 12px;">
+                                    <i class="ti ti-upload"></i> Subir Foto
+                                </button>
+                                <button type="button" class="btn btn-outline" id="btn-remove-avatar-trigger" style="font-size: 11px; padding: 6px 12px;">
+                                    <i class="ti ti-trash"></i> Quitar Foto
+                                </button>
+                            </div>
+                            <span style="font-size: 10px; color: var(--text3);">JPG, PNG o WEBP. Se redimensiona automáticamente.</span>
+                        </div>
+                    </div>
+
+                    <form id="user-profile-form" style="display: flex; flex-direction: column; gap: 12px;">
+                        <div class="field">
+                            <label>Nombre Completo *</label>
+                            <input type="text" id="user-profile-name" required placeholder="ej: Camilo Andrés Pérez">
+                        </div>
+
+                        <div class="field">
+                            <label>Correo Electrónico (Solo Lectura)</label>
+                            <input type="email" id="user-profile-email" readonly style="opacity: 0.7; cursor: not-allowed;">
+                        </div>
+
+                        <div class="field">
+                            <label>Cargo / Rol en el Sistema</label>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <input type="text" id="user-profile-role" readonly style="opacity: 0.7; cursor: not-allowed; flex: 1;">
+                                <span id="user-profile-scope-badge" class="badge" style="background: rgba(42, 191, 176, 0.15); color: var(--accent); border: 1px solid var(--accent); padding: 6px 10px; font-size: 11px; font-weight: 700; border-radius: 6px; white-space: nowrap;">
+                                    Content OS
+                                </span>
+                            </div>
+                        </div>
+
+                        <div id="user-profile-msg" style="display: none; padding: 10px; border-radius: var(--radius); font-size: 12px; margin-top: 4px;"></div>
+
+                        <button type="submit" class="btn btn-primary" id="btn-save-user-profile" style="margin-top: 8px; width: 100%;">
+                            <i class="ti ti-device-floppy"></i> Guardar Cambios de Perfil
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tarjeta 2: Seguridad & Contraseña -->
+                <div class="config-card">
+                    <h2 class="config-card-title"><i class="ti ti-lock"></i> Seguridad & Contraseña</h2>
+                    <p style="font-size: 12px; color: var(--text2); margin-top: -6px; margin-bottom: 16px;">
+                        Actualiza tu clave de acceso personal en cualquier momento.
+                    </p>
+
+                    <form id="user-password-form" style="display: flex; flex-direction: column; gap: 12px;">
+                        <div class="field">
+                            <label>Nueva Contraseña *</label>
+                            <div style="position: relative;">
+                                <input type="password" id="user-new-password" required placeholder="Mínimo 8 caracteres" minlength="8" style="padding-right: 36px;">
+                                <button type="button" id="btn-toggle-pass-1" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--text3); cursor: pointer; padding: 4px;">
+                                    <i class="ti ti-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>Confirmar Nueva Contraseña *</label>
+                            <div style="position: relative;">
+                                <input type="password" id="user-confirm-password" required placeholder="Repite la contraseña" minlength="8" style="padding-right: 36px;">
+                                <button type="button" id="btn-toggle-pass-2" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--text3); cursor: pointer; padding: 4px;">
+                                    <i class="ti ti-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="user-password-msg" style="display: none; padding: 10px; border-radius: var(--radius); font-size: 12px; margin-top: 4px;"></div>
+
+                        <button type="submit" class="btn btn-outline" id="btn-update-password" style="margin-top: 8px; width: 100%; border-color: var(--accent); color: var(--accent);">
+                            <i class="ti ti-key"></i> Actualizar Contraseña
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EXPLORADOR DE CARPETAS -->
+    <div id="folder-modal" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); backdrop-filter:blur(4px); z-index:1000; align-items:center; justify-content:center; padding: 20px;">
+        <div class="modal-content" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--r); width:100%; max-width:600px; padding:1.5rem; display:flex; flex-direction:column; gap:1.25rem; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border2); padding-bottom:12px;">
+                <h3 style="font-family:var(--f-display); font-size:1.2rem; font-weight:600; color:var(--text); margin:0; display:flex; align-items:center; gap:8px;">
+                    <i class="ti ti-folder-open" style="color:var(--accent);"></i> Seleccionar Carpeta
+                </h3>
+                <button onclick="closeFolderBrowser()" style="background:transparent; border:none; color:var(--text2); cursor:pointer; font-size:1.25rem; display:flex; align-items:center; justify-content:center; margin-left:auto;"><i class="ti ti-x"></i></button>
+            </div>
+            
+            <div style="font-size:12.5px; color:var(--text2); line-height:1.4;">
+                Navega por las carpetas de tu proyecto. El permiso de escaneo e indexación está restringido estrictamente a la carpeta <code style="color:var(--accent);">assets</code> y sus subcarpetas.
+            </div>
+
+            <!-- RUTA ACTUAL -->
+            <div style="background:var(--bg); border:1px solid var(--border2); padding:10px; border-radius:var(--radius); font-family:monospace; font-size:11px; color:var(--text); display:flex; align-items:center; gap:6px; word-break:break-all;">
+                <i class="ti ti-folder" style="color:var(--text3);"></i> <span id="modal-current-path">/</span>
+            </div>
+
+            <!-- CONTENIDO DE CARPETAS -->
+            <div id="modal-folder-list" style="max-height:280px; overflow-y:auto; border:1px solid var(--border2); border-radius:var(--radius); background:var(--bg); display:flex; flex-direction:column;">
+                <!-- Rellenado por JS -->
+            </div>
+
+            <!-- BOTONES -->
+            <div style="display:flex; gap:12px; justify-content:flex-end; border-top:1px solid var(--border2); padding-top:15px; margin-top:5px;">
+                <button class="btn btn-outline" onclick="closeFolderBrowser()">Cancelar</button>
+                <button class="btn btn-primary" onclick="selectCurrentFolder()" id="btn-confirm-folder"><i class="ti ti-check"></i> Seleccionar Carpeta</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase } from '../supabase-client.js';
+        import { requireAuth } from '../auth-guard.js';
+
+        // SEGURIDAD: exige sesión verificada por Supabase Auth. Este módulo maneja
+        // claves de API y configuración sensible.
+        const activeUser = await requireAuth();
+
+        // SEGURIDAD: se eliminó la clave de Gemini hardcodeada que vivía aquí
+        // (quedaba expuesta en el código público del sitio).
+        let modalSelectedPath = "";
+        let modalSelectedPathCompatible = false;
+        let allLogs = [];
+
+
+        // Escuchar el cambio de tema del shell
+        window.addEventListener('message', (e) => {
+            if (e.data && e.data.type === 'THEME_CHANGE') {
+                document.body.classList.toggle('light', e.data.payload === 'light');
+                const themeSelector = document.getElementById('theme-selector');
+                if (themeSelector) {
+                    themeSelector.value = e.data.payload;
+                }
+            }
+        });
+        window.parent.postMessage({ type: 'IFRAME_READY' }, '*');
+
+        // Definida aquí (antes del DOMContentLoaded) para que esté disponible cuando se llama durante el init
+        window.toggleInstaFields = () => {
+            const methodEl = document.getElementById('insta-method');
+            if (!methodEl) return;
+            const method = methodEl.value;
+            const hikerField = document.getElementById('field-hikerapi');
+            const sessionField = document.getElementById('field-session');
+            if (hikerField) hikerField.style.display = method === 'hikerapi' ? 'block' : 'none';
+            if (sessionField) sessionField.style.display = method === 'session' ? 'block' : 'none';
+        };
+
+        // Cargar claves e información al iniciar
+        // El script está al fondo del <body> → DOMContentLoaded ya ocurrió → llamar directo
+        function initConfig() {
+            document.getElementById('key-gemini-flash').value = localStorage.getItem('ai_key_gemini_flash') || localStorage.getItem('gemini_api_key') || '';
+            document.getElementById('key-gemini-pro').value   = localStorage.getItem('ai_key_gemini_pro')   || localStorage.getItem('gemini_api_key') || '';
+            document.getElementById('key-claude').value       = localStorage.getItem('ai_key_claude')        || '';
+            document.getElementById('key-hikerapi').value     = localStorage.getItem('hikerapi_key') || '';
+            document.getElementById('key-instagram-session').value = localStorage.getItem('instagram_session_id') || '';
+
+            const activeMethod = localStorage.getItem('instagram_method') || 'hikerapi';
+            document.getElementById('insta-method').value = activeMethod;
+            window.toggleInstaFields();
+            updateInstaStatus();
+
+            // Cargar modelo activo
+            const activeModel = localStorage.getItem('ai_active_model') || 'gemini-flash';
+            const radioEl = document.getElementById(`radio-${activeModel === 'gemini-flash' ? 'flash' : activeModel === 'gemini-pro' ? 'pro' : 'claude'}`);
+            if (radioEl) radioEl.checked = true;
+            actualizarTarjetasModelo(activeModel);
+
+            // Cargar tema activo en el select
+            const cachedTheme = localStorage.getItem('theme_preference') || 'dark';
+            const themeSelector = document.getElementById('theme-selector');
+            if (themeSelector) {
+                themeSelector.value = cachedTheme;
+                document.body.classList.toggle('light', cachedTheme === 'light');
+                themeSelector.addEventListener('change', (e) => {
+                    window.parent.postMessage({ type: 'THEME_UPDATE', payload: e.target.value }, '*');
+                });
+            }
+
+            // Escuchar cambios en los radios
+            document.querySelectorAll('input[name="active-model"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    localStorage.setItem('ai_active_model', radio.value);
+                    actualizarTarjetasModelo(radio.value);
+                    showModelToast(radio.value);
+                    window.parent.postMessage({ type: 'API_CONFIG_UPDATE' }, '*');
+                });
+            });
+
+            checkBackendConnection();
+        }
+
+        // Iluminar la tarjeta del modelo activo
+        function actualizarTarjetasModelo(model) {
+            const cards = { 'gemini-flash': 'model-card-flash', 'gemini-pro': 'model-card-pro', 'claude': 'model-card-claude' };
+            Object.entries(cards).forEach(([key, id]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (key === model) {
+                    el.style.border = '2px solid var(--accent)';
+                    el.style.background = 'rgba(42,191,176,0.08)';
+                } else {
+                    el.style.border = '2px solid var(--border2)';
+                    el.style.background = 'transparent';
+                }
+            });
+        }
+
+        function showModelToast(model) {
+            const names = { 'gemini-flash': 'Gemini Flash', 'gemini-pro': 'Gemini Pro', 'claude': 'Claude Sonnet' };
+            alert(`Modelo activo cambiado a: ${names[model] || model}`);
+        }
+
+        // ── MULTI-MODEL KEY MANAGEMENT ──
+        window.toggleVis = (inputId, iconId) => {
+            const input = document.getElementById(inputId);
+            const icon  = document.getElementById(iconId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) icon.className = 'ti ti-eye-off';
+            } else {
+                input.type = 'password';
+                if (icon) icon.className = 'ti ti-eye';
+            }
+        };
+        // Alias retrocompatible
+        window.toggleKeyVisibility = () => window.toggleVis('key-gemini-flash', 'eye-flash');
+
+        window.guardarClave = (model) => {
+            const idMap   = { 'gemini-flash': 'key-gemini-flash', 'gemini-pro': 'key-gemini-pro', 'claude': 'key-claude', 'hikerapi': 'key-hikerapi' };
+            const lsMap   = { 'gemini-flash': 'ai_key_gemini_flash', 'gemini-pro': 'ai_key_gemini_pro', 'claude': 'ai_key_claude', 'hikerapi': 'hikerapi_key' };
+            const nameMap = { 'gemini-flash': 'Gemini Flash', 'gemini-pro': 'Gemini Pro', 'claude': 'Claude Sonnet', 'hikerapi': 'HikerAPI Key' };
+            const keyVal  = document.getElementById(idMap[model])?.value.trim();
+            if (!keyVal) { alert('Por favor introduce una clave válida.'); return; }
+            localStorage.setItem(lsMap[model], keyVal);
+            // Retrocompatibilidad: Flash y Pro también actualizan gemini_api_key para el indexador
+            if (model !== 'claude' && model !== 'hikerapi') localStorage.setItem('gemini_api_key', keyVal);
+            window.parent.postMessage({ type: 'API_CONFIG_UPDATE' }, '*');
+            alert(`Clave de ${nameMap[model]} guardada correctamente.`);
+        };
+        // Alias retrocompatible
+        window.saveApiKey = () => window.guardarClave('gemini-flash');
+
+        window.probarClave = async (model) => {
+            const idMap   = { 'gemini-flash': 'key-gemini-flash', 'gemini-pro': 'key-gemini-pro', 'claude': 'key-claude', 'hikerapi': 'key-hikerapi' };
+            const btnMap  = { 'gemini-flash': 'btn-test-flash', 'gemini-pro': 'btn-test-pro', 'claude': 'btn-test-claude', 'hikerapi': 'btn-test-hiker' };
+            const nameMap = { 'gemini-flash': 'Gemini Flash', 'gemini-pro': 'Gemini Pro', 'claude': 'Claude Sonnet', 'hikerapi': 'HikerAPI Key' };
+            const keyVal  = document.getElementById(idMap[model])?.value.trim();
+            const btn     = document.getElementById(btnMap[model]);
+            if (!keyVal) { alert('Primero guarda una clave válida.'); return; }
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="ti ti-loader ti-spin"></i> Probando...';
+            btn.disabled = true;
+            try {
+                if (model === 'hikerapi') {
+                    const res = await fetch('/api/scrape-instagram', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'test', hikerapiKey: keyVal })
+                    });
+                    const resData = await res.json();
+                    if (res.ok && resData.success) {
+                        alert('¡Conexión con HikerAPI exitosa! ✅ (Clave y cuota válidas)');
+                    } else {
+                        alert(`Error de HikerAPI: ${resData.error || 'Respuesta no válida'}`);
+                    }
+                } else if (model === 'claude') {
+                    const res = await fetch('/api/proxy-claude', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ apiKey: keyVal, promptText: 'Di OK' })
+                    });
+                    if (res.ok) {
+                        alert('¡Conexión con Claude Sonnet exitosa! ✅');
+                    } else {
+                        const err = await res.json();
+                        alert(`Error Claude (HTTP ${res.status}): ` + (err.error?.message || err.error?.type || JSON.stringify(err)));
+                    }
+                } else {
+                    const candidates = model === 'gemini-pro' 
+                        ? ['gemini-2.5-pro', 'gemini-1.5-pro-latest', 'gemini-1.5-pro'] 
+                        : ['gemini-2.5-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-flash'];
+                    
+                    let res = null;
+                    let lastError = null;
+                    let successModel = '';
+                    
+                    for (const modelName of candidates) {
+                        const versions = ['v1', 'v1beta'];
+                        for (const apiVer of versions) {
+                            try {
+                                const url = `https://generativelanguage.googleapis.com/${apiVer}/models/${modelName}:generateContent?key={keyVal}`.replace('{keyVal}', keyVal);
+                                const testRes = await fetch(url, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ contents: [{ parts: [{ text: 'Di OK' }] }] })
+                                });
+                                
+                                if (testRes.status === 404) {
+                                    lastError = testRes;
+                                    continue;
+                                }
+                                
+                                if (testRes.status === 429) {
+                                    const errClone = testRes.clone();
+                                    try {
+                                        const errJson = await errClone.json();
+                                        const errMsg = errJson.error?.message || '';
+                                        if (errMsg.includes('limit: 0') || errMsg.includes('free_tier_requests, limit: 0')) {
+                                            lastError = testRes;
+                                            continue;
+                                        }
+                                    } catch (e) {}
+                                }
+                                
+                                res = testRes;
+                                successModel = `${modelName} (${apiVer})`;
+                                break;
+                            } catch (err) {
+                                lastError = err;
+                            }
+                        }
+                        if (res) break;
+                    }
+                    
+                    if (res && res.ok) {
+                        alert(`¡Conexión con ${nameMap[model]} exitosa! ✅\nModelo enlazado: ${successModel}`);
+                    } else if (res) {
+                        const err = await res.json();
+                        alert(`Error ${nameMap[model]} (HTTP ${res.status}): ` + (err.error?.message || JSON.stringify(err)));
+                    } else {
+                        alert(`Error ${nameMap[model]}: El servidor retornó error 404 para todos los modelos candidatos de Google AI Studio.`);
+                    }
+                }
+            } catch (e) {
+                alert('Fallo de conexión: ' + e.message);
+            } finally {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }
+        };
+        // Alias retrocompatible
+        window.testApiKey = () => window.probarClave('gemini-flash');
+
+        // (toggleInstaFields ya está definida antes del DOMContentLoaded)
+
+        // Muestra un badge de estado persistente para que el usuario siempre sepa qué hay guardado
+        function updateInstaStatus() {
+            const method = localStorage.getItem('instagram_method') || 'hikerapi';
+            const hikerKey = localStorage.getItem('hikerapi_key') || '';
+            const sessionId = localStorage.getItem('instagram_session_id') || '';
+            const statusEl = document.getElementById('insta-saved-status');
+            if (!statusEl) return;
+
+            if (method === 'session' && sessionId) {
+                const preview = sessionId.slice(0, 18) + '...';
+                statusEl.innerHTML = `<span style="color:#2abfb0; font-weight:600;">✅ Activo: Cookie de Sesión</span> <span style="opacity:.6; font-size:10px; font-family:monospace;">${preview}</span>`;
+                statusEl.style.display = 'block';
+            } else if (method === 'hikerapi' && hikerKey) {
+                statusEl.innerHTML = `<span style="color:#2abfb0; font-weight:600;">✅ Activo: HikerAPI</span> <span style="opacity:.6; font-size:10px; font-family:monospace;">${hikerKey.slice(0,12)}...</span>`;
+                statusEl.style.display = 'block';
+            } else if (sessionId) {
+                // Hay cookie guardada pero el método dice hikerapi (inconsistencia)
+                const preview = sessionId.slice(0, 18) + '...';
+                statusEl.innerHTML = `<span style="color:#f5a623; font-weight:600;">⚠️ Cookie guardada pero método = HikerAPI.</span> Cambia el selector a "Session Cookie" y guarda.`;
+                statusEl.style.display = 'block';
+            } else {
+                statusEl.innerHTML = `<span style="color:var(--text3);">Sin configurar</span>`;
+                statusEl.style.display = 'block';
+            }
+        }
+
+        window.guardarClaveInstagram = async () => {
+            const method = document.getElementById('insta-method').value;
+            localStorage.setItem('instagram_method', method);
+            
+            const hikerKey = document.getElementById('key-hikerapi').value.trim();
+            const sessionVal = document.getElementById('key-instagram-session').value.trim();
+            
+            localStorage.setItem('hikerapi_key', hikerKey);
+            localStorage.setItem('instagram_session_id', sessionVal);
+            
+            window.parent.postMessage({ type: 'API_CONFIG_UPDATE' }, '*');
+            updateInstaStatus(); // Actualizar badge de estado inmediatamente
+            
+            // Toast visual en lugar de alert bloqueante
+            const btn = document.querySelector('[onclick="guardarClaveInstagram()"]');
+            if (btn) {
+                const orig = btn.innerHTML;
+                btn.innerHTML = '<i class="ti ti-check"></i> ¡Guardado!';
+                btn.style.background = '#2abfb0';
+                setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 2000);
+            }
+        };
+
+
+        window.probarClaveInstagram = async () => {
+            const method = document.getElementById('insta-method').value;
+            const btn = document.getElementById('btn-test-insta-config');
+            const originalHTML = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="ti ti-loader ti-spin"></i> Probando...';
+            btn.disabled = true;
+            
+            try {
+                let payload = { action: 'test' };
+                if (method === 'hikerapi') {
+                    const keyVal = document.getElementById('key-hikerapi').value.trim();
+                    if (!keyVal) { alert('Introduce tu clave HikerAPI Key antes de probar.'); return; }
+                    payload.hikerapiKey = keyVal;
+                } else {
+                    const sessionCookie = document.getElementById('key-instagram-session').value.trim();
+                    if (!sessionCookie) { alert('Introduce tu Instagram Session ID antes de probar.'); return; }
+                    payload.session = sessionCookie;
+                }
+                
+                const res = await fetch('/api/scrape-instagram', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const resData = await res.json();
+                if (res.ok && resData.success) {
+                    alert('¡Conexión de Instagram exitosa! ✅ Funcionando correctamente.');
+                } else {
+                    alert(`Error de Conexión: ${resData.error || 'Respuesta no válida'}`);
+                }
+            } catch (e) {
+                alert('Fallo de conexión: ' + e.message);
+            } finally {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }
+        };
+
+        window.checkBackendConnection = async () => {
+            const statusBadge = document.getElementById('server-status');
+            const pathInput = document.getElementById('assets-path-input');
+            const imgCount = document.getElementById('count-images');
+            const logoCount = document.getElementById('count-logos');
+            
+            try {
+                // Primero obtenemos la configuración de directorios
+                const configRes = await fetch('/api/config');
+                if (!configRes.ok) throw new Error("Offline");
+                const configData = await configRes.json();
+                
+                pathInput.value = configData.assets_dir;
+                
+                // Luego listamos los assets cargados desde esa ruta
+                const res = await fetch('/api/assets');
+                if (!res.ok) throw new Error("Offline");
+                const data = await res.json();
+                
+                statusBadge.innerHTML = '<span class="badge badge-success">Conectado</span>';
+                imgCount.textContent = data.images ? data.images.length : 0;
+                logoCount.textContent = data.logos ? data.logos.length : 0;
+            } catch (e) {
+                statusBadge.innerHTML = '<span class="badge badge-danger">Desconectado</span>';
+                pathInput.value = "Servidor API local no detectado";
+                imgCount.textContent = "0";
+                logoCount.textContent = "0";
+            }
+        };
+
+        // Explorador de Carpetas Modal
+        window.openFolderBrowser = async () => {
+            const modal = document.getElementById('folder-modal');
+            modal.style.display = 'flex';
+            
+            // Cargar directorios desde la raíz del proyecto
+            await navigateFolder("");
+        };
+
+        window.closeFolderBrowser = () => {
+            const modal = document.getElementById('folder-modal');
+            modal.style.display = 'none';
+        };
+
+        window.navigateFolder = async (path) => {
+            const listContainer = document.getElementById('modal-folder-list');
+            const pathSpan = document.getElementById('modal-current-path');
+            
+            listContainer.innerHTML = '<div style="padding:20px; text-align:center; color:var(--text3);"><i class="ti ti-loader ti-spin" style="font-size:20px;"></i> Cargando carpetas...</div>';
+            
+            try {
+                const res = await fetch('/api/list-folders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ dir: path })
+                });
+                
+                if (!res.ok) throw new Error("Fallo al listar carpetas");
+                const data = await res.json();
+                
+                pathSpan.textContent = data.current_dir;
+                modalSelectedPath = data.current_dir;
+                
+                // Comprobamos si la carpeta actual es compatible o descendiente directa de assets
+                // En el backend, validate_assets_path devuelve true si la carpeta actual está dentro del sandbox de assets.
+                // Sin embargo, para poder seleccionarla, comprobaremos si la carpeta actual es assets o subcarpeta de esta.
+                // Haremos una llamada de control sencilla o usaremos la estructura.
+                // En nuestro explorador virtual, permitiremos navegar por todo el proyecto pero solo 'assets/' o hijos serán seleccionables.
+                // Vamos a ver si el backend nos marca si la carpeta actual es compatible:
+                // Para saber si la actual es compatible, podemos mirar si el path contiene "assets" (con separadores apropiados)
+                // O hacer que la comprobación la realice el botón de confirmación.
+                
+                const isCurrentCompatible = data.current_dir.replace(/\\/g, '/').endsWith('/assets') || data.current_dir.replace(/\\/g, '/').includes('/assets/');
+                modalSelectedPathCompatible = isCurrentCompatible;
+                
+                const confirmBtn = document.getElementById('btn-confirm-folder');
+                if (isCurrentCompatible) {
+                    confirmBtn.disabled = false;
+                    confirmBtn.style.opacity = "1";
+                    confirmBtn.style.cursor = "pointer";
+                } else {
+                    confirmBtn.disabled = true;
+                    confirmBtn.style.opacity = "0.5";
+                    confirmBtn.style.cursor = "not-allowed";
+                }
+
+                listContainer.innerHTML = "";
+                
+                // Botón para subir de nivel si no estamos en la raíz del proyecto
+                if (data.parent_dir) {
+                    const upItem = document.createElement('div');
+                    upItem.className = 'folder-item';
+                    upItem.innerHTML = `
+                        <i class="ti ti-arrow-back-up" style="color:var(--text3); font-size:16px;"></i>
+                        <span style="flex:1; font-style:italic;">Subir un nivel (..)</span>
+                    `;
+                    upItem.onclick = () => navigateFolder(data.parent_dir);
+                    listContainer.appendChild(upItem);
+                }
+                
+                if (data.folders.length === 0) {
+                    const emptyItem = document.createElement('div');
+                    emptyItem.style.padding = '15px';
+                    emptyItem.style.textAlign = 'center';
+                    emptyItem.style.color = 'var(--text3)';
+                    emptyItem.style.fontSize = '12px';
+                    emptyItem.textContent = "No hay subcarpetas en este directorio.";
+                    listContainer.appendChild(emptyItem);
+                } else {
+                    data.folders.forEach(folder => {
+                        const item = document.createElement('div');
+                        // Si la carpeta de destino o sus hijos están dentro de assets:
+                        const isCompatible = folder.is_assets_compatible;
+                        item.className = `folder-item ${isCompatible ? 'allowed' : 'restricted'}`;
+                        item.innerHTML = `
+                            <i class="ti ${isCompatible ? 'ti-folder-check' : 'ti-folder'}" style="color:${isCompatible ? 'var(--accent)' : 'var(--text3)'}; font-size:16px;"></i>
+                            <span style="flex:1; font-weight:500;">${folder.name}</span>
+                            ${isCompatible ? '<span style="font-size:10px; color:var(--accent); background:rgba(42,191,176,0.1); padding:2px 6px; border-radius:4px;">Permitida</span>' : '<span style="font-size:10px; color:var(--text3); background:rgba(255,255,255,0.05); padding:2px 6px; border-radius:4px;">Bloqueada</span>'}
+                        `;
+                        item.onclick = () => navigateFolder(folder.path);
+                        listContainer.appendChild(item);
+                    });
+                }
+            } catch (e) {
+                listContainer.innerHTML = `<div style="padding:20px; text-align:center; color:#e74c3c;"><i class="ti ti-alert-triangle"></i> Error al cargar carpetas: ${e.message}</div>`;
+            }
+        };
+
+        window.selectCurrentFolder = async () => {
+            if (!modalSelectedPathCompatible) {
+                alert("Acceso denegado: Por seguridad, solo se permite seleccionar la carpeta 'assets' o subcarpetas de ella.");
+                return;
+            }
+            document.getElementById('assets-path-input').value = modalSelectedPath;
+            closeFolderBrowser();
+            await saveAssetsDirectory();
+        };
+
+        window.saveAssetsDirectory = async () => {
+            const pathVal = document.getElementById('assets-path-input').value.trim();
+            if (!pathVal || pathVal.startsWith("Servidor API")) {
+                alert("Por favor selecciona una ruta de carpeta válida primero.");
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/save-config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ assets_dir: pathVal })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || "Fallo en el servidor");
+                }
+                
+                alert("¡Directorio de assets guardado y configurado con éxito!");
+                checkBackendConnection();
+            } catch (e) {
+                alert("Error al guardar configuración: " + e.message);
+            }
+        };
+
+        window.rescanAssetsIa = async () => {
+            const keyVal = document.getElementById('gemini-key').value.trim();
+            const btn = document.getElementById('btn-scan-main');
+            const statusText = document.getElementById('scan-status-text');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="ti ti-loader ti-spin"></i> Indexando Biblioteca...';
+            btn.disabled = true;
+            statusText.textContent = "Analizando imágenes en segundo plano. Esto puede tardar unos segundos por foto...";
+
+            try {
+                const response = await fetch('/api/rescan', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'x-api-key': keyVal
+                    },
+                    body: JSON.stringify({ api_key: keyVal })
+                });
+                
+                if (!response.ok) {
+                    const data = await response.json();
+                    throw new Error(data.error || "Error en el servidor local");
+                }
+                
+                const data = await response.json();
+                alert(`¡Indexación Completada con éxito!\nSe encontraron y analizaron ${data.new_analyses} nuevas imágenes.`);
+                
+                if (data.errors && data.errors.length > 0) {
+                    console.warn(data.errors);
+                    alert("Hubo algunas advertencias:\n" + data.errors.join("\n"));
+                }
+                
+                statusText.textContent = `Último escaneo completado. Analizadas ${data.new_analyses} fotos nuevas.`;
+                checkBackendConnection();
+            } catch (e) {
+                alert("Error al ejecutar indexación: " + e.message);
+                statusText.textContent = "Ocurrió un error al indexar. Asegúrate de que el servidor local esté en ejecución y la ruta sea correcta.";
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        };
+
+        // ── CONTROL DE PESTAÑAS Y LOGS DE AUDITORÍA ──
+        const tabSystem = document.getElementById('tab-system');
+        const tabVideoFormats = document.getElementById('tab-video-formats');
+        const tabTopics = document.getElementById('tab-topics');
+        const tabActivity = document.getElementById('tab-activity');
+        const tabUserProfile = document.getElementById('tab-user-profile');
+        const sectionSystem = document.getElementById('section-system');
+        const sectionVideoFormats = document.getElementById('section-video-formats');
+        const sectionTopics = document.getElementById('section-topics');
+        const sectionActivity = document.getElementById('section-activity');
+        const sectionUserProfile = document.getElementById('section-user-profile');
+
+        // Helper para registrar actividad sin provocar ReferenceError
+        async function logActivity(action, details) {
+            try {
+                const actUser = typeof activeUser !== 'undefined' && activeUser ? activeUser : { name: 'Usuario', username: 'admin' };
+                await supabase.from('audit_logs').insert([{
+                    action,
+                    details,
+                    user_name: actUser.name || 'Usuario',
+                    user_avatar: actUser.photo_url || actUser.avatar || '',
+                    created_at: new Date().toISOString()
+                }]);
+            } catch (e) {
+                console.warn("No se pudo registrar log de actividad:", e);
+            }
+        }
+
+        // Formatos de video según 08. SISTEMA DE FORMATOS.md
+        const DEFAULT_FORMATS = [
+            { id: 'def1', name: 'Juan a cámara (Talking Head)', description: 'Directo a cámara. Opinión, contrarian, autoridad, preguntas y derribar mitos.', image_url: '' },
+            { id: 'def2', name: 'POV / Consulta (Paciente + Juan)', description: 'Cámara como ojos del paciente. Objeciones reales, miedos y conversación de consulta.', image_url: '' },
+            { id: 'def3', name: 'Sketch / Actuación', description: 'Escenas cotidianas (peluquería, amigos, pareja), humor inteligente o drama.', image_url: '' },
+            { id: 'def4', name: 'Cinematográfico', description: 'Mostrar en vez de explicar. Historias visuales, transformación de vida y emoción.', image_url: '' },
+            { id: 'def5', name: 'Voz en off + B-roll', description: 'Voz en off guiando la historia con imágenes cotidianas, emotivas y de transformación.', image_url: '' },
+            { id: 'def6', name: 'Juan limpio (Teleprompter)', description: 'Fondo limpio, encuadre fijo, presencia fuerte, mensaje de alto peso sin distracciones.', image_url: '' },
+            { id: 'def7', name: 'Pantalla / Reacción / Análisis', description: 'Juan analizando noticias, mitos, tendencias virales (Ozempic, dietas) o publicidad.', image_url: '' },
+            { id: 'def8', name: 'Metáfora visual', description: 'Un objeto como protagonista para hacer visibles conceptos metabólicos complejos.', image_url: '' },
+            { id: 'def9', name: 'Historia / Testimonio', description: 'El paciente es el centro: qué recuperó, el antes, conflicto y transformación real.', image_url: '' },
+            { id: 'def10', name: 'Storytelling Personal', description: 'Experiencias de Juan, aprendizajes y momentos que transformaron su visión médica.', image_url: '' },
+            { id: 'def11', name: 'Entrevista / Podcast', description: 'Conversaciones con pacientes, especialistas (nutricionista, psicólogo) u otros médicos.', image_url: '' },
+            { id: 'def12', name: 'Documental', description: 'Seguimiento observacional y profundo de la transformación y vida real de un paciente.', image_url: '' },
+            { id: 'def13', name: 'Acompáñame (Vlog)', description: 'Cómo trabaja un cirujano: cirugías, consultas, valoraciones, congresos y día a día.', image_url: '' },
+            { id: 'def14', name: 'Híbrido', description: 'Combinación dinámica de formatos en una sola pieza (ej: sketch + Juan + B-roll + CTA).', image_url: '' }
+        ];
+
+        let videoFormatsList = [];
+
+        const tabDropdowns = document.getElementById('tab-dropdowns');
+        const sectionDropdowns = document.getElementById('section-dropdowns');
+
+        function activateTab(tabBtn, sectionEl) {
+            [tabSystem, tabVideoFormats, tabTopics, tabDropdowns, tabActivity, tabUserProfile].forEach(t => t?.classList.remove('active'));
+            [sectionSystem, sectionVideoFormats, sectionTopics, sectionDropdowns, sectionActivity, sectionUserProfile].forEach(s => {
+                if (s) s.style.display = 'none';
+            });
+            tabBtn?.classList.add('active');
+            if (sectionEl) sectionEl.style.display = 'block';
+        }
+
+        tabSystem?.addEventListener('click', () => activateTab(tabSystem, sectionSystem));
+        tabVideoFormats?.addEventListener('click', () => {
+            activateTab(tabVideoFormats, sectionVideoFormats);
+            loadVideoFormats();
+        });
+        tabTopics?.addEventListener('click', () => {
+            activateTab(tabTopics, sectionTopics);
+            loadTopics();
+        });
+        tabDropdowns?.addEventListener('click', () => {
+            activateTab(tabDropdowns, sectionDropdowns);
+            loadDropdownsManager();
+        });
+        tabActivity?.addEventListener('click', () => {
+            activateTab(tabActivity, sectionActivity);
+            loadAuditLogs();
+        });
+        tabUserProfile?.addEventListener('click', () => {
+            activateTab(tabUserProfile, sectionUserProfile);
+            loadUserProfile();
+        });
+
+        // ── LÓGICA DE FORMATOS DE VIDEO ──
+        async function loadVideoFormats() {
+            const loading = document.getElementById('formats-loading');
+            const listContainer = document.getElementById('formats-list-container');
+            const empty = document.getElementById('formats-empty');
+
+            loading.style.display = 'block';
+            listContainer.style.display = 'none';
+            empty.style.display = 'none';
+            listContainer.innerHTML = '';
+
+            try {
+                const { data, error } = await supabase
+                    .from('video_formats')
+                    .select('*')
+                    .order('created_at', { ascending: true });
+
+                if (error) throw error;
+
+                if (data && data.length > 0) {
+                    videoFormatsList = data;
+                } else {
+                    const local = localStorage.getItem('content_os_video_formats');
+                    videoFormatsList = local ? JSON.parse(local) : DEFAULT_FORMATS;
+                }
+            } catch (err) {
+                console.warn("⚠️ Tabla 'video_formats' no disponible en Supabase. Usando fallback en localStorage.", err.message);
+                const local = localStorage.getItem('content_os_video_formats');
+                videoFormatsList = local ? JSON.parse(local) : DEFAULT_FORMATS;
+            } finally {
+                loading.style.display = 'none';
+                renderVideoFormats();
+            }
+        }
+
+        function renderVideoFormats() {
+            const listContainer = document.getElementById('formats-list-container');
+            const empty = document.getElementById('formats-empty');
+            listContainer.innerHTML = '';
+
+            if (!videoFormatsList || videoFormatsList.length === 0) {
+                listContainer.style.display = 'none';
+                empty.style.display = 'block';
+                return;
+            }
+
+            listContainer.style.display = 'grid';
+            empty.style.display = 'none';
+
+            videoFormatsList.forEach((format, index) => {
+                const card = document.createElement('div');
+                card.style.position = 'relative';
+                card.style.minHeight = '130px';
+                card.style.borderRadius = 'var(--radius)';
+                card.style.border = '1px solid var(--border2)';
+                card.style.overflow = 'hidden';
+                card.style.display = 'flex';
+                card.style.flexDirection = 'column';
+                card.style.justifyContent = 'flex-end';
+                card.style.padding = '12px';
+                card.style.background = 'var(--surface2)';
+                
+                // Si hay una imagen, la colocamos de fondo con un overlay oscuro
+                if (format.image_url) {
+                    card.style.backgroundImage = `url('${format.image_url}')`;
+                    card.style.backgroundSize = 'cover';
+                    card.style.backgroundPosition = 'center';
+                }
+
+                // Overlay de degradado para legibilidad del texto
+                const overlay = document.createElement('div');
+                overlay.style.position = 'absolute';
+                overlay.style.inset = '0';
+                overlay.style.background = 'linear-gradient(to top, rgba(11,22,25,0.95) 45%, rgba(11,22,25,0.3) 100%)';
+                overlay.style.zIndex = '1';
+                card.appendChild(overlay);
+
+                // Contenido textual
+                const content = document.createElement('div');
+                content.style.position = 'relative';
+                content.style.zIndex = '2';
+                content.innerHTML = `
+                    <div style="font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px;">${format.name}</div>
+                    <div style="font-size: 10.5px; color: var(--text3); line-height: 1.35;">${format.description}</div>
+                `;
+                card.appendChild(content);
+
+                // Botones de acción flotantes en la esquina superior derecha
+                const actions = document.createElement('div');
+                actions.style.position = 'absolute';
+                actions.style.top = '8px';
+                actions.style.right = '8px';
+                actions.style.display = 'flex';
+                actions.style.gap = '4px';
+                actions.style.zIndex = '3';
+
+                // Botón Editar
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn btn-outline';
+                editBtn.style.padding = '4px 6px';
+                editBtn.style.borderRadius = '4px';
+                editBtn.style.fontSize = '10px';
+                editBtn.style.background = 'rgba(0,0,0,0.65)';
+                editBtn.style.color = 'var(--text)';
+                editBtn.innerHTML = '<i class="ti ti-pencil" style="font-size:11px;"></i>';
+                editBtn.title = 'Editar formato';
+                editBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    editFormat(format);
+                };
+                actions.appendChild(editBtn);
+
+                // Botón Eliminar
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'btn btn-outline';
+                deleteBtn.style.padding = '4px 6px';
+                deleteBtn.style.borderRadius = '4px';
+                deleteBtn.style.fontSize = '10px';
+                deleteBtn.style.borderColor = 'rgba(231, 76, 60, 0.4)';
+                deleteBtn.style.color = '#e74c3c';
+                deleteBtn.style.background = 'rgba(0,0,0,0.65)';
+                deleteBtn.innerHTML = '<i class="ti ti-trash" style="font-size:11px;"></i>';
+                deleteBtn.title = 'Eliminar formato';
+                deleteBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    deleteFormat(format.id || `fmt_${index}`, format.name);
+                };
+                actions.appendChild(deleteBtn);
+
+                card.appendChild(actions);
+                listContainer.appendChild(card);
+            });
+        }
+
+        window.editFormat = (format) => {
+            document.getElementById('form-format-title').innerHTML = `<i class="ti ti-pencil"></i> Editar Formato`;
+            document.getElementById('format-id').value = format.id || '';
+            document.getElementById('format-name').value = format.name || '';
+            document.getElementById('format-desc').value = format.description || '';
+            document.getElementById('format-image-url').value = format.image_url || '';
+            document.getElementById('btn-cancel-edit').style.display = 'block';
+            
+            // Si hay miniatura, previsualizarla
+            const previewBox = document.getElementById('format-preview-box');
+            const previewImg = document.getElementById('format-preview-img');
+            if (format.image_url) {
+                previewImg.src = format.image_url;
+                previewBox.style.display = 'block';
+            } else {
+                previewBox.style.display = 'none';
+            }
+        };
+
+        window.clearFormatForm = () => {
+            document.getElementById('form-format-title').innerHTML = `<i class="ti ti-plus"></i> Registrar Formato`;
+            document.getElementById('format-id').value = '';
+            document.getElementById('format-name').value = '';
+            document.getElementById('format-desc').value = '';
+            document.getElementById('format-image-url').value = '';
+            document.getElementById('format-file-input').value = '';
+            document.getElementById('format-file-name').textContent = 'Sin archivo seleccionado';
+            document.getElementById('format-preview-box').style.display = 'none';
+            document.getElementById('btn-cancel-edit').style.display = 'none';
+        };
+
+        window.handleFormatFileChange = (input) => {
+            const file = input.files[0];
+            const fileNameSpan = document.getElementById('format-file-name');
+            const urlInput = document.getElementById('format-image-url');
+            const previewBox = document.getElementById('format-preview-box');
+            const previewImg = document.getElementById('format-preview-img');
+
+            if (!file) {
+                fileNameSpan.textContent = 'Sin archivo seleccionado';
+                return;
+            }
+
+            fileNameSpan.textContent = file.name;
+
+            // Leer archivo local como base64 Data URL
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target.result;
+                previewImg.src = dataUrl;
+                previewBox.style.display = 'block';
+                urlInput.value = dataUrl;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.saveFormat = async () => {
+            const id = document.getElementById('format-id').value;
+            const name = document.getElementById('format-name').value.trim();
+            const description = document.getElementById('format-desc').value.trim();
+            const image_url = document.getElementById('format-image-url').value.trim();
+
+            if (!name || !description) {
+                alert("Nombre y descripción son obligatorios");
+                return;
+            }
+
+            const payload = { name, description, image_url };
+            const isEditing = Boolean(id);
+
+            // 1. Guardar en localStorage inmediatamente
+            if (isEditing) {
+                const idx = videoFormatsList.findIndex(f => f.id === id || f.name.toLowerCase() === name.toLowerCase());
+                if (idx !== -1) {
+                    videoFormatsList[idx] = { ...videoFormatsList[idx], ...payload };
+                } else {
+                    videoFormatsList.push({ id, ...payload });
+                }
+            } else {
+                const newId = 'fmt_' + Date.now();
+                videoFormatsList.push({ id: newId, ...payload });
+            }
+            localStorage.setItem('content_os_video_formats', JSON.stringify(videoFormatsList));
+
+            // 2. Intentar guardar en Supabase si la tabla existe
+            try {
+                if (isEditing && id && !id.startsWith('def') && !id.startsWith('fmt_')) {
+                    await supabase.from('video_formats').update(payload).eq('id', id);
+                } else {
+                    const res = await supabase.from('video_formats').insert([payload]).select();
+                    if (res && res.data && res.data[0]) {
+                        const last = videoFormatsList[videoFormatsList.length - 1];
+                        if (last && !isEditing) last.id = res.data[0].id;
+                        localStorage.setItem('content_os_video_formats', JSON.stringify(videoFormatsList));
+                    }
+                }
+            } catch (supaErr) {
+                console.warn("Nota: No se pudo sincronizar en Supabase (se guardó en almacenamiento local):", supaErr.message);
+            }
+
+            await logActivity(isEditing ? 'Edición' : 'Creación', `Formato de video ${isEditing ? 'modificado' : 'creado'}: ${name}`);
+
+            alert("¡Formato de video guardado con éxito!");
+            clearFormatForm();
+            renderVideoFormats();
+        };
+
+        window.deleteFormat = async (id, name) => {
+            if (!confirm(`¿Estás seguro de que deseas eliminar el formato "${name}"?\nEsta acción no se puede deshacer.`)) {
+                return;
+            }
+
+            // 1. Eliminar de la lista local
+            videoFormatsList = videoFormatsList.filter(f => f.id !== id && f.name !== name);
+            localStorage.setItem('content_os_video_formats', JSON.stringify(videoFormatsList));
+
+            // 2. Intentar eliminar de Supabase si aplica
+            try {
+                if (id && !id.startsWith('def') && !id.startsWith('fmt_')) {
+                    await supabase.from('video_formats').delete().eq('id', id);
+                }
+            } catch (supaErr) {
+                console.warn("No se pudo eliminar en Supabase:", supaErr.message);
+            }
+
+            await logActivity('Eliminación', `Formato de video eliminado: ${name}`);
+            alert("¡Formato de video eliminado con éxito!");
+            renderVideoFormats();
+        };
+
+        async function loadAuditLogs() {
+            const loading = document.getElementById('logs-loading');
+            const tableContainer = document.getElementById('logs-table-container');
+            const empty = document.getElementById('logs-empty');
+            
+            loading.style.display = 'block';
+            tableContainer.style.display = 'none';
+            empty.style.display = 'none';
+
+            try {
+                const { data, error } = await supabase
+                    .from('audit_logs')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(100);
+
+                if (error) throw error;
+
+                allLogs = data || [];
+                applyLogFilters();
+            } catch (err) {
+                console.error("Error loading logs:", err);
+                loading.style.display = 'none';
+                empty.style.display = 'block';
+                empty.innerHTML = `<i class="ti ti-alert-triangle" style="color: var(--danger); font-size: 2rem;"></i><p style="margin-top: 8px;">Error al cargar logs: ${err.message}</p>`;
+            }
+        }
+
+        function applyLogFilters() {
+            const searchVal = document.getElementById('log-search-user').value.toLowerCase().trim();
+            const actionVal = document.getElementById('log-filter-action').value;
+            const tbody = document.getElementById('log-table-body');
+            const tableContainer = document.getElementById('logs-table-container');
+            const empty = document.getElementById('logs-empty');
+            const loading = document.getElementById('logs-loading');
+
+            loading.style.display = 'none';
+            tbody.innerHTML = '';
+
+            let filtered = allLogs;
+
+            if (searchVal) {
+                filtered = filtered.filter(log => 
+                    (log.user_name && log.user_name.toLowerCase().includes(searchVal)) || 
+                    (log.user_email && log.user_email.toLowerCase().includes(searchVal))
+                );
+            }
+
+            if (actionVal) {
+                filtered = filtered.filter(log => 
+                    log.action && log.action.toLowerCase().includes(actionVal.toLowerCase())
+                );
+            }
+
+            if (filtered.length === 0) {
+                tableContainer.style.display = 'none';
+                empty.style.display = 'block';
+                return;
+            }
+
+            tableContainer.style.display = 'block';
+            empty.style.display = 'none';
+
+            filtered.forEach(log => {
+                const tr = document.createElement('tr');
+                tr.style.borderBottom = '1px solid var(--border2)';
+                tr.style.transition = 'background 0.2s';
+                tr.addEventListener('mouseenter', () => tr.style.background = 'var(--surface)');
+                tr.addEventListener('mouseleave', () => tr.style.background = 'transparent');
+
+                // Format date nicely
+                const dateObj = new Date(log.created_at);
+                const formattedDate = dateObj.toLocaleDateString('es-CO', {
+                    day: '2-digit',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                });
+
+                // Format action badge
+                let badgeClass = 'badge-info';
+                if (log.action.includes('Inicio') || log.action.includes('Aprobación') || log.action.includes('Registro')) badgeClass = 'badge-success';
+                if (log.action.includes('Cierre') || log.action.includes('Eliminación')) badgeClass = 'badge-danger';
+                if (log.action.includes('Edición') || log.action.includes('Actualizar')) badgeClass = 'badge-warning';
+
+                tr.innerHTML = `
+                    <td style="padding: 10px 12px; color: var(--text2); font-family: monospace;">${formattedDate}</td>
+                    <td style="padding: 10px 12px;">
+                        <div style="font-weight: 500;">${log.user_name}</div>
+                        <div style="font-size: 11px; color: var(--text3);">${log.user_email}</div>
+                    </td>
+                    <td style="padding: 10px 12px;"><span class="badge ${badgeClass}">${log.action}</span></td>
+                    <td style="padding: 10px 12px; color: var(--text2); font-size: 12px;">${log.details || ''}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ── LÓGICA DE TEMAS PERSONALIZABLES ──
+        let topicsList = [];
+        const DEFAULT_TOPICS = [
+            'Bariátrica',
+            'Manga Gástrica',
+            'Bypass Gástrico',
+            'Balón Intragástrico',
+            'Nutrición',
+            'Psicología',
+            'Estilo de Vida'
+        ];
+
+        async function loadTopics() {
+            const loading = document.getElementById('topics-loading');
+            const listContainer = document.getElementById('topics-list-container');
+            const empty = document.getElementById('topics-empty');
+
+            loading.style.display = 'block';
+            listContainer.style.display = 'none';
+            empty.style.display = 'none';
+
+            try {
+                const { data, error } = await supabase
+                    .from('content_topics')
+                    .select('*')
+                    .order('name', { ascending: true });
+
+                if (error) throw error;
+
+                topicsList = data || [];
+                if (topicsList.length === 0) {
+                    // Seed them in Supabase or fallback
+                    topicsList = DEFAULT_TOPICS.map((name, index) => ({ id: `t-${index}`, name }));
+                }
+            } catch (err) {
+                console.warn("⚠️ Tabla 'content_topics' no disponible. Usando fallback.", err.message);
+                // Fallback from localStorage or defaults
+                const local = localStorage.getItem('content_os_topics');
+                if (local) {
+                    topicsList = JSON.parse(local);
+                } else {
+                    topicsList = DEFAULT_TOPICS.map((name, index) => ({ id: `t-${index}`, name }));
+                    localStorage.setItem('content_os_topics', JSON.stringify(topicsList));
+                }
+            } finally {
+                loading.style.display = 'none';
+                renderTopics();
+            }
+        }
+
+        window.saveTopic = async function() {
+            const id = document.getElementById('topic-id').value;
+            const name = document.getElementById('topic-name-input').value.trim();
+            if (!name) return;
+
+            const submitBtn = document.getElementById('btn-submit-topic');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="ti ti-loader ti-spin"></i> Guardando...';
+            submitBtn.disabled = true;
+
+            try {
+                if (id) {
+                    // Update
+                    if (id.startsWith('t-')) {
+                        const idx = topicsList.findIndex(t => t.id === id);
+                        if (idx !== -1) topicsList[idx].name = name;
+                        localStorage.setItem('content_os_topics', JSON.stringify(topicsList));
+                    } else {
+                        const { error } = await supabase
+                            .from('content_topics')
+                            .update({ name })
+                            .eq('id', id);
+                        if (error) throw error;
+                    }
+                    alert("¡Tema actualizado con éxito!");
+                } else {
+                    // Create
+                    try {
+                        const { error } = await supabase
+                            .from('content_topics')
+                            .insert({ name });
+                        if (error) throw error;
+                    } catch (e) {
+                        // Fallback in memory
+                        const newId = 't-' + Date.now();
+                        topicsList.push({ id: newId, name });
+                        localStorage.setItem('content_os_topics', JSON.stringify(topicsList));
+                    }
+                    alert("¡Tema creado con éxito!");
+                }
+                clearTopicForm();
+                await loadTopics();
+            } catch (err) {
+                alert("Error al guardar tema: " + err.message);
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        };
+
+        window.deleteTopic = async function(id, name) {
+            if (!confirm(`¿Estás seguro que deseas eliminar el tema "${name}"?`)) return;
+
+            try {
+                if (id.toString().startsWith('t-')) {
+                    topicsList = topicsList.filter(t => t.id !== id);
+                    localStorage.setItem('content_os_topics', JSON.stringify(topicsList));
+                } else {
+                    const { error } = await supabase
+                        .from('content_topics')
+                        .delete()
+                        .eq('id', id);
+                    if (error) throw error;
+                }
+                alert("¡Tema eliminado!");
+                await loadTopics();
+            } catch (err) {
+                alert("Error al eliminar el tema: " + err.message);
+            }
+        };
+
+        window.clearTopicForm = function() {
+            document.getElementById('topic-id').value = '';
+            document.getElementById('topic-name-input').value = '';
+            document.getElementById('topic-form-title').innerHTML = '<i class="ti ti-plus"></i> Crear Nuevo Tema';
+            document.getElementById('btn-cancel-topic-edit').style.display = 'none';
+        };
+
+        function renderTopics() {
+            const listContainer = document.getElementById('topics-list-container');
+            const empty = document.getElementById('topics-empty');
+
+            listContainer.innerHTML = '';
+
+            if (topicsList.length === 0) {
+                listContainer.style.display = 'none';
+                empty.style.display = 'block';
+                return;
+            }
+
+            listContainer.style.display = 'grid';
+            empty.style.display = 'none';
+
+            topicsList.forEach(topic => {
+                const item = document.createElement('div');
+                item.style.background = 'var(--surface2)';
+                item.style.border = '1px solid var(--border2)';
+                item.style.borderRadius = 'var(--r-sm)';
+                item.style.padding = '10px 14px';
+                item.style.display = 'flex';
+                item.style.alignItems = 'center';
+                item.style.justifyContent = 'space-between';
+                item.style.gap = '8px';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = topic.name;
+                nameSpan.style.fontWeight = '500';
+                nameSpan.style.color = 'var(--text)';
+                nameSpan.style.fontSize = '13px';
+                item.appendChild(nameSpan);
+
+                const actionsDiv = document.createElement('div');
+                actionsDiv.style.display = 'flex';
+                actionsDiv.style.gap = '6px';
+
+                // Edit button
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn btn-outline';
+                editBtn.style.padding = '4px 6px';
+                editBtn.style.fontSize = '11px';
+                editBtn.innerHTML = '<i class="ti ti-edit"></i>';
+                editBtn.onclick = () => editTopic(topic);
+                actionsDiv.appendChild(editBtn);
+
+                // Delete button
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'btn btn-outline';
+                deleteBtn.style.padding = '4px 6px';
+                deleteBtn.style.fontSize = '11px';
+                deleteBtn.style.color = 'var(--danger)';
+                deleteBtn.innerHTML = '<i class="ti ti-trash"></i>';
+                deleteBtn.onclick = () => deleteTopic(topic.id, topic.name);
+                actionsDiv.appendChild(deleteBtn);
+
+                item.appendChild(actionsDiv);
+                listContainer.appendChild(item);
+            });
+        }
+
+        function editTopic(topic) {
+            document.getElementById('topic-id').value = topic.id;
+            document.getElementById('topic-name-input').value = topic.name;
+            document.getElementById('topic-form-title').innerHTML = '<i class="ti ti-edit"></i> Editar Tema';
+            document.getElementById('btn-cancel-topic-edit').style.display = 'block';
+            document.getElementById('topic-name-input').focus();
+        }
+
+        // ── GESTIÓN DE LISTAS DE DROPDOWNS (PILARES, FORMATOS, TEMAS) ──
+        const DEFAULT_DROPDOWN_LISTS = {
+            pilar: ['Validación emocional', 'Educación premium', 'Contrarian / Mitos', 'Autoridad humana', 'Transformación de vida', 'Conversión directa'],
+            formato: ['Reel', 'Carrusel', 'Historia', 'Publicación', 'En vivo', 'Preguntas'],
+            tema: ['Bariátrica', 'Hernia', 'Reflujo', 'Vesícula', 'Metabólico', 'Marca personal', 'Equipo'],
+            prioridad: ['Alta', 'Media', 'Baja'],
+            etiquetas: ['metabolismo', 'mitos', 'comparativa', 'equipo', 'paciente', 'cirugia', 'nutricion']
+        };
+
+        function getDropdownItems(key) {
+            try {
+                const raw = localStorage.getItem('cos_list_' + key);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr) && arr.length > 0) return arr;
+                }
+            } catch(e) {}
+            return [...(DEFAULT_DROPDOWN_LISTS[key] || [])];
+        }
+
+        function saveDropdownItems(key, arr) {
+            localStorage.setItem('cos_list_' + key, JSON.stringify(arr));
+            window.parent.postMessage({ type: 'LISTS_UPDATE' }, '*');
+        }
+
+        function loadDropdownsManager() {
+            renderDropdownManager('pilar');
+            renderDropdownManager('formato');
+            renderDropdownManager('tema');
+            renderDropdownManager('prioridad');
+            renderDropdownManager('etiquetas');
+        }
+
+        function renderDropdownManager(key) {
+            const container = document.getElementById('dropdown-items-' + key);
+            if (!container) return;
+            const items = getDropdownItems(key);
+            container.innerHTML = '';
+            if (items.length === 0) {
+                container.innerHTML = '<span style="color:var(--text3); font-size:11px; font-style:italic;">Lista vacía</span>';
+                return;
+            }
+            items.forEach((item, index) => {
+                const tag = document.createElement('div');
+                tag.style.display = 'inline-flex';
+                tag.style.alignItems = 'center';
+                tag.style.gap = '6px';
+                tag.style.padding = '4px 10px';
+                tag.style.background = 'var(--surface2)';
+                tag.style.border = '1px solid var(--border)';
+                tag.style.borderRadius = 'var(--r-sm)';
+                tag.style.fontSize = '11.5px';
+                tag.style.color = 'var(--text)';
+                tag.innerHTML = `<span>${item}</span><i class="ti ti-x" style="cursor:pointer; color:var(--text3); font-size:11px; margin-left:4px;" title="Eliminar" onclick="removeDropdownItem('${key}', ${index})"></i>`;
+                const icon = tag.querySelector('i');
+                if (icon) {
+                    icon.onmouseover = function() { this.style.color = 'var(--danger)'; };
+                    icon.onmouseout = function() { this.style.color = 'var(--text3)'; };
+                }
+                container.appendChild(tag);
+            });
+        }
+
+        window.addDropdownItem = function(key) {
+            const inp = document.getElementById('input-new-' + key);
+            if (!inp) return;
+            const val = inp.value.trim();
+            if (!val) {
+                inp.focus();
+                return;
+            }
+            const items = getDropdownItems(key);
+            if (!items.includes(val)) {
+                items.push(val);
+                saveDropdownItems(key, items);
+                renderDropdownManager(key);
+                logActivity('Edición Listas', `Se agregó "${val}" a la lista de ${key}`);
+            }
+            inp.value = '';
+            inp.focus();
+        };
+
+        window.removeDropdownItem = function(key, index) {
+            const items = getDropdownItems(key);
+            if (index >= 0 && index < items.length) {
+                const removed = items.splice(index, 1);
+                saveDropdownItems(key, items);
+                renderDropdownManager(key);
+                logActivity('Edición Listas', `Se eliminó "${removed[0]}" de la lista de ${key}`);
+            }
+        };
+
+        window.resetDropdownList = function(key) {
+            if (confirm(`¿Restablecer la lista de ${key} a sus valores predeterminados?`)) {
+                saveDropdownItems(key, [...(DEFAULT_DROPDOWN_LISTS[key] || [])]);
+                renderDropdownManager(key);
+            }
+        };
+
+        window.loadDropdownsManager = loadDropdownsManager;
+
+        // Bind filter event listeners
+        document.getElementById('log-search-user').addEventListener('input', applyLogFilters);
+        document.getElementById('log-filter-action').addEventListener('change', applyLogFilters);
+        document.getElementById('btn-refresh-logs').addEventListener('click', loadAuditLogs);
+
+        // ── LÓGICA DE PERFIL DE USUARIO ──
+        let currentUserAvatarUrl = '';
+
+        async function loadUserProfile() {
+            try {
+                const { data: { session } } = await supabase.auth.getSession();
+                if (!session) return;
+
+                let teamUser = null;
+                const { data: tData } = await supabase
+                    .from('team')
+                    .select('*')
+                    .or(`auth_user_id.eq.${session.user.id},email.eq.${session.user.email?.toLowerCase()}`)
+                    .maybeSingle();
+                teamUser = tData;
+
+                const nameInput = document.getElementById('user-profile-name');
+                const emailInput = document.getElementById('user-profile-email');
+                const roleInput = document.getElementById('user-profile-role');
+                const scopeBadge = document.getElementById('user-profile-scope-badge');
+
+                const displayName = teamUser?.name || `${teamUser?.nombres || ''} ${teamUser?.apellidos || ''}`.trim() || activeUser.name || 'Colaborador';
+                const userEmail = teamUser?.email || activeUser.email || session.user.email || '';
+                const rawRole = teamUser?.role || activeUser.function || activeUser.role || 'redes';
+                const userRole = (rawRole === 'collaborator' && teamUser?.bio) ? teamUser.bio : rawRole;
+                currentUserAvatarUrl = teamUser?.avatar_url || activeUser.photo_url || '';
+
+                if (nameInput) nameInput.value = displayName;
+                if (emailInput) emailInput.value = userEmail;
+                if (roleInput) roleInput.value = formatRoleLabel(userRole);
+                if (scopeBadge) {
+                    scopeBadge.textContent = userRole.toLowerCase().includes('admin') ? 'Acceso Total (Admin)' : 'Content OS';
+                }
+
+                renderAvatarPreview(currentUserAvatarUrl, displayName);
+            } catch (err) {
+                console.error('Error al cargar perfil:', err);
+            }
+        }
+
+        function formatRoleLabel(role) {
+            const map = {
+                'admin': 'Administrador (Dr. Molina)',
+                'redes': 'Especialista en Redes',
+                'community_manager': 'Community Manager',
+                'creador_contenido': 'Creador de Contenido / Diseñador',
+                'editor_video': 'Editor de Video (Reels)',
+                'copywriter': 'Copywriter / Guionista',
+                'nutricionista': 'Nutrición Clínica',
+                'psicologa': 'Psicología'
+            };
+            return map[role] || role;
+        }
+
+        function renderAvatarPreview(url, name) {
+            const preview = document.getElementById('user-profile-avatar-preview');
+            if (!preview) return;
+            const initials = (name || 'U').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+            if (url) {
+                preview.innerHTML = `<img src="${url}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.outerHTML='${initials}'">`;
+            } else {
+                preview.textContent = initials;
+            }
+        }
+
+        // Subir y recortar foto local en canvas
+        const avatarFileInput = document.getElementById('user-avatar-file-input');
+        document.getElementById('btn-upload-avatar-trigger')?.addEventListener('click', () => {
+            avatarFileInput?.click();
+        });
+
+        document.getElementById('btn-remove-avatar-trigger')?.addEventListener('click', () => {
+            currentUserAvatarUrl = '';
+            const nameInput = document.getElementById('user-profile-name');
+            renderAvatarPreview('', nameInput?.value || 'U');
+        });
+
+        avatarFileInput?.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const size = 256;
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+
+                    const minDim = Math.min(img.width, img.height);
+                    const sx = (img.width - minDim) / 2;
+                    const sy = (img.height - minDim) / 2;
+
+                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+                    currentUserAvatarUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+                    const nameInput = document.getElementById('user-profile-name');
+                    renderAvatarPreview(currentUserAvatarUrl, nameInput?.value || 'U');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            btn.innerHTML = isPass ? '<i class="ti ti-eye-off"></i>' : '<i class="ti ti-eye"></i>';
+        }
+
+        document.getElementById('btn-toggle-pass-1')?.addEventListener('click', function() {
+            togglePasswordVisibility('user-new-password', this);
+        });
+        document.getElementById('btn-toggle-pass-2')?.addEventListener('click', function() {
+            togglePasswordVisibility('user-confirm-password', this);
+        });
+
+        // Guardar Perfil
+        document.getElementById('user-profile-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msgBox = document.getElementById('user-profile-msg');
+            const submitBtn = document.getElementById('btn-save-user-profile');
+            const newName = document.getElementById('user-profile-name')?.value.trim();
+
+            if (!newName) return;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="ti ti-loader ti-spin"></i> Guardando...';
+            msgBox.style.display = 'none';
+
+            try {
+                const { data: { session } } = await supabase.auth.getSession();
+                if (!session) throw new Error('No hay sesión activa.');
+
+                const namesParts = newName.split(' ');
+                const nombres = namesParts[0] || newName;
+                const apellidos = namesParts.slice(1).join(' ') || '';
+
+                // 1. Actualizar en 'team'
+                await supabase
+                    .from('team')
+                    .update({
+                        name: newName,
+                        nombres,
+                        apellidos,
+                        avatar_url: currentUserAvatarUrl
+                    })
+                    .or(`auth_user_id.eq.${session.user.id},email.eq.${session.user.email?.toLowerCase()}`);
+
+                // Notificar al shell principal para actualizar avatar y nombre
+                window.parent.postMessage({
+                    type: 'USER_PROFILE_UPDATED',
+                    payload: {
+                        name: newName,
+                        photo_url: currentUserAvatarUrl
+                    }
+                }, '*');
+
+                msgBox.style.display = 'block';
+                msgBox.style.background = 'rgba(42, 191, 176, 0.15)';
+                msgBox.style.border = '1px solid rgba(42, 191, 176, 0.4)';
+                msgBox.style.color = 'var(--accent)';
+                msgBox.innerHTML = '<i class="ti ti-check"></i> ¡Perfil actualizado con éxito!';
+                await logActivity('Actualización de Perfil', `El usuario actualizó su nombre y fotografía de perfil.`);
+            } catch (err) {
+                msgBox.style.display = 'block';
+                msgBox.style.background = 'rgba(231, 76, 60, 0.1)';
+                msgBox.style.border = '1px solid rgba(231, 76, 60, 0.3)';
+                msgBox.style.color = '#ff6b6b';
+                msgBox.textContent = 'Error al guardar perfil: ' + err.message;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="ti ti-device-floppy"></i> Guardar Cambios de Perfil';
+            }
+        });
+
+        // Actualizar Contraseña
+        document.getElementById('user-password-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msgBox = document.getElementById('user-password-msg');
+            const submitBtn = document.getElementById('btn-update-password');
+            const newPass = document.getElementById('user-new-password')?.value;
+            const confirmPass = document.getElementById('user-confirm-password')?.value;
+
+            msgBox.style.display = 'none';
+
+            if (!newPass || newPass.length < 8) {
+                msgBox.style.display = 'block';
+                msgBox.style.background = 'rgba(231, 76, 60, 0.1)';
+                msgBox.style.border = '1px solid rgba(231, 76, 60, 0.3)';
+                msgBox.style.color = '#ff6b6b';
+                msgBox.textContent = 'La contraseña debe tener mínimo 8 caracteres.';
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                msgBox.style.display = 'block';
+                msgBox.style.background = 'rgba(231, 76, 60, 0.1)';
+                msgBox.style.border = '1px solid rgba(231, 76, 60, 0.3)';
+                msgBox.style.color = '#ff6b6b';
+                msgBox.textContent = 'Las contraseñas no coinciden.';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="ti ti-loader ti-spin"></i> Actualizando...';
+
+            try {
+                const { error } = await supabase.auth.updateUser({ password: newPass });
+                if (error) throw error;
+
+                msgBox.style.display = 'block';
+                msgBox.style.background = 'rgba(42, 191, 176, 0.15)';
+                msgBox.style.border = '1px solid rgba(42, 191, 176, 0.4)';
+                msgBox.style.color = 'var(--accent)';
+                msgBox.innerHTML = '<i class="ti ti-check"></i> ¡Contraseña actualizada exitosamente!';
+
+                document.getElementById('user-new-password').value = '';
+                document.getElementById('user-confirm-password').value = '';
+                await logActivity('Cambio de Contraseña', `El usuario actualizó su contraseña.`);
+            } catch (err) {
+                msgBox.style.display = 'block';
+                msgBox.style.background = 'rgba(231, 76, 60, 0.1)';
+                msgBox.style.border = '1px solid rgba(231, 76, 60, 0.3)';
+                msgBox.style.color = '#ff6b6b';
+                msgBox.textContent = 'Error al actualizar contraseña: ' + err.message;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="ti ti-key"></i> Actualizar Contraseña';
+            }
+        });
+
+        // Activar tab si la URL trae parámetro o hash de perfil
+        if (window.location.search.includes('tab=perfil') || window.location.hash.includes('perfil')) {
+            activateTab(tabUserProfile, sectionUserProfile);
+            loadUserProfile();
+        }
+
+
+        window.debugInstagram = async () => {
+            const sessionCookie = localStorage.getItem('instagram_session_id') || '';
+            const resultEl = document.getElementById('insta-debug-result');
+            const btn = document.getElementById('btn-debug-insta');
+            if (!sessionCookie) {
+                resultEl.textContent = '⚠️ No hay cookie guardada. Pega la cookie y guarda primero.';
+                resultEl.style.display = 'block';
+                return;
+            }
+            btn.innerHTML = '<i class="ti ti-loader ti-spin"></i> Analizando...';
+            btn.disabled = true;
+            resultEl.textContent = '⏳ Probando 4 endpoints de Instagram, espera ~10s...';
+            resultEl.style.display = 'block';
+
+            try {
+                const res = await fetch('/api/debug-instagram', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session: sessionCookie })
+                });
+                const data = await res.json();
+
+                let out = `━━ COOKIE INFO ━━\n`;
+                out += `Partes detectadas: ${(data.cookieParts||[]).join(', ') || 'ninguna'}\n`;
+                out += `csrftoken: ${data.csrfTokenPreview}\n`;
+                out += `ds_user_id: ${data.userIdFromCookie}\n`;
+                out += `Longitud total: ${data.cookieLength} chars\n\n`;
+                out += `━━ RESULTADOS DE ENDPOINTS ━━\n`;
+                for (const p of (data.probes || [])) {
+                    const icon = p.error ? '💥' : p.isHtml ? '🔴 HTML' : p.ok ? '✅' : `⚠️ ${p.status}`;
+                    out += `\n[${icon}] ${p.label}\n`;
+                    out += `  URL: ${p.url}\n`;
+                    if (p.error) {
+                        out += `  Error: ${p.error}\n`;
+                    } else {
+                        out += `  Status: ${p.status} | ContentType: ${p.contentType}\n`;
+                        out += `  Body: ${(p.body||'').slice(0,200)}\n`;
+                    }
+                }
+                resultEl.textContent = out;
+            } catch(e) {
+                resultEl.textContent = '❌ Error llamando debug: ' + e.message;
+            } finally {
+                btn.innerHTML = '<i class="ti ti-bug"></i> Debug';
+                btn.disabled = false;
+            }
+        };
+
+        // Inicializar config — debe ir al FINAL del script para que todas las funciones estén definidas
+        initConfig();
+    </script>
+</body>
+</html>

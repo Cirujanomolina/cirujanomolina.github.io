@@ -950,7 +950,7 @@ select option{background:var(--surface2)}
 .fcard .fcard-overlay,
 .fcard.has-img .fcard-overlay,
 .fcard.has-img.on .fcard-overlay {
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 40%, transparent 75%) !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 22%, rgba(0, 0, 0, 0.12) 36%, transparent 48%) !important;
 }
 .fcard-t {
   font-size: 11px;
@@ -1329,6 +1329,185 @@ select option{background:var(--surface2)}
 }
 @keyframes spin { 100% { transform: rotate(360deg); } }
 
+
+/* ── GUION & HOOKS ENHANCEMENTS ── */
+.time-step-btn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text3);
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 1px 3px;
+  font-size: 8px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+}
+.time-step-btn:hover {
+  background: rgba(42,191,176,0.18);
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.btn-row-act {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text3);
+  border-radius: 4px;
+  padding: 4px 6px;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+}
+.btn-row-act:hover {
+  background: rgba(42,191,176,0.15);
+  color: var(--teal);
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+.btn-row-act.btn-row-del:hover {
+  background: rgba(245,90,138,0.15);
+  color: #f55a8a;
+  border-color: #f55a8a;
+}
+.hk-cycle-pill {
+  padding: 4px 11px;
+  border-radius: 14px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--text2);
+  transition: all .15s;
+}
+.hk-cycle-pill:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.hk-cycle-pill.active {
+  border-color: var(--teal) !important;
+  background: rgba(42,191,176,0.18) !important;
+  color: var(--teal) !important;
+  box-shadow: 0 0 8px rgba(42,191,176,0.25);
+}
+tr.guion-dragging {
+  opacity: 0.35;
+  background: rgba(42,191,176,0.1) !important;
+}
+tr.drag-over-top td {
+  border-top: 2px solid var(--teal) !important;
+}
+tr.drag-over-bottom td {
+  border-bottom: 2px solid var(--teal) !important;
+}
+.row-color-dot {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.row-color-dot:hover {
+  transform: scale(1.3);
+}
+
+
+/* ── GUION & HOOKS REFINED STYLES ── */
+.row-drag-handle {
+  cursor: grab;
+  user-select: none;
+  transition: opacity .15s, transform .15s;
+}
+.row-drag-handle:active {
+  cursor: grabbing;
+}
+.row-drag-handle:hover i {
+  color: var(--teal) !important;
+  opacity: 1 !important;
+  transform: scale(1.15);
+}
+.hk-compact-card {
+  background: var(--surface2);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .2s, box-shadow .2s;
+}
+.hk-compact-card input, .hk-compact-card textarea {
+  font-family: 'Archivo', sans-serif;
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  background: rgba(0,0,0,0.18);
+  color: var(--text);
+  outline: none;
+  transition: border-color .15s;
+}
+.hk-compact-card input:focus, .hk-compact-card textarea:focus {
+  border-color: var(--teal);
+}
+.hk-compact-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+/* ── VB HEADER ACTIONS BUTTONS CONTRAST ── */
+.vb-header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.vb-header-actions .btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #F4F5F0 !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  padding: 7px 14px !important;
+  border-radius: var(--r-md, 8px) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+  backdrop-filter: blur(8px) !important;
+  transition: all 0.2s ease !important;
+}
+.vb-header-actions .btn:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: var(--teal, #2ABFB0) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(42, 191, 176, 0.25) !important;
+}
+.vb-header-actions .btn i {
+  color: var(--teal, #2ABFB0) !important;
+  font-size: 14px !important;
+  margin-right: 4px;
+}
+.vb-header-actions .btn.btn-primary {
+  background: var(--teal, #2ABFB0) !important;
+  color: #0A1917 !important;
+  font-weight: 700 !important;
+  border: 1px solid var(--teal, #2ABFB0) !important;
+  box-shadow: 0 2px 10px rgba(42, 191, 176, 0.4) !important;
+}
+.vb-header-actions .btn.btn-primary:hover {
+  background: #32d6c5 !important;
+  color: #0A1917 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(42, 191, 176, 0.55) !important;
+}
+.vb-header-actions .btn.btn-primary i {
+  color: #0A1917 !important;
+}
+
 </style>
 </head>
 <body>
@@ -1347,6 +1526,7 @@ select option{background:var(--surface2)}
     </div>
     <div class="vb-header-actions">
       <button class="btn" onclick="openImportModal()"><i class="ti ti-file-import"></i>Importar JSON</button>
+      <button class="btn" onclick="openExportModal()"><i class="ti ti-file-export"></i>Exportar JSON</button>
       <button class="btn" onclick="openDesdeIdeaModal()"><i class="ti ti-bulb"></i>Desde idea</button>
       <button class="btn"><i class="ti ti-calendar"></i>Al calendario</button>
       <button class="btn btn-primary" onclick="saveReel()"><i class="ti ti-device-floppy"></i>Guardar</button>
@@ -1904,6 +2084,34 @@ select option{background:var(--surface2)}
         </div><!-- /panel-info -->
 
         <!-- ── TAB: GUIÓN — Tabla interactiva ── -->
+        
+<!-- Datalists para Plano · Cámara y Movimiento -->
+<datalist id="plano-presets">
+  <option value="Primer plano (Close Up)"></option>
+  <option value="Plano medio corto (MCU)"></option>
+  <option value="Plano medio (Medium Shot)"></option>
+  <option value="Plano general (Wide Shot)"></option>
+  <option value="Plano detalle (Extreme Close Up)"></option>
+  <option value="POV / Cámara subjetiva"></option>
+  <option value="Cenital / Top-down"></option>
+  <option value="Contrapicado (Autoridad)"></option>
+  <option value="Picado (Vulnerabilidad)"></option>
+  <option value="Cámara en mano dinámica"></option>
+</datalist>
+
+<datalist id="movimiento-presets">
+  <option value="Estático / Trípode fijo"></option>
+  <option value="Zoom in lento (Énfasis)"></option>
+  <option value="Zoom in rápido (Snap zoom)"></option>
+  <option value="Zoom out progresivo"></option>
+  <option value="Paneo lateral (Pan L / R)"></option>
+  <option value="Tilt vertical (Arriba / Abajo)"></option>
+  <option value="Traveling / Seguimiento"></option>
+  <option value="Dolly in sutil"></option>
+  <option value="Whip pan (Transición)"></option>
+  <option value="Handheld sutil (Natural)"></option>
+</datalist>
+
         <div class="tab-panel" id="panel-guion">
           <div class="card">
             <div class="card-head">
@@ -1911,28 +2119,43 @@ select option{background:var(--surface2)}
               <div style="display:flex;gap:6px">
                 <button class="btn" style="padding:5px 10px;font-size:10.5px" onclick="openModal()"><i class="ti ti-sparkles"></i>Generar con IA</button>
                 <button class="btn" style="padding:5px 10px;font-size:10.5px" onclick="openImportModal()"><i class="ti ti-file-import"></i>Importar JSON</button>
+                <button class="btn" style="padding:5px 10px;font-size:10.5px" onclick="openExportModal()"><i class="ti ti-file-export"></i>Exportar JSON</button>
                 <button class="btn" style="padding:5px 10px;font-size:10.5px" onclick="exportGuionCSV()"><i class="ti ti-table-export"></i>CSV</button>
               </div>
             </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-              <div style="display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--text3)"><div style="width:8px;height:8px;border-radius:2px;background:rgba(42,191,176,.5)"></div>Normal</div>
-              <div style="display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--text3)"><div style="width:8px;height:8px;border-radius:2px;background:var(--amber)"></div>Re-hook</div>
-              <div style="display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--text3)"><div style="width:8px;height:8px;border-radius:2px;background:#5ba3f5"></div>PIP / B-roll</div>
-              <div style="display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--text3)"><div style="width:8px;height:8px;border-radius:2px;background:#5ad0a0"></div>CTA</div>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+              <!-- SWITCHER DE HOOK A LA IZQUIERDA -->
+              <div id="guion-hook-switcher" style="display:inline-flex;align-items:center;gap:6px;padding:3px 8px;background:var(--surface2);border:1px solid var(--border2);border-radius:20px;">
+                <span style="font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700;margin-left:4px;">PROBAR HOOK:</span>
+                <button type="button" class="hk-cycle-pill active" id="hk-btn-1" onclick="switchActiveHookInGuion(1)" title="Cargar Hook 1 y su Cuello">⚡ Hook 1</button>
+                <button type="button" class="hk-cycle-pill" id="hk-btn-2" onclick="switchActiveHookInGuion(2)" title="Cargar Hook 2 y su Cuello">⚡ Hook 2</button>
+                <button type="button" class="hk-cycle-pill" id="hk-btn-3" onclick="switchActiveHookInGuion(3)" title="Cargar Hook 3 y su Cuello">⚡ Hook 3</button>
+              </div>
+
+              <!-- LEYENDA DE 7 TIPOS -->
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--text3)">
+                <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#2abfb0"></div>Hook</div>
+                <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#b48ef0"></div>Cuello</div>
+                <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#5ba3f5"></div>Desarrollo 1</div>
+                <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#f5935a"></div>Re-hook</div>
+                <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#38bdf8"></div>Desarrollo 2</div>
+                <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#facc15"></div>Conclusión</div>
+                <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#5ad0a0"></div>CTA</div>
+              </div>
             </div>
             <div style="overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--border2);margin-bottom:10px">
-              <table style="width:100%;border-collapse:collapse;font-size:11.5px;min-width:860px" id="guion-table">
+              <table style="width:100%;border-collapse:collapse;font-size:11.5px;min-width:980px" id="guion-table">
                 <thead>
                   <tr style="background:rgba(0,0,0,.25)">
-                    <th style="width:44px;text-align:center;padding:8px 4px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border)">#</th>
-                    <th style="width:72px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Tiempo</th>
+                    <th style="width:74px;text-align:center;padding:8px 4px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border)"># · Tipo</th>
+                    <th style="width:96px;padding:8px 6px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:center">Tiempo</th>
                     <th style="padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Diálogo / Acción</th>
-                    <th style="width:100px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Plano · Cámara</th>
-                    <th style="width:90px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Movimiento</th>
-                    <th style="width:100px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Texto pantalla</th>
-                    <th style="width:100px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">PIP / B-roll</th>
-                    <th style="width:100px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Notas dirección</th>
-                    <th style="width:28px;border-bottom:1px solid var(--border)"></th>
+                    <th style="width:120px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Plano · Cámara</th>
+                    <th style="width:115px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Movimiento</th>
+                    <th style="width:110px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Texto pantalla</th>
+                    <th style="width:105px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">PIP / B-roll</th>
+                    <th style="width:105px;padding:8px 10px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:left">Notas dirección</th>
+                    <th style="width:68px;padding:8px 4px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);text-align:center">Acciones</th>
                   </tr>
                 </thead>
                 <tbody id="guion-tbody"></tbody>
@@ -1946,97 +2169,228 @@ select option{background:var(--surface2)}
 
         <!-- ── TAB: HOOKS & CTA ── -->
         <div class="tab-panel" id="panel-hooks">
-          <div class="hooks-tab-grid">
-            <div class="card">
-            <div class="card-head">
-              <div class="card-title"><i class="ti ti-bolt"></i>Hooks propuestos</div>
-              <button class="btn" style="padding:5px 10px;font-size:10.5px" onclick="openModal()"><i class="ti ti-sparkles"></i>Generar con IA</button>
-            </div>
-            <div style="margin-bottom:14px">
-              <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px">Hook A <span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--text3);font-size:9.5px">— tipo emocional</span></div>
-              <div style="padding:11px 12px 11px 14px;background:var(--surface2);border-radius:var(--r-sm);border-left:2.5px solid var(--teal);margin-bottom:0">
-                <div id="ha-tipo" style="font-size:9.5px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin-bottom:6px">Emocional · Reconocimiento directo</div>
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">Escena <span style="text-transform:none;letter-spacing:0;font-weight:300;font-size:9.5px">(qué se ve)</span></div>
-                <input type="text" id="ha-escena" placeholder="Juan a cámara, plano medio, fondo limpio" style="margin-bottom:8px">
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">Texto en pantalla <span style="text-transform:none;letter-spacing:0;font-weight:300;font-size:9.5px">(máx 7 palabras)</span></div>
-                <input type="text" id="ha-vis" placeholder="Años intentando." style="margin-bottom:8px">
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">Verbal <span style="text-transform:none;letter-spacing:0;font-weight:300;font-size:9.5px">(lo que dice el Dr.)</span></div>
-                <textarea id="ha-verb" rows="2" placeholder='"Si llevas años haciendo todo bien y el peso no baja — esto es para ti."'></textarea>
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin:8px 0 4px">Sonido</div>
-                <input type="text" id="ha-sonido" placeholder="Silencio hasta la frase clave">
-              </div>
-            </div>
-            <div style="margin-bottom:14px">
-              <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px">Hook B <span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--text3);font-size:9.5px">— pregunta incómoda</span></div>
-              <div style="padding:11px 12px 11px 14px;background:var(--surface2);border-radius:var(--r-sm);border-left:2.5px solid #b48ef0">
-                <div id="hb-tipo" style="font-size:9.5px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#b48ef0;margin-bottom:6px">Pregunta incómoda</div>
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">Escena</div>
-                <input type="text" id="hb-escena" placeholder="Corte a paciente hablando" style="margin-bottom:8px">
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">Texto en pantalla</div>
-                <input type="text" id="hb-vis" placeholder="¿Por qué no puedo bajar de peso?" style="margin-bottom:8px">
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">Verbal</div>
-                <textarea id="hb-verb" rows="2" placeholder='"Antes de responder eso, quiero que sepas algo: la culpa no es tuya."'></textarea>
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin:8px 0 4px">Sonido</div>
-                <input type="text" id="hb-sonido" placeholder="Se corta la música">
-              </div>
-            </div>
-            <div style="margin-bottom:18px">
-              <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px">Hook C <span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--text3);font-size:9.5px">— contraste / dato</span></div>
-              <div style="padding:11px 12px 11px 14px;background:var(--surface2);border-radius:var(--r-sm);border-left:2.5px solid #f5935a">
-                <div id="hc-tipo" style="font-size:9.5px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#f5935a;margin-bottom:6px">Contraste · Dato científico</div>
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">Escena</div>
-                <input type="text" id="hc-escena" placeholder="Plano detalle, gráfico simple en pantalla" style="margin-bottom:8px">
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">Texto en pantalla</div>
-                <input type="text" id="hc-vis" placeholder="No es voluntad. Es biología." style="margin-bottom:8px">
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">Verbal</div>
-                <textarea id="hc-verb" rows="2" placeholder='"El 95% de personas que pierden peso con dieta lo recuperan. No porque fallen — porque el cuerpo está diseñado para hacerlo."'></textarea>
-                <div style="font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin:8px 0 4px">Sonido</div>
-                <input type="text" id="hc-sonido" placeholder="Golpe sonoro coincide con el dato">
-              </div>
-            </div>
-          </div><!-- /card (left column) -->
+          <!-- FILA SUPERIOR: 3 CARDS DE HOOKS (Hook 1, Hook 2, Hook 3) -->
+          <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;margin-bottom:14px;">
 
-          <!-- Right Column: Call to action -->
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title"><i class="ti ti-message-circle"></i>Call to action</div>
+            <!-- HOOK 1 -->
+            <div class="hk-compact-card" style="border-left:3.5px solid var(--teal);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border2);">
+                <div>
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--teal);"><i class="ti ti-bolt"></i> Hook 1</span>
+                  <span id="ha-tipo" style="font-size:9px;color:var(--text3);margin-left:4px;">Emocional</span>
+                </div>
+                <button type="button" class="btn" onclick="migrarHooksAlGuion(1)" style="padding:2px 8px;font-size:9.5px;background:rgba(42,191,176,0.15);border:1px solid var(--teal);border-radius:12px;color:var(--teal);cursor:pointer;" title="Migrar Hook 1 y su Cuello al inicio del Guión"><i class="ti ti-arrow-right"></i> Usar en Guión</button>
+              </div>
+
+              <!-- Hook verbal -->
+              <div class="hk-compact-label">Diálogo Hook (0–3s)</div>
+              <textarea id="ha-verb" rows="2" style="width:100%;font-size:11px;padding:6px 8px;min-height:48px;margin-bottom:6px;resize:none;" placeholder='"Si llevas años haciendo todo bien y el peso no baja..."'>"Si llevas años haciendo todo bien y el peso no baja — esto es para ti."</textarea>
+
+              <!-- Cuello único (3-6s) -->
+              <div class="hk-compact-label" style="color:var(--teal);"><i class="ti ti-link"></i> Cuello (3–6s · Enlace con cuerpo)</div>
+              <textarea id="ha-cuello" rows="2" style="width:100%;font-size:11px;padding:6px 8px;min-height:48px;margin-bottom:8px;resize:none;border-left:2.5px solid var(--teal);" placeholder='Texto del cuello que conecta con el problema o solución...'>"Y no es falta de voluntad, es un punto de ajuste biológico que nadie te explicó."</textarea>
+
+              <!-- Plano y Movimiento -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">Plano · Cámara</div>
+                  <input type="text" id="ha-plano" list="plano-presets" value="Juan a cámara, plano medio" style="width:100%;font-size:10.5px;padding:4px 6px;" oninput="document.getElementById('ha-escena').value=this.value;">
+                  <input type="hidden" id="ha-escena" value="Juan a cámara, plano medio">
+                </div>
+                <div>
+                  <div class="hk-compact-label">Movimiento</div>
+                  <input type="text" id="ha-mov" list="movimiento-presets" value="Zoom in lento (Énfasis)" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+              </div>
+
+              <!-- Texto y PIP -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">Texto pantalla</div>
+                  <input type="text" id="ha-vis" value="Años intentando." style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <div>
+                  <div class="hk-compact-label">PIP / B-roll</div>
+                  <input type="text" id="ha-pip" placeholder="Clip / Gráfico" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+              </div>
+
+              <!-- Notas / Sonido -->
+              <div>
+                <div class="hk-compact-label">Notas / Sonido</div>
+                <input type="text" id="ha-notas" value="Silencio hasta la frase clave" style="width:100%;font-size:10.5px;padding:4px 6px;" oninput="document.getElementById('ha-sonido').value=this.value;">
+                <input type="hidden" id="ha-sonido" value="Silencio hasta la frase clave">
+              </div>
             </div>
-            <div style="background:var(--surface2);border:1px solid rgba(42,191,176,.18);border-radius:var(--r-sm);padding:12px">
-              <div class="field">
-                <div class="flabel">CTA verbal <span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--text3)">(lo que dice el Dr. al final)</span></div>
-                <textarea id="cta-verbal" rows="2" placeholder='"Si esto resonó contigo, escríbeme — sin compromiso, solo hablamos."'></textarea>
+
+            <!-- HOOK 2 -->
+            <div class="hk-compact-card" style="border-left:3.5px solid #b48ef0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border2);">
+                <div>
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#b48ef0;"><i class="ti ti-bolt"></i> Hook 2</span>
+                  <span id="hb-tipo" style="font-size:9px;color:var(--text3);margin-left:4px;">Pregunta Incómoda</span>
+                </div>
+                <button type="button" class="btn" onclick="migrarHooksAlGuion(2)" style="padding:2px 8px;font-size:9.5px;background:rgba(180,142,240,0.15);border:1px solid #b48ef0;border-radius:12px;color:#b48ef0;cursor:pointer;" title="Migrar Hook 2 y su Cuello al inicio del Guión"><i class="ti ti-arrow-right"></i> Usar en Guión</button>
               </div>
-              <div class="frow" style="margin-top:10px">
-                <div class="field">
-                  <div class="flabel">CTA visual</div>
-                  <input type="text" id="cta-visual" placeholder="Comparte · Escríbeme">
+
+              <!-- Hook verbal -->
+              <div class="hk-compact-label">Diálogo Hook (0–3s)</div>
+              <textarea id="hb-verb" rows="2" style="width:100%;font-size:11px;padding:6px 8px;min-height:48px;margin-bottom:6px;resize:none;" placeholder='"Antes de responder eso, quiero que sepas algo..."'>"Antes de responder eso, quiero que sepas algo: la culpa no es tuya."</textarea>
+
+              <!-- Cuello único (3-6s) -->
+              <div class="hk-compact-label" style="color:#b48ef0;"><i class="ti ti-link"></i> Cuello (3–6s · Enlace con cuerpo)</div>
+              <textarea id="hb-cuello" rows="2" style="width:100%;font-size:11px;padding:6px 8px;min-height:48px;margin-bottom:8px;resize:none;border-left:2.5px solid #b48ef0;" placeholder='Texto del cuello que conecta con el problema o solución...'>"La mayoría cree que es falta de disciplina, pero la evidencia médica muestra otra realidad."</textarea>
+
+              <!-- Plano y Movimiento -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">Plano · Cámara</div>
+                  <input type="text" id="hb-plano" list="plano-presets" value="Primer plano (Close Up)" style="width:100%;font-size:10.5px;padding:4px 6px;" oninput="document.getElementById('hb-escena').value=this.value;">
+                  <input type="hidden" id="hb-escena" value="Primer plano (Close Up)">
                 </div>
-                <div class="field">
-                  <div class="flabel">Palabra clave</div>
-                  <input type="text" id="cta-kw" placeholder="Comenta LISTO y...">
+                <div>
+                  <div class="hk-compact-label">Movimiento</div>
+                  <input type="text" id="hb-mov" list="movimiento-presets" value="Estático / Trípode fijo" style="width:100%;font-size:10.5px;padding:4px 6px;">
                 </div>
               </div>
-              <div class="frow" style="margin-top:10px">
-                <div class="field">
-                  <div class="flabel">Tipo de CTA (doc. 12)</div>
-                  <select id="cta-tipo" style="height: 26px; padding: 0 24px 0 12px; border-radius: 20px !important; font-size: 11px; background-color: var(--surface2); border: 1px solid var(--border2); color: var(--text2); outline: none; cursor: pointer; width: 100%; -webkit-appearance: none; -moz-appearance: none; appearance: none;">
-                    <option value="Implícito">Implícito</option>
-                    <option value="Integrado">Integrado</option>
-                    <option value="Explícito">Explícito</option>
-                  </select>
+
+              <!-- Texto y PIP -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">Texto pantalla</div>
+                  <input type="text" id="hb-vis" value="¿Por qué no puedo bajar de peso?" style="width:100%;font-size:10.5px;padding:4px 6px;">
                 </div>
-                <div class="field">
-                  <div class="flabel">Nivel de fricción</div>
-                  <select id="cta-friccion" style="height: 26px; padding: 0 24px 0 12px; border-radius: 20px !important; font-size: 11px; background-color: var(--surface2); border: 1px solid var(--border2); color: var(--text2); outline: none; cursor: pointer; width: 100%; -webkit-appearance: none; -moz-appearance: none; appearance: none;">
-                    <option value="Baja">Baja (compartir, guardar)</option>
-                    <option value="Media">Media (seguir, escribir)</option>
-                    <option value="Alta">Alta (agendar, solicitar)</option>
-                  </select>
+                <div>
+                  <div class="hk-compact-label">PIP / B-roll</div>
+                  <input type="text" id="hb-pip" placeholder="Reacción / B-roll" style="width:100%;font-size:10.5px;padding:4px 6px;">
                 </div>
+              </div>
+
+              <!-- Notas / Sonido -->
+              <div>
+                <div class="hk-compact-label">Notas / Sonido</div>
+                <input type="text" id="hb-notas" value="Se corta la música" style="width:100%;font-size:10.5px;padding:4px 6px;" oninput="document.getElementById('hb-sonido').value=this.value;">
+                <input type="hidden" id="hb-sonido" value="Se corta la música">
               </div>
             </div>
-          </div><!-- /card (right column) -->
-          </div><!-- /hooks-tab-grid -->
+
+            <!-- HOOK 3 -->
+            <div class="hk-compact-card" style="border-left:3.5px solid #f5935a;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border2);">
+                <div>
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#f5935a;"><i class="ti ti-bolt"></i> Hook 3</span>
+                  <span id="hc-tipo" style="font-size:9px;color:var(--text3);margin-left:4px;">Dato / Revelación</span>
+                </div>
+                <button type="button" class="btn" onclick="migrarHooksAlGuion(3)" style="padding:2px 8px;font-size:9.5px;background:rgba(245,147,90,0.15);border:1px solid #f5935a;border-radius:12px;color:#f5935a;cursor:pointer;" title="Migrar Hook 3 y su Cuello al inicio del Guión"><i class="ti ti-arrow-right"></i> Usar en Guión</button>
+              </div>
+
+              <!-- Hook verbal -->
+              <div class="hk-compact-label">Diálogo Hook (0–3s)</div>
+              <textarea id="hc-verb" rows="2" style="width:100%;font-size:11px;padding:6px 8px;min-height:48px;margin-bottom:6px;resize:none;" placeholder='"El 95% de personas que hacen dieta lo recuperan..."'>"El 95% de personas que pierden peso con dieta lo recuperan. No por fallar — por biología."</textarea>
+
+              <!-- Cuello único (3-6s) -->
+              <div class="hk-compact-label" style="color:#f5935a;"><i class="ti ti-link"></i> Cuello (3–6s · Enlace con cuerpo)</div>
+              <textarea id="hc-cuello" rows="2" style="width:100%;font-size:11px;padding:6px 8px;min-height:48px;margin-bottom:8px;resize:none;border-left:2.5px solid #f5935a;" placeholder='Texto del cuello que conecta con el problema o solución...'>"Para romper ese ciclo, hay 3 mecanismos que tu cuerpo activa cuando estás en déficit."</textarea>
+
+              <!-- Plano y Movimiento -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">Plano · Cámara</div>
+                  <input type="text" id="hc-plano" list="plano-presets" value="Plano medio (Medium Shot)" style="width:100%;font-size:10.5px;padding:4px 6px;" oninput="document.getElementById('hc-escena').value=this.value;">
+                  <input type="hidden" id="hc-escena" value="Plano medio (Medium Shot)">
+                </div>
+                <div>
+                  <div class="hk-compact-label">Movimiento</div>
+                  <input type="text" id="hc-mov" list="movimiento-presets" value="Zoom in rápido (Snap zoom)" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+              </div>
+
+              <!-- Texto y PIP -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">Texto pantalla</div>
+                  <input type="text" id="hc-vis" value="No es voluntad. Es biología." style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <div>
+                  <div class="hk-compact-label">PIP / B-roll</div>
+                  <input type="text" id="hc-pip" placeholder="Gráfico estadístico" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+              </div>
+
+              <!-- Notas / Sonido -->
+              <div>
+                <div class="hk-compact-label">Notas / Sonido</div>
+                <input type="text" id="hc-notas" value="Golpe sonoro coincide con el dato" style="width:100%;font-size:10.5px;padding:4px 6px;" oninput="document.getElementById('hc-sonido').value=this.value;">
+                <input type="hidden" id="hc-sonido" value="Golpe sonoro coincide con el dato">
+              </div>
+            </div>
+
+          </div><!-- /grid 3 columns -->
+
+          <!-- FILA INFERIOR: CARD HORIZONTAL CALL TO ACTION (OCUPANDO TODO EL ANCHO) -->
+          <div class="card" style="margin-bottom:0;padding:12px 16px;background:var(--surface2);border:1px solid rgba(42,191,176,.18);border-radius:var(--r-md);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div class="card-title" style="margin:0;font-size:12px;font-weight:700;"><i class="ti ti-message-circle" style="color:var(--teal);"></i> Call to Action (Cierre del Reel)</div>
+              <button type="button" class="btn" onclick="migrarHooksAlGuion(1)" style="padding:4px 14px;background:var(--teal);color:#0a1917;font-weight:700;font-size:10.5px;border-radius:18px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(42,191,176,0.25);">
+                <i class="ti ti-arrow-right"></i> Migrar al Guión
+              </button>
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1fr 1fr 130px 130px;gap:10px;align-items:center;">
+              <div>
+                <div class="hk-compact-label">CTA verbal <span style="font-weight:300;">(lo que dice al final)</span></div>
+                <input type="text" id="cta-verbal" placeholder='"Si esto resonó contigo, escríbeme — sin compromiso, solo hablamos."' value='"Si esto resonó contigo, escríbeme — sin compromiso, solo hablamos."' style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
+              </div>
+              <div>
+                <div class="hk-compact-label">CTA visual</div>
+                <input type="text" id="cta-visual" placeholder="Comparte · Escríbeme" value="Comparte · Escríbeme" style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
+              </div>
+              <div>
+                <div class="hk-compact-label">Palabra clave</div>
+                <input type="text" id="cta-kw" placeholder="Comenta LISTO y..." value="Comenta LISTO" style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
+              </div>
+              <div>
+                <div class="hk-compact-label">Tipo CTA</div>
+                <select id="cta-tipo" style="width:100%;height:30px;padding:0 8px;border-radius:5px;font-size:11px;background-color:rgba(0,0,0,0.2);border:1px solid var(--border2);color:var(--text2);outline:none;cursor:pointer;">
+                  <option value="Implícito">Implícito</option>
+                  <option value="Integrado">Integrado</option>
+                  <option value="Explícito">Explícito</option>
+                </select>
+              </div>
+              <div>
+                <div class="hk-compact-label">Fricción</div>
+                <select id="cta-friccion" style="width:100%;height:30px;padding:0 8px;border-radius:5px;font-size:11px;background-color:rgba(0,0,0,0.2);border:1px solid var(--border2);color:var(--text2);outline:none;cursor:pointer;">
+                  <option value="Baja">Baja (compartir)</option>
+                  <option value="Media">Media (escribir)</option>
+                  <option value="Alta">Alta (agendar)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- NUEVA LÍNEA: VINCULAR LEAD MAGNET (PDF / URL DRIVE) Y MANYCHAT CONECTADO -->
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);display:grid;grid-template-columns:220px 1fr 36px 190px;gap:10px;align-items:center;">
+              <div>
+                <div class="hk-compact-label" style="color:var(--teal);"><i class="ti ti-file-text"></i> Vincular Lead Magnet</div>
+                <input type="text" id="cta-lm-nombre" placeholder="Ej: Guía de 3 pasos (PDF)" style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
+              </div>
+              <div>
+                <div class="hk-compact-label"><i class="ti ti-link"></i> URL Drive / Enlace PDF / Recurso</div>
+                <input type="url" id="cta-lm-url" placeholder="https://drive.google.com/... (enlace a Drive o PDF)" style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
+              </div>
+              <div style="padding-top:15px;">
+                <button type="button" class="btn" onclick="openLeadMagnetLink()" title="Abrir link de Drive / PDF en pestaña nueva" style="height:30px;width:34px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(42,191,176,0.12);border:1px solid var(--border2);border-radius:5px;color:var(--teal);cursor:pointer;">
+                  <i class="ti ti-external-link" style="font-size:14px;"></i>
+                </button>
+              </div>
+              <div style="padding-top:15px;">
+                <label id="label-manychat" style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:5px 12px;background:rgba(0,0,0,0.25);border:1px solid var(--border2);border-radius:20px;transition:all .15s;user-select:none;width:100%;box-sizing:border-box;">
+                  <input type="checkbox" id="cta-manychat" style="accent-color:var(--teal);width:14px;height:14px;cursor:pointer;" onchange="updateManyChatVisual(this)">
+                  <span style="font-size:10.5px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:5px;">
+                    <i class="ti ti-robot" style="color:#5ba3f5;font-size:13px;"></i> ManyChat conectado
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
         </div><!-- /panel-hooks -->
 
         <!-- ── TAB: BRIEF VISUAL ── -->
@@ -2489,81 +2843,538 @@ function toggleTheme(){
 let rowCount = 0;
 let activeColorRow = null;
 
-const ROW_BG = { normal: 'transparent', rehook: 'rgba(201,134,42,.09)', pip: 'rgba(91,163,245,.07)', cta: 'rgba(90,210,160,.07)' };
-const ROW_DOT = { normal: 'rgba(42,191,176,.4)', rehook: '#C9862A', pip: '#5ba3f5', cta: '#5ad0a0' };
-const ROW_BORDER_LEFT = { normal: 'none', rehook: '2.5px solid #C9862A', pip: '2.5px solid #5ba3f5', cta: '2.5px solid #5ad0a0' };
+const ROW_TYPES = ['hook', 'cuello', 'desarrollo1', 'rehook', 'desarrollo2', 'conclusion', 'cta'];
+const ROW_TYPE_NAMES = {
+  hook: 'Hook',
+  cuello: 'Cuello',
+  desarrollo1: 'Desarrollo 1',
+  rehook: 'Re-hook',
+  desarrollo2: 'Desarrollo 2',
+  conclusion: 'Conclusión',
+  cta: 'CTA',
+  normal: 'Hook',
+  pip: 'Desarrollo 1'
+};
 
-function addGuionRow(d = {}) {
+const ROW_DOT = {
+  hook: '#2abfb0',
+  cuello: '#b48ef0',
+  desarrollo1: '#5ba3f5',
+  rehook: '#f5935a',
+  desarrollo2: '#38bdf8',
+  conclusion: '#facc15',
+  cta: '#5ad0a0',
+  normal: '#2abfb0',
+  pip: '#5ba3f5'
+};
+
+const ROW_BG = {
+  hook: 'rgba(42,191,176,.06)',
+  cuello: 'rgba(180,142,240,.06)',
+  desarrollo1: 'rgba(91,163,245,.06)',
+  rehook: 'rgba(245,147,90,.06)',
+  desarrollo2: 'rgba(56,189,248,.06)',
+  conclusion: 'rgba(250,204,21,.06)',
+  cta: 'rgba(90,208,160,.06)',
+  normal: 'rgba(42,191,176,.06)',
+  pip: 'rgba(91,163,245,.06)'
+};
+
+const ROW_BORDER_LEFT = {
+  hook: '3.5px solid #2abfb0',
+  cuello: '3.5px solid #b48ef0',
+  desarrollo1: '3.5px solid #5ba3f5',
+  rehook: '3.5px solid #f5935a',
+  desarrollo2: '3.5px solid #38bdf8',
+  conclusion: '3.5px solid #facc15',
+  cta: '3.5px solid #5ad0a0',
+  normal: '3.5px solid #2abfb0',
+  pip: '3.5px solid #5ba3f5'
+};
+
+let draggedRow = null;
+
+function setupRowDragAndDrop(tr) {
+  const handle = tr.querySelector('.row-drag-handle');
+  if (handle) {
+    handle.addEventListener('dragstart', (e) => {
+      draggedRow = tr;
+      tr.classList.add('guion-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', tr.id);
+    });
+  }
+  
+  tr.addEventListener('dragstart', (e) => {
+    // If drag originated outside inputs/textareas
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
+      e.preventDefault();
+      return;
+    }
+    draggedRow = tr;
+    tr.classList.add('guion-dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', tr.id);
+  });
+  
+  tr.addEventListener('dragend', () => {
+    if (draggedRow) draggedRow.classList.remove('guion-dragging');
+    draggedRow = null;
+    document.querySelectorAll('#guion-tbody tr').forEach(r => {
+      r.classList.remove('drag-over-top', 'drag-over-bottom');
+    });
+    renumberGuionRows();
+  });
+  
+  tr.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    if (!draggedRow || draggedRow === tr) return;
+    const rect = tr.getBoundingClientRect();
+    const mid = rect.top + rect.height / 2;
+    if (e.clientY < mid) {
+      tr.classList.add('drag-over-top');
+      tr.classList.remove('drag-over-bottom');
+    } else {
+      tr.classList.add('drag-over-bottom');
+      tr.classList.remove('drag-over-top');
+    }
+  });
+  
+  tr.addEventListener('dragleave', () => {
+    tr.classList.remove('drag-over-top', 'drag-over-bottom');
+  });
+  
+  tr.addEventListener('drop', (e) => {
+    e.preventDefault();
+    if (!draggedRow || draggedRow === tr) return;
+    const rect = tr.getBoundingClientRect();
+    const mid = rect.top + rect.height / 2;
+    if (e.clientY < mid) {
+      tr.parentNode.insertBefore(draggedRow, tr);
+    } else {
+      tr.parentNode.insertBefore(draggedRow, tr.nextSibling);
+    }
+    tr.classList.remove('drag-over-top', 'drag-over-bottom');
+    renumberGuionRows();
+    highlightRow(draggedRow);
+  });
+}
+
+function parseTimeWindow(strVal) {
+  if (!strVal) return { start: 0, end: 3 };
+  const matches = String(strVal).match(/(\d+)/g);
+  if (matches && matches.length >= 2) {
+    return { start: parseInt(matches[0], 10), end: parseInt(matches[1], 10) };
+  } else if (matches && matches.length === 1) {
+    const s = parseInt(matches[0], 10);
+    return { start: s, end: s + 3 };
+  }
+  return { start: 0, end: 3 };
+}
+
+function getNextAutoTime() {
+  const rows = document.querySelectorAll('#guion-tbody tr');
+  if (rows.length === 0) return { start: 0, end: 3, formatted: '0–3s' };
+  const lastRow = rows[rows.length - 1];
+  const finInp = lastRow.querySelector('.field-t-fin');
+  if (finInp && finInp.value !== '') {
+    const prevEnd = parseInt(finInp.value, 10);
+    const s = !isNaN(prevEnd) ? prevEnd + 1 : rows.length * 3 + 1;
+    const e = s + 2;
+    return { start: s, end: e, formatted: `${s}–${e}s` };
+  }
+  const timeInp = lastRow.querySelector('.field-tiempo');
+  if (timeInp && timeInp.value) {
+    const tw = parseTimeWindow(timeInp.value);
+    const s = tw.end + 1;
+    const e = s + 2;
+    return { start: s, end: e, formatted: `${s}–${e}s` };
+  }
+  const s = rows.length * 3 + 1;
+  const e = s + 2;
+  return { start: s, end: e, formatted: `${s}–${e}s` };
+}
+
+function updateTimeOutput(rowId) {
+  const tr = document.getElementById('gr-' + rowId);
+  if (!tr) return;
+  const iniInp = tr.querySelector('.field-t-ini');
+  const finInp = tr.querySelector('.field-t-fin');
+  const outInp = tr.querySelector('.field-tiempo');
+  const s = iniInp ? parseInt(iniInp.value, 10) || 0 : 0;
+  const e = finInp ? parseInt(finInp.value, 10) || (s + 3) : (s + 3);
+  if (outInp) outInp.value = `${s}–${e}s`;
+}
+
+function stepInitSec(rowId, delta) {
+  const tr = document.getElementById('gr-' + rowId);
+  if (!tr) return;
+  const iniInp = tr.querySelector('.field-t-ini');
+  if (!iniInp) return;
+  let val = parseInt(iniInp.value, 10);
+  if (isNaN(val)) val = 0;
+  val = Math.max(0, val + delta);
+  iniInp.value = val;
+  updateTimeOutput(rowId);
+}
+
+function stepFinalSec(rowId, delta) {
+  const tr = document.getElementById('gr-' + rowId);
+  if (!tr) return;
+  const finInp = tr.querySelector('.field-t-fin');
+  if (!finInp) return;
+  let val = parseInt(finInp.value, 10);
+  if (isNaN(val)) val = 3;
+  val = Math.max(0, val + delta);
+  finInp.value = val;
+  updateTimeOutput(rowId);
+}
+
+function cycleRowType(rowId) {
+  const tr = document.getElementById('gr-' + rowId);
+  if (!tr) return;
+  const current = tr.dataset.rowtype || 'hook';
+  const nextIdx = (ROW_TYPES.indexOf(current) + 1) % ROW_TYPES.length;
+  const next = ROW_TYPES[nextIdx];
+  applyRowType(tr, next);
+}
+
+function applyRowType(tr, type) {
+  const t = ROW_TYPES.includes(type) ? type : (type === 'normal' ? 'hook' : (type === 'pip' ? 'desarrollo1' : 'hook'));
+  tr.dataset.rowtype = t;
+  tr.style.background = ROW_BG[t] || 'transparent';
+  if (tr.firstElementChild) {
+    tr.firstElementChild.style.borderLeft = ROW_BORDER_LEFT[t] || 'none';
+  }
+  const dot = tr.querySelector('.row-color-dot');
+  if (dot) {
+    dot.style.background = ROW_DOT[t];
+    dot.style.boxShadow = `0 0 6px ${ROW_DOT[t]}55`;
+  }
+  const label = tr.querySelector('.row-type-label');
+  if (label) {
+    label.textContent = ROW_TYPE_NAMES[t] || 'Hook';
+    label.style.color = ROW_DOT[t];
+  }
+}
+
+function addGuionRow(d = {}, insertAfterTr = null) {
   rowCount++;
   const tbody = document.getElementById('guion-tbody');
-  const tipo  = d.tipo || 'normal';
-  const tr    = document.createElement('tr');
-  tr.id               = 'gr-' + rowCount;
-  tr.dataset.rowtype  = tipo;
-  tr.style.background = d.bg || ROW_BG[tipo];
-
-  const typeOpts = ['normal','rehook','pip','cta']
-    .map(t => `<option value="${t}" ${tipo===t?'selected':''}>${t==='normal'?'Normal':t==='rehook'?'Re-hook':t==='pip'?'PIP / B-roll':'CTA'}</option>`).join('');
+  const rawTipo = d.tipo || (tbody.querySelectorAll('tr').length === 0 ? 'hook' : (tbody.querySelectorAll('tr').length === 1 ? 'cuello' : 'desarrollo1'));
+  const tipo = ROW_TYPES.includes(rawTipo) ? rawTipo : (rawTipo === 'normal' ? 'hook' : (rawTipo === 'pip' ? 'desarrollo1' : 'hook'));
+  
+  const tr = document.createElement('tr');
+  tr.id = 'gr-' + rowCount;
+  tr.dataset.rowtype = tipo;
+  tr.draggable = true;
+  tr.style.background = d.bg || ROW_BG[tipo] || 'transparent';
 
   const tdStyle = `border-bottom:0.5px solid rgba(244,245,240,.05);vertical-align:top;padding:0;`;
-  const firstTdBorder = ROW_BORDER_LEFT[tipo] !== 'none' ? `border-left:${ROW_BORDER_LEFT[tipo]};` : '';
+  const firstTdBorder = ROW_BORDER_LEFT[tipo] ? `border-left:${ROW_BORDER_LEFT[tipo]};` : '';
+  
+  let tw;
+  if (d.tiempo !== undefined && d.tiempo !== '') {
+    tw = parseTimeWindow(d.tiempo);
+  } else {
+    tw = getNextAutoTime();
+  }
+  const tiempoVal = `${tw.start}–${tw.end}s`;
+  
+  const dialogoVal = d.dialogo || d.verbal || '';
+  const planoVal = d.plano || d.escena || '';
+  const movVal = d.movimiento || '';
+  const textoVal = d.texto || d.visual || '';
+  const pipVal = d.pip || '';
+  const notasVal = d.notas || d.notes || d.sonido || '';
+  
+  const currentTotal = tbody.querySelectorAll('tr').length;
+  const displayNum = String(currentTotal + 1).padStart(2, '0');
 
   tr.innerHTML = `
-    <td style="${tdStyle}${firstTdBorder}width:44px;padding:6px 4px;">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-        <span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;color:rgba(42,191,176,.35);">${String(rowCount).padStart(2,'0')}</span>
-        <div class="row-color-dot" style="width:10px;height:10px;border-radius:50%;cursor:pointer;border:1.5px solid rgba(255,255,255,.15);background:${d.dotColor||ROW_DOT[tipo]};" onclick="openCpop(this,${rowCount})" title="Color de fila"></div>
+    <td style="${tdStyle}${firstTdBorder}width:74px;padding:6px 4px;text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:4px;">
+        <div class="row-drag-handle" draggable="true" title="Arrastra para reordenar esta escena" style="cursor:grab;color:var(--text3);padding:2px 1px;display:flex;align-items:center;">
+          <i class="ti ti-grip-vertical" style="font-size:14px;opacity:0.6;"></i>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+          <span class="row-num" style="font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:400;color:rgba(42,191,176,.6);line-height:1;">${displayNum}</span>
+          <div class="row-color-dot" style="width:13px;height:13px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.2);background:${ROW_DOT[tipo]};box-shadow:0 0 6px ${ROW_DOT[tipo]}55;" onclick="cycleRowType(${rowCount})" title="Clic para alternar: Hook, Cuello, Desarrollo 1, Re-hook, Desarrollo 2, Conclusión, CTA"></div>
+          <span class="row-type-label" style="font-size:7.5px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:${ROW_DOT[tipo]};line-height:1;white-space:nowrap;">${ROW_TYPE_NAMES[tipo] || 'Hook'}</span>
+        </div>
       </div>
     </td>
-    <td style="${tdStyle}width:72px;">
-      <div style="display:flex;flex-direction:column;align-items:center;padding:8px 6px;gap:5px;">
-        <input value="${d.tiempo||'0–2s'}" placeholder="0–2s" style="width:58px;text-align:center;background:rgba(42,191,176,.08);border:1px solid rgba(42,191,176,.2);border-radius:6px;padding:3px 4px;color:var(--teal);font-size:10px;font-weight:500;font-family:'Archivo',sans-serif;outline:none;">
-        <select onchange="changeType(this,${rowCount})" style="background:transparent;border:1px solid rgba(244,245,240,.15);border-radius:10px;padding:2px 5px;font-size:9.5px;font-weight:500;font-family:'Archivo',sans-serif;color:var(--text2);cursor:pointer;outline:none;max-width:64px;">${typeOpts}</select>
+    <td style="${tdStyle}width:96px;padding:8px 3px;">
+      <div style="display:inline-flex;align-items:center;gap:2px;background:rgba(42,191,176,.06);border:1px solid rgba(42,191,176,.22);border-radius:6px;padding:2px 3px;">
+        <div style="display:flex;flex-direction:column;gap:1px;">
+          <button type="button" class="time-step-btn" onclick="stepInitSec(${rowCount}, 1)" title="+1s inicio"><i class="ti ti-chevron-up"></i></button>
+          <button type="button" class="time-step-btn" onclick="stepInitSec(${rowCount}, -1)" title="-1s inicio"><i class="ti ti-chevron-down"></i></button>
+        </div>
+        <input class="field-t-ini" value="${tw.start}" style="width:18px;text-align:center;background:transparent;border:none;color:var(--teal);font-size:10.5px;font-weight:700;font-family:'Archivo',sans-serif;outline:none;padding:0;" oninput="updateTimeOutput(${rowCount})" onchange="updateTimeOutput(${rowCount})">
+        <span style="color:var(--text3);font-size:10px;font-weight:600;user-select:none;">–</span>
+        <input class="field-t-fin" value="${tw.end}" style="width:18px;text-align:center;background:transparent;border:none;color:var(--teal);font-size:10.5px;font-weight:700;font-family:'Archivo',sans-serif;outline:none;padding:0;" oninput="updateTimeOutput(${rowCount})" onchange="updateTimeOutput(${rowCount})">
+        <div style="display:flex;flex-direction:column;gap:1px;">
+          <button type="button" class="time-step-btn" onclick="stepFinalSec(${rowCount}, 1)" title="+1s fin"><i class="ti ti-chevron-up"></i></button>
+          <button type="button" class="time-step-btn" onclick="stepFinalSec(${rowCount}, -1)" title="-1s fin"><i class="ti ti-chevron-down"></i></button>
+        </div>
+        <span style="font-size:9px;color:rgba(42,191,176,.7);font-weight:600;margin-left:1px;">s</span>
+        <input type="hidden" class="field-tiempo" value="${tiempoVal}">
       </div>
     </td>
-    <td style="${tdStyle}"><textarea style="width:100%;background:transparent;border:none;padding:8px 10px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11.5px;outline:none;resize:none;line-height:1.55;min-height:72px;" placeholder="Diálogo">${d.dialogo||''}</textarea></td>
-    <td style="${tdStyle}width:100px;"><textarea style="width:100%;background:transparent;border:none;padding:8px 10px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11.5px;outline:none;resize:none;line-height:1.55;min-height:72px;" placeholder="Plano">${d.plano||''}</textarea></td>
-    <td style="${tdStyle}width:90px;"><textarea style="width:100%;background:transparent;border:none;padding:8px 10px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11.5px;outline:none;resize:none;line-height:1.55;min-height:72px;" placeholder="Movimiento">${d.movimiento||''}</textarea></td>
-    <td style="${tdStyle}width:100px;"><textarea style="width:100%;background:transparent;border:none;padding:8px 10px;color:var(--teal);font-family:'Cormorant Garamond',serif;font-size:12px;font-style:italic;outline:none;resize:none;line-height:1.55;min-height:72px;" placeholder="Texto">${d.texto||''}</textarea></td>
-    <td style="${tdStyle}width:100px;"><textarea style="width:100%;background:transparent;border:none;padding:8px 10px;color:#5ba3f5;font-family:'Archivo',sans-serif;font-size:11px;outline:none;resize:none;line-height:1.55;min-height:72px;" placeholder="PIP">${d.pip||''}</textarea></td>
-    <td style="${tdStyle}width:100px;"><textarea style="width:100%;background:transparent;border:none;padding:8px 10px;color:rgba(244,245,240,.5);font-family:'Archivo',sans-serif;font-size:11px;outline:none;resize:none;line-height:1.55;min-height:72px;" placeholder="Notas">${d.notas||''}</textarea></td>
-    <td style="${tdStyle}width:28px;padding:6px 4px;"><button onclick="delRow(${rowCount})" style="background:none;border:none;color:rgba(244,245,240,.3);cursor:pointer;"><i class="ti ti-x"></i></button></td>
+    <td style="${tdStyle}"><textarea class="field-dialogo" style="width:100%;background:transparent;border:none;padding:8px 10px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11.5px;outline:none;resize:none;line-height:1.55;min-height:68px;" placeholder="Diálogo / Acción">${dialogoVal}</textarea></td>
+    <td style="${tdStyle}width:120px;"><div style="padding:6px 6px;"><input list="plano-presets" class="field-plano" value="${planoVal}" placeholder="Plano / Cámara" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:6px;padding:6px 8px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11px;outline:none;"></div></td>
+    <td style="${tdStyle}width:115px;"><div style="padding:6px 6px;"><input list="movimiento-presets" class="field-movimiento" value="${movVal}" placeholder="Movimiento" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:6px;padding:6px 8px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11px;outline:none;"></div></td>
+    <td style="${tdStyle}width:110px;"><textarea class="field-texto" style="width:100%;background:transparent;border:none;padding:8px 8px;color:var(--teal);font-family:'Cormorant Garamond',serif;font-size:12.5px;font-style:italic;outline:none;resize:none;line-height:1.45;min-height:68px;" placeholder="Texto pantalla">${textoVal}</textarea></td>
+    <td style="${tdStyle}width:105px;"><textarea class="field-pip" style="width:100%;background:transparent;border:none;padding:8px 8px;color:#5ba3f5;font-family:'Archivo',sans-serif;font-size:11px;outline:none;resize:none;line-height:1.45;min-height:68px;" placeholder="PIP / B-roll">${pipVal}</textarea></td>
+    <td style="${tdStyle}width:105px;"><textarea class="field-notas" style="width:100%;background:transparent;border:none;padding:8px 8px;color:rgba(244,245,240,.55);font-family:'Archivo',sans-serif;font-size:11px;outline:none;resize:none;line-height:1.45;min-height:68px;" placeholder="Notas">${notasVal}</textarea></td>
+    <td style="${tdStyle}width:68px;padding:8px 4px;text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:4px;">
+        <button type="button" class="btn-row-act" onclick="duplicateGuionRow(${rowCount})" title="Duplicar escena"><i class="ti ti-copy"></i></button>
+        <button type="button" class="btn-row-act btn-row-del" onclick="delRow(${rowCount})" title="Eliminar escena"><i class="ti ti-trash"></i></button>
+      </div>
+    </td>
   `;
-  tbody.appendChild(tr);
-  updateRowMeta();
+
+  if (insertAfterTr && insertAfterTr.nextSibling) {
+    tbody.insertBefore(tr, insertAfterTr.nextSibling);
+  } else if (insertAfterTr) {
+    tbody.appendChild(tr);
+  } else {
+    tbody.appendChild(tr);
+  }
+  
+  setupRowDragAndDrop(tr);
+  renumberGuionRows();
   return tr;
 }
 
 function delRow(id){
-  const tr=document.getElementById('gr-'+id);
-  if(tr){tr.remove();updateRowMeta();}
+  const tr = document.getElementById('gr-' + id);
+  if (tr) {
+    tr.remove();
+    renumberGuionRows();
+    showToast('🗑️ Escena eliminada');
+  }
+}
+
+function duplicateGuionRow(id) {
+  const src = document.getElementById('gr-' + id);
+  if (!src) return;
+  
+  const tipo = src.dataset.rowtype || 'hook';
+  const tiempo = src.querySelector('.field-tiempo')?.value || '';
+  const dialogo = src.querySelector('.field-dialogo')?.value || '';
+  const plano = src.querySelector('.field-plano')?.value || '';
+  const movimiento = src.querySelector('.field-movimiento')?.value || '';
+  const texto = src.querySelector('.field-texto')?.value || '';
+  const pip = src.querySelector('.field-pip')?.value || '';
+  const notas = src.querySelector('.field-notas')?.value || '';
+  
+  let nextTime = tiempo;
+  const tw = parseTimeWindow(tiempo);
+  const dur = Math.max(1, tw.end - tw.start);
+  const start = tw.end + 1;
+  const end = start + dur;
+  nextTime = `${start}–${end}s`;
+  
+  const newTr = addGuionRow({
+    tipo,
+    tiempo: nextTime,
+    dialogo,
+    plano,
+    movimiento,
+    texto,
+    pip,
+    notas
+  }, src);
+  
+  renumberGuionRows();
+  highlightRow(newTr);
+  showToast('📋 Escena duplicada');
+}
+
+function renumberGuionRows() {
+  const rows = document.querySelectorAll('#guion-tbody tr');
+  rows.forEach((tr, idx) => {
+    const numEl = tr.querySelector('.row-num');
+    if (numEl) {
+      numEl.textContent = String(idx + 1).padStart(2, '0');
+    }
+  });
+  updateRowMeta();
+}
+
+function highlightRow(tr) {
+  if (!tr) return;
+  tr.style.transition = 'background 0.3s ease';
+  const origBg = tr.style.background;
+  tr.style.background = 'rgba(42,191,176,0.2)';
+  setTimeout(() => {
+    tr.style.background = origBg;
+  }, 650);
 }
 
 function updateRowMeta(){
-  // recalculate ring tasks count
+  // Ring/tasks meta update if present
 }
 
 function changeType(sel, id) {
   const tr = document.getElementById('gr-' + id);
   if (!tr) return;
-  const t = sel.value;
-  tr.dataset.rowtype  = t;
-  tr.style.background = ROW_BG[t];
-  const firstTd = tr.querySelector('td:first-child');
-  if (firstTd) firstTd.style.borderLeft = ROW_BORDER_LEFT[t] !== 'none' ? ROW_BORDER_LEFT[t] : '';
-  const dot = tr.querySelector('.row-color-dot');
-  if (dot) dot.style.background = ROW_DOT[t];
-  const colors = {
-    normal:  {c:'var(--text2)', bc:'rgba(244,245,240,.15)', bg:'transparent'},
-    rehook:  {c:'#C9862A',      bc:'rgba(201,134,42,.35)',  bg:'rgba(201,134,42,.1)'},
-    pip:     {c:'#5ba3f5',      bc:'rgba(91,163,245,.35)',  bg:'rgba(91,163,245,.08)'},
-    cta:     {c:'#5ad0a0',      bc:'rgba(90,210,160,.35)',  bg:'rgba(90,210,160,.08)'}
-  };
-  const s = colors[t] || colors.normal;
-  sel.style.color       = s.c;
-  sel.style.borderColor = s.bc;
-  sel.style.background  = s.bg;
+  const t = typeof sel === 'string' ? sel : sel.value;
+  applyRowType(tr, t);
 }
+
+// ── HOOKS <-> GUION INTEGRATION ──
+function getHookData(hookNum) {
+  const prefix = hookNum === 1 ? 'ha' : (hookNum === 2 ? 'hb' : 'hc');
+  
+  // Hook (0-3s)
+  const hookDialogue = document.getElementById(`${prefix}-verb`)?.value.trim() || '';
+  const hookPlano = document.getElementById(`${prefix}-plano`)?.value.trim() || document.getElementById(`${prefix}-escena`)?.value.trim() || '';
+  const hookMov = document.getElementById(`${prefix}-mov`)?.value.trim() || '';
+  const hookText = document.getElementById(`${prefix}-vis`)?.value.trim() || '';
+  const hookPip = document.getElementById(`${prefix}-pip`)?.value.trim() || '';
+  const hookNotas = document.getElementById(`${prefix}-notas`)?.value.trim() || document.getElementById(`${prefix}-sonido`)?.value.trim() || '';
+  
+  const hookData = {
+    tipo: 'hook',
+    tiempo: '0–3s',
+    dialogo: hookDialogue,
+    plano: hookPlano,
+    movimiento: hookMov,
+    texto: hookText,
+    pip: hookPip,
+    notas: hookNotas
+  };
+  
+  // Cuello (3-6s): takes its own dialogue from ha/hb/hc-cuello, and adopts all technical parameters of the Hook!
+  const cuelloDialogue = document.getElementById(`${prefix}-cuello`)?.value.trim() || '';
+  
+  const cuelloData = {
+    tipo: 'cuello',
+    tiempo: '3–6s',
+    dialogo: cuelloDialogue || 'Enlace con el cuerpo del video...',
+    plano: hookPlano,
+    movimiento: hookMov,
+    texto: hookText,
+    pip: hookPip,
+    notas: hookNotas
+  };
+  
+  return { hookData, cuelloData };
+}
+
+function fillGuionRow(tr, data) {
+  if (!tr) return;
+  if (data.tipo) applyRowType(tr, data.tipo);
+  
+  const tw = parseTimeWindow(data.tiempo);
+  const ini = tr.querySelector('.field-t-ini'); if (ini) ini.value = tw.start;
+  const fin = tr.querySelector('.field-t-fin'); if (fin) fin.value = tw.end;
+  const ti = tr.querySelector('.field-tiempo'); if (ti) ti.value = `${tw.start}–${tw.end}s`;
+  
+  const dia = tr.querySelector('.field-dialogo'); if (dia && data.dialogo !== undefined) dia.value = data.dialogo;
+  const pla = tr.querySelector('.field-plano'); if (pla && data.plano !== undefined) pla.value = data.plano;
+  const mov = tr.querySelector('.field-movimiento'); if (mov && data.movimiento !== undefined) mov.value = data.movimiento;
+  const tex = tr.querySelector('.field-texto'); if (tex && data.texto !== undefined) tex.value = data.texto;
+  const pip = tr.querySelector('.field-pip'); if (pip && data.pip !== undefined) pip.value = data.pip;
+  const not = tr.querySelector('.field-notas'); if (not && data.notas !== undefined) not.value = data.notas;
+}
+
+function switchActiveHookInGuion(hookNum) {
+  [1, 2, 3].forEach(n => {
+    const btn = document.getElementById(`hk-btn-${n}`);
+    if (btn) {
+      if (n === hookNum) {
+        btn.classList.add('active');
+        btn.style.borderColor = 'var(--teal)';
+        btn.style.background = 'rgba(42,191,176,0.18)';
+        btn.style.color = 'var(--teal)';
+      } else {
+        btn.classList.remove('active');
+        btn.style.borderColor = 'var(--border2)';
+        btn.style.background = 'var(--surface2)';
+        btn.style.color = 'var(--text2)';
+      }
+    }
+  });
+  
+  const { hookData, cuelloData } = getHookData(hookNum);
+  const tbody = document.getElementById('guion-tbody');
+  const rows = tbody.querySelectorAll('tr');
+  
+  // Row 1 (Hook)
+  let row1 = rows[0];
+  if (!row1) {
+    row1 = addGuionRow(hookData);
+  } else {
+    fillGuionRow(row1, hookData);
+  }
+  highlightRow(row1);
+  
+  // Row 2 (Cuello)
+  let row2 = rows[1];
+  if (!row2) {
+    row2 = addGuionRow(cuelloData);
+  } else {
+    fillGuionRow(row2, cuelloData);
+  }
+  highlightRow(row2);
+  
+  renumberGuionRows();
+  showToast(`⚡ Escenas 01 (Hook) y 02 (Cuello) actualizadas con Hook ${hookNum}`);
+}
+
+function migrarHooksAlGuion(hookNum = 1) {
+  switchActiveHookInGuion(hookNum);
+  if (typeof switchTab === 'function') {
+    switchTab('guion');
+  }
+  showToast(`✅ Hook ${hookNum} y Cuello migrados al Guión`);
+}
+
+// Window exports
+window.addGuionRow = addGuionRow;
+window.delRow = delRow;
+window.duplicateGuionRow = duplicateGuionRow;
+window.renumberGuionRows = renumberGuionRows;
+window.cycleRowType = cycleRowType;
+window.stepInitSec = stepInitSec;
+window.stepFinalSec = stepFinalSec;
+window.updateTimeOutput = updateTimeOutput;
+window.switchActiveHookInGuion = switchActiveHookInGuion;
+window.migrarHooksAlGuion = migrarHooksAlGuion;
+
+function openLeadMagnetLink() {
+  const url = document.getElementById('cta-lm-url')?.value.trim();
+  if (!url) {
+    showToast('⚠️ Ingresa una URL de Google Drive o PDF primero');
+    return;
+  }
+  const targetUrl = url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
+  window.open(targetUrl, '_blank');
+}
+
+function updateManyChatVisual(chk) {
+  const lbl = document.getElementById('label-manychat');
+  if (!lbl) return;
+  if (chk && chk.checked) {
+    lbl.style.borderColor = 'var(--teal)';
+    lbl.style.background = 'rgba(42,191,176,0.18)';
+    lbl.style.boxShadow = '0 0 8px rgba(42,191,176,0.25)';
+  } else if (lbl) {
+    lbl.style.borderColor = 'var(--border2)';
+    lbl.style.background = 'rgba(0,0,0,0.25)';
+    lbl.style.boxShadow = 'none';
+  }
+}
+
+window.openLeadMagnetLink = openLeadMagnetLink;
+window.updateManyChatVisual = updateManyChatVisual;
+
+window.changeType = changeType;
+
 
 function openCpop(dotEl, rowId) {
   activeColorRow = { id: rowId, dot: dotEl };
@@ -2600,14 +3411,18 @@ function exportGuionCSV() {
   const h = 'Escena,Tiempo,Tipo,Dialogo,Plano_Camara,Movimiento,Texto_Pantalla,PIP_Broll,Notas';
   const data = [h];
   rows.forEach((tr, i) => {
-    const tas = tr.querySelectorAll('textarea');
-    const ti  = tr.querySelector('input');
-    const tp  = tr.dataset.rowtype || 'normal';
-    data.push([
-      i+1, ti?ti.value:'', tp,
-      tas[0]?tas[0].value:'', tas[1]?tas[1].value:'', tas[2]?tas[2].value:'',
-      tas[3]?tas[3].value:'', tas[4]?tas[4].value:'', tas[5]?tas[5].value:''
-    ].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','));
+    const num = tr.querySelector('.row-num')?.textContent.trim() || (i + 1);
+    const tiempo = tr.querySelector('.field-tiempo')?.value || tr.querySelector('input')?.value || '';
+    const tipo = tr.dataset.rowtype || 'normal';
+    const dialogo = tr.querySelector('.field-dialogo')?.value || tr.querySelectorAll('textarea')[0]?.value || '';
+    const plano = tr.querySelector('.field-plano')?.value || tr.querySelectorAll('textarea')[1]?.value || '';
+    const movimiento = tr.querySelector('.field-movimiento')?.value || tr.querySelectorAll('textarea')[2]?.value || '';
+    const texto = tr.querySelector('.field-texto')?.value || tr.querySelectorAll('textarea')[3]?.value || '';
+    const pip = tr.querySelector('.field-pip')?.value || tr.querySelectorAll('textarea')[4]?.value || '';
+    const notas = tr.querySelector('.field-notas')?.value || tr.querySelectorAll('textarea')[5]?.value || '';
+    
+    const escapeCsv = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+    data.push([num, escapeCsv(tiempo), escapeCsv(tipo), escapeCsv(dialogo), escapeCsv(plano), escapeCsv(movimiento), escapeCsv(texto), escapeCsv(pip), escapeCsv(notas)].join(','));
   });
   const blob = new Blob([data.join('\n')], { type:'text/csv' });
   const a = document.createElement('a');
@@ -2779,8 +3594,15 @@ Genera la estrategia completa de producción para este reel del Dr. Molina (@cir
 function fillFromAI(r) {
   const s = id => document.getElementById(id);
   if (s('reel-nombre')) s('reel-nombre').value  = r.nombre || '';
-  if (s('reel-emocion')) s('reel-emocion').value = r.emocion || '';
-  if (s('reel-obj-p'))   s('reel-obj-p').value   = r.obj_psicologico || '';
+  if (s('reel-descripcion')) s('reel-descripcion').value = r.descripcion || '';
+  if (s('reel-emocion')) {
+    s('reel-emocion').value = r.emocion || '';
+    if (typeof syncHiddenToSelect === 'function') syncHiddenToSelect('reel-emocion', 'reel-emocion-select');
+  }
+  if (s('reel-obj-p')) {
+    s('reel-obj-p').value = r.objetivo_principal || r.obj_psicologico || '';
+    if (typeof syncHiddenToSelect === 'function') syncHiddenToSelect('reel-obj-p', 'reel-obj-p-select');
+  }
   if (s('reel-ubic'))    s('reel-ubic').value     = r.ubicacion || '';
   if (s('reel-vest'))    s('reel-vest').value      = r.vestuario || '';
 
@@ -2918,9 +3740,11 @@ function fillFromAI(r) {
     const hidden = s('reel-prioridad');
     if (hidden) hidden.value = r.prioridad;
   }
-  if (r.dia)    setP('dia-g', r.dia.substring(0,3));
-  if (r.fase) {
-    const cleanFase = r.fase.replace(/[^\wÁÉÍÓÚÑ]/gi, '').trim().toLowerCase();
+  const diaVal = r.dia_recomendado || r.dia;
+  if (diaVal)   setP('dia-g', String(diaVal).substring(0,3));
+  const faseVal = r.fase_plan || r.fase;
+  if (faseVal) {
+    const cleanFase = String(faseVal).replace(/[^\wÁÉÍÓÚÑ]/gi, '').trim().toLowerCase();
     document.querySelectorAll('#fase-g .pill').forEach(p => {
       const cleanText = p.textContent.replace(/[^\wÁÉÍÓÚÑ]/gi, '').trim().toLowerCase();
       p.classList.toggle('on', cleanText === cleanFase);
@@ -2933,15 +3757,41 @@ function fillFromAI(r) {
     });
   }
 
-  // hooks
-  if (r.hook_a) { if(s('ha-tipo'))s('ha-tipo').textContent=r.hook_a.tipo||''; if(s('ha-escena'))s('ha-escena').value=r.hook_a.escena||''; if(s('ha-vis'))s('ha-vis').value=r.hook_a.visual||''; if(s('ha-verb'))s('ha-verb').value=r.hook_a.verbal||''; if(s('ha-sonido'))s('ha-sonido').value=r.hook_a.sonido||''; }
-  if (r.hook_b) { if(s('hb-tipo'))s('hb-tipo').textContent=r.hook_b.tipo||''; if(s('hb-escena'))s('hb-escena').value=r.hook_b.escena||''; if(s('hb-vis'))s('hb-vis').value=r.hook_b.visual||''; if(s('hb-verb'))s('hb-verb').value=r.hook_b.verbal||''; if(s('hb-sonido'))s('hb-sonido').value=r.hook_b.sonido||''; }
-  if (r.hook_c) { if(s('hc-tipo'))s('hc-tipo').textContent=r.hook_c.tipo||''; if(s('hc-escena'))s('hc-escena').value=r.hook_c.escena||''; if(s('hc-vis'))s('hc-vis').value=r.hook_c.visual||''; if(s('hc-verb'))s('hc-verb').value=r.hook_c.verbal||''; if(s('hc-sonido'))s('hc-sonido').value=r.hook_c.sonido||''; }
-  if (s('cta-verbal'))   s('cta-verbal').value   = r.cta_verbal || '';
-  if (s('cta-visual'))   s('cta-visual').value   = r.cta_visual || '';
-  if (s('cta-kw'))       s('cta-kw').value        = r.cta_kw    || '';
-  if (s('cta-tipo'))     s('cta-tipo').value      = r.cta_tipo  || 'Implícito';
-  if (s('cta-friccion')) s('cta-friccion').value  = r.cta_friccion || 'Baja';
+  // hooks (soporta hook_a o hooks.hook_a)
+  const hA = (r.hooks && r.hooks.hook_a) || r.hook_a || (r.hooks && r.hooks[0]);
+  const hB = (r.hooks && r.hooks.hook_b) || r.hook_b || (r.hooks && r.hooks[1]);
+  const hC = (r.hooks && r.hooks.hook_c) || r.hook_c || (r.hooks && r.hooks[2]);
+
+  const mapHook = (prefix, h) => {
+    if (!h) return;
+    if (s(prefix + '-tipo')) s(prefix + '-tipo').textContent = h.tipo || '';
+    if (s(prefix + '-verb')) s(prefix + '-verb').value = h.verbal || h.dialogo || '';
+    if (s(prefix + '-cuello')) s(prefix + '-cuello').value = h.cuello || '';
+    if (s(prefix + '-plano')) s(prefix + '-plano').value = h.plano || '';
+    if (s(prefix + '-mov')) s(prefix + '-mov').value = h.movimiento || h.mov || '';
+    if (s(prefix + '-escena')) s(prefix + '-escena').value = h.escena || '';
+    if (s(prefix + '-vis')) s(prefix + '-vis').value = h.visual || h.texto || '';
+    if (s(prefix + '-pip')) s(prefix + '-pip').value = h.pip || h.broll || '';
+    if (s(prefix + '-notas')) s(prefix + '-notas').value = h.notas || '';
+    if (s(prefix + '-sonido')) s(prefix + '-sonido').value = h.sonido || '';
+  };
+  mapHook('ha', hA);
+  mapHook('hb', hB);
+  mapHook('hc', hC);
+
+  // CTA y Lead Magnet
+  const ctaObj = r.cta || {};
+  if (s('cta-verbal'))   s('cta-verbal').value   = ctaObj.verbal || r.cta_verbal || '';
+  if (s('cta-visual'))   s('cta-visual').value   = ctaObj.visual || r.cta_visual || '';
+  if (s('cta-kw'))       s('cta-kw').value        = ctaObj.kw || r.cta_kw || '';
+  if (s('cta-tipo'))     s('cta-tipo').value      = ctaObj.tipo || r.cta_tipo || 'Implícito';
+  if (s('cta-friccion')) s('cta-friccion').value  = ctaObj.friccion || r.cta_friccion || 'Baja';
+  if (s('cta-lm-nombre')) s('cta-lm-nombre').value = ctaObj.lead_magnet_nombre || r.lead_magnet_nombre || (r.lead_magnet && r.lead_magnet.nombre) || '';
+  if (s('cta-lm-url')) s('cta-lm-url').value = ctaObj.lead_magnet_url || r.lead_magnet_url || (r.lead_magnet && r.lead_magnet.url) || '';
+  if (s('cta-manychat')) {
+    const mcVal = ctaObj.manychat_conectado !== undefined ? ctaObj.manychat_conectado : (r.manychat_conectado !== undefined ? r.manychat_conectado : false);
+    s('cta-manychat').checked = Boolean(mcVal);
+  }
   if (s('brief-musica')) s('brief-musica').value  = r.musica    || '';
   if (s('brief-imagen')) s('brief-imagen').value  = r.imagen    || '';
   if (s('brief-historias')) s('brief-historias').value = r.historias || '';
@@ -2971,6 +3821,22 @@ function fillFromAI(r) {
       notas:    row.notas     || ''
     }));
   }
+  // Sync copy and hashtags if present
+  if (r.copy && s('copyTxt')) {
+    s('copyTxt').value = r.copy;
+    if (s('charCt')) s('charCt').textContent = r.copy.length;
+  }
+  if (Array.isArray(r.hashtags) && r.hashtags.length) {
+    const htwrap = s('htwrap');
+    if (htwrap) {
+      htwrap.innerHTML = r.hashtags.map(h => {
+        const hash = h.startsWith('#') ? h : '#' + h;
+        return `<div class="htag">${hash} <i class="ti ti-x" onclick="this.parentElement.remove();if(typeof updateHtCount === 'function')updateHtCount();"></i></div>`;
+      }).join('');
+      if (typeof updateHtCount === 'function') updateHtCount();
+    }
+  }
+
   // switch to guion tab
   switchTab('guion');
 }
@@ -3188,35 +4054,47 @@ async function loadReel(id) {
       
       // Hooks
       const hooks = content.hooks || {};
-      if (hooks.hook_a) {
-        if(document.getElementById('ha-tipo')) document.getElementById('ha-tipo').textContent = hooks.hook_a.tipo || '';
-        if(document.getElementById('ha-escena')) document.getElementById('ha-escena').value = hooks.hook_a.escena || '';
-        if(document.getElementById('ha-vis')) document.getElementById('ha-vis').value = hooks.hook_a.visual || '';
-        if(document.getElementById('ha-verb')) document.getElementById('ha-verb').value = hooks.hook_a.verbal || '';
-        if(document.getElementById('ha-sonido')) document.getElementById('ha-sonido').value = hooks.hook_a.sonido || '';
-      }
-      if (hooks.hook_b) {
-        if(document.getElementById('hb-tipo')) document.getElementById('hb-tipo').textContent = hooks.hook_b.tipo || '';
-        if(document.getElementById('hb-escena')) document.getElementById('hb-escena').value = hooks.hook_b.escena || '';
-        if(document.getElementById('hb-vis')) document.getElementById('hb-vis').value = hooks.hook_b.visual || '';
-        if(document.getElementById('hb-verb')) document.getElementById('hb-verb').value = hooks.hook_b.verbal || '';
-        if(document.getElementById('hb-sonido')) document.getElementById('hb-sonido').value = hooks.hook_b.sonido || '';
-      }
-      if (hooks.hook_c) {
-        if(document.getElementById('hc-tipo')) document.getElementById('hc-tipo').textContent = hooks.hook_c.tipo || '';
-        if(document.getElementById('hc-escena')) document.getElementById('hc-escena').value = hooks.hook_c.escena || '';
-        if(document.getElementById('hc-vis')) document.getElementById('hc-vis').value = hooks.hook_c.visual || '';
-        if(document.getElementById('hc-verb')) document.getElementById('hc-verb').value = hooks.hook_c.verbal || '';
-        if(document.getElementById('hc-sonido')) document.getElementById('hc-sonido').value = hooks.hook_c.sonido || '';
-      }
+      const loadHookSet = (prefix, hData) => {
+        if (!hData) return;
+        if (document.getElementById(`${prefix}-tipo`)) document.getElementById(`${prefix}-tipo`).textContent = hData.tipo || '';
+        if (document.getElementById(`${prefix}-plano`)) document.getElementById(`${prefix}-plano`).value = hData.plano || hData.escena || '';
+        if (document.getElementById(`${prefix}-escena`)) document.getElementById(`${prefix}-escena`).value = hData.escena || hData.plano || '';
+        if (document.getElementById(`${prefix}-mov`)) document.getElementById(`${prefix}-mov`).value = hData.movimiento || '';
+        if (document.getElementById(`${prefix}-vis`)) document.getElementById(`${prefix}-vis`).value = hData.visual || '';
+        if (document.getElementById(`${prefix}-verb`)) document.getElementById(`${prefix}-verb`).value = hData.verbal || '';
+        if (document.getElementById(`${prefix}-pip`)) document.getElementById(`${prefix}-pip`).value = hData.pip || '';
+        if (document.getElementById(`${prefix}-notas`)) document.getElementById(`${prefix}-notas`).value = hData.notas || hData.sonido || '';
+        if (document.getElementById(`${prefix}-sonido`)) document.getElementById(`${prefix}-sonido`).value = hData.sonido || hData.notas || '';
+        
+        // Cuello
+        const cuelloVal = typeof hData.cuello === 'string' ? hData.cuello : (hData.cuello?.verbal || '');
+        if (document.getElementById(`${prefix}-cuello`)) document.getElementById(`${prefix}-cuello`).value = cuelloVal;
+      };
       
-      // CTA
+      loadHookSet('ha', hooks.hook_a);
+      loadHookSet('hb', hooks.hook_b);
+      loadHookSet('hc', hooks.hook_c);
+      
+      // CTA & Lead Magnet
       const cta = content.cta || {};
-      document.getElementById('cta-verbal').value = cta.verbal || '';
-      document.getElementById('cta-visual').value = cta.visual || '';
-      document.getElementById('cta-kw').value = cta.kw || '';
+      const lm = content.lead_magnet || {};
+      if (document.getElementById('cta-verbal')) document.getElementById('cta-verbal').value = cta.verbal || '';
+      if (document.getElementById('cta-visual')) document.getElementById('cta-visual').value = cta.visual || '';
+      if (document.getElementById('cta-kw')) document.getElementById('cta-kw').value = cta.kw || '';
       if (document.getElementById('cta-tipo')) document.getElementById('cta-tipo').value = cta.tipo || 'Implícito';
       if (document.getElementById('cta-friccion')) document.getElementById('cta-friccion').value = cta.friccion || 'Baja';
+
+      const lmNombre = lm.nombre || cta.lead_magnet_nombre || '';
+      const lmUrl = lm.url || cta.lead_magnet_url || '';
+      const mcConectado = lm.manychat_conectado !== undefined ? lm.manychat_conectado : (cta.manychat_conectado || false);
+
+      if (document.getElementById('cta-lm-nombre')) document.getElementById('cta-lm-nombre').value = lmNombre;
+      if (document.getElementById('cta-lm-url')) document.getElementById('cta-lm-url').value = lmUrl;
+      const mcChk = document.getElementById('cta-manychat');
+      if (mcChk) {
+        mcChk.checked = !!mcConectado;
+        if (typeof updateManyChatVisual === 'function') updateManyChatVisual(mcChk);
+      }
       
       // Cover image / portada
       let coverVal = content.cover_image || content.portada || content.thumbnail || data.cover_image || '';
@@ -3375,24 +4253,42 @@ async function saveReel() {
     const hooks = {
       hook_a: {
         tipo: document.getElementById('ha-tipo')?.textContent || '',
-        escena: document.getElementById('ha-escena')?.value || '',
+        tiempo: '0–3s',
+        escena: document.getElementById('ha-plano')?.value || document.getElementById('ha-escena')?.value || '',
+        plano: document.getElementById('ha-plano')?.value || '',
+        movimiento: document.getElementById('ha-mov')?.value || '',
         visual: document.getElementById('ha-vis')?.value || '',
         verbal: document.getElementById('ha-verb')?.value || '',
-        sonido: document.getElementById('ha-sonido')?.value || ''
+        pip: document.getElementById('ha-pip')?.value || '',
+        notas: document.getElementById('ha-notas')?.value || document.getElementById('ha-sonido')?.value || '',
+        sonido: document.getElementById('ha-notas')?.value || document.getElementById('ha-sonido')?.value || '',
+        cuello: document.getElementById('ha-cuello')?.value || ''
       },
       hook_b: {
         tipo: document.getElementById('hb-tipo')?.textContent || '',
-        escena: document.getElementById('hb-escena')?.value || '',
+        tiempo: '0–3s',
+        escena: document.getElementById('hb-plano')?.value || document.getElementById('hb-escena')?.value || '',
+        plano: document.getElementById('hb-plano')?.value || '',
+        movimiento: document.getElementById('hb-mov')?.value || '',
         visual: document.getElementById('hb-vis')?.value || '',
         verbal: document.getElementById('hb-verb')?.value || '',
-        sonido: document.getElementById('hb-sonido')?.value || ''
+        pip: document.getElementById('hb-pip')?.value || '',
+        notas: document.getElementById('hb-notas')?.value || document.getElementById('hb-sonido')?.value || '',
+        sonido: document.getElementById('hb-notas')?.value || document.getElementById('hb-sonido')?.value || '',
+        cuello: document.getElementById('hb-cuello')?.value || ''
       },
       hook_c: {
         tipo: document.getElementById('hc-tipo')?.textContent || '',
-        escena: document.getElementById('hc-escena')?.value || '',
+        tiempo: '0–3s',
+        escena: document.getElementById('hc-plano')?.value || document.getElementById('hc-escena')?.value || '',
+        plano: document.getElementById('hc-plano')?.value || '',
+        movimiento: document.getElementById('hc-mov')?.value || '',
         visual: document.getElementById('hc-vis')?.value || '',
         verbal: document.getElementById('hc-verb')?.value || '',
-        sonido: document.getElementById('hc-sonido')?.value || ''
+        pip: document.getElementById('hc-pip')?.value || '',
+        notas: document.getElementById('hc-notas')?.value || document.getElementById('hc-sonido')?.value || '',
+        sonido: document.getElementById('hc-notas')?.value || document.getElementById('hc-sonido')?.value || '',
+        cuello: document.getElementById('hc-cuello')?.value || ''
       }
     };
     
@@ -3401,7 +4297,16 @@ async function saveReel() {
       visual: document.getElementById('cta-visual')?.value || '',
       kw: document.getElementById('cta-kw')?.value || '',
       tipo: document.getElementById('cta-tipo')?.value || 'Implícito',
-      friccion: document.getElementById('cta-friccion')?.value || 'Baja'
+      friccion: document.getElementById('cta-friccion')?.value || 'Baja',
+      lead_magnet_nombre: document.getElementById('cta-lm-nombre')?.value || '',
+      lead_magnet_url: document.getElementById('cta-lm-url')?.value || '',
+      manychat_conectado: document.getElementById('cta-manychat')?.checked || false
+    };
+    
+    const lead_magnet = {
+      nombre: document.getElementById('cta-lm-nombre')?.value || '',
+      url: document.getElementById('cta-lm-url')?.value || '',
+      manychat_conectado: document.getElementById('cta-manychat')?.checked || false
     };
     
     const brief = {
@@ -3453,18 +4358,30 @@ async function saveReel() {
     
     const guion = [];
     document.querySelectorAll('#guion-tbody tr').forEach(tr => {
-      const tas = tr.querySelectorAll('textarea');
-      const ti  = tr.querySelector('input');
-      const tp  = tr.dataset.rowtype || 'normal';
+      let ti = tr.querySelector('.field-tiempo')?.value;
+      if (!ti) {
+        const s = tr.querySelector('.field-t-ini')?.value || '0';
+        const e = tr.querySelector('.field-t-fin')?.value || '3';
+        ti = `${s}–${e}s`;
+      }
+      const tp = tr.dataset.rowtype || 'hook';
+      const dia = tr.querySelector('.field-dialogo')?.value || '';
+      const pla = tr.querySelector('.field-plano')?.value || '';
+      const mov = tr.querySelector('.field-movimiento')?.value || '';
+      const tex = tr.querySelector('.field-texto')?.value || '';
+      const pip = tr.querySelector('.field-pip')?.value || '';
+      const not = tr.querySelector('.field-notas')?.value || '';
+      
       guion.push({
-        tiempo: ti ? ti.value : '',
+        tiempo: ti,
         tipo: tp,
-        dialogo: tas[0] ? tas[0].value : '',
-        plano: tas[1] ? tas[1].value : '',
-        movimiento: tas[2] ? tas[2].value : '',
-        texto: tas[3] ? tas[3].value : '',
-        pip: tas[4] ? tas[4].value : '',
-        notes: tas[5] ? tas[5].value : ''
+        dialogo: dia,
+        plano: pla,
+        movimiento: mov,
+        texto: tex,
+        pip: pip,
+        notas: not,
+        notes: not
       });
     });
     
@@ -3516,6 +4433,7 @@ async function saveReel() {
       hashtags,
       hooks,
       cta,
+      lead_magnet,
       brief,
       references,
       guion,
@@ -4064,7 +4982,7 @@ function renderVideoFormatsSlider() {
       overlay.className = 'fcard-overlay';
       overlay.style.position = 'absolute';
       overlay.style.inset = '0';
-      overlay.style.background = 'linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 40%, transparent 75%)';
+      overlay.style.background = 'linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 22%, rgba(0,0,0,0.12) 36%, transparent 48%)';
       overlay.style.borderRadius = '7px';
       overlay.style.zIndex = '2';
       card.appendChild(overlay);
@@ -4151,15 +5069,24 @@ async function init() {
     if (reelId) {
       await loadReel(reelId);
     } else {
-      // Default initial row
+      // Default initial rows (Hook + Cuello)
       addGuionRow({
-        tiempo: '0–2s', tipo: 'normal',
-        plano: 'Macro · manos sobre escritorio',
-        dialogo: '(Silencio — solo el texto en pantalla)',
-        movimiento: 'Estático',
-        texto: 'Hook visual aquí...',
+        tiempo: '0–3s', tipo: 'hook',
+        plano: 'Juan a cámara, plano medio',
+        dialogo: '"Si llevas años haciendo todo bien y el peso no baja — esto es para ti."',
+        movimiento: 'Zoom in lento (Énfasis)',
+        texto: 'Años intentando.',
         pip: '—',
-        notas: 'Sin música. El silencio crea peso antes de que el Dr. aparezca.'
+        notas: 'Silencio hasta la frase clave'
+      });
+      addGuionRow({
+        tiempo: '3–6s', tipo: 'cuello',
+        plano: 'Juan a cámara, plano medio',
+        dialogo: '"Y no es falta de voluntad, es un punto de ajuste biológico que nadie te explicó."',
+        movimiento: 'Zoom in lento (Énfasis)',
+        texto: 'Años intentando.',
+        pip: '—',
+        notas: 'Silencio hasta la frase clave'
       });
     }
   }
@@ -4202,6 +5129,252 @@ window.addEventListener('storage', (e) => {
 });
 
 // ══════════ IMPORTAR JSON (desde la skill "planificador-de-reels") ══════════
+
+// ══════════ EXPORTAR JSON (FEEDBACK IA) ══════════
+function generateCurrentReelJSON() {
+  const s = id => document.getElementById(id);
+  
+  // Ficha técnica
+  const nombre = s('reel-nombre')?.value.trim() || '';
+  const descripcion = s('reel-descripcion')?.value.trim() || '';
+  const pilar = document.querySelector('#reel-pilar .tag.on')?.textContent.trim() || '';
+  const pilar_secundario = s('reel-pilar-sec')?.value.trim() || '';
+  const emocion = s('reel-emocion')?.value.trim() || s('reel-emocion-select')?.value || '';
+  const emocion_secundaria = s('reel-emocion-sec')?.value.trim() || '';
+  const obj_psicologico = s('reel-obj-p')?.value.trim() || s('reel-obj-p-select')?.value || '';
+  const obj_secundario = s('reel-obj-sec')?.value.trim() || '';
+  
+  const algoEl = s('reel-obj-algo-select');
+  const obj_algoritmico = [];
+  if (algoEl && algoEl.value) obj_algoritmico.push(algoEl.value);
+  document.querySelectorAll('#reel-obj-algoritmico .tag.on').forEach(t => {
+    const val = t.textContent.trim();
+    if (!obj_algoritmico.includes(val)) obj_algoritmico.push(val);
+  });
+  if (obj_algoritmico.length === 0) obj_algoritmico.push('Compartidos');
+
+  const respuesta_buscada = s('reel-respuesta-buscada')?.value.trim() || '';
+  const audiencia = s('reel-audiencia')?.value.trim() || '';
+  const por_que_ahora = s('reel-por-que-ahora')?.value.trim() || '';
+  const fuente_idea = s('reel-fuente-idea')?.value.trim() || '';
+  const metrica_exito = s('reel-metrica-exito')?.value.trim() || '';
+  const funnel = s('funnel-g')?.value || 'TOFU';
+  
+  const rawFase = document.querySelector('#fase-g .pill.on')?.textContent.trim() || 'IGNITE';
+  const fase_plan = rawFase.replace(/[^\wÁÉÍÓÚÑ]/gi, '').trim().toUpperCase();
+  const duracion = document.querySelector('#dur-group .pill.on')?.textContent.trim() || '45s';
+  const dia_recomendado = document.querySelector('#dia-g .pill.on')?.textContent.trim() || 'L';
+  
+  const formato = document.querySelector('#reel-formato-video .fcard.on .fcard-t')?.textContent.trim() || 'Juan a cámara (Talking Head)';
+  
+  const tipo_edicion = [];
+  document.querySelectorAll('#reel-tipo-edicion .tag.on').forEach(t => tipo_edicion.push(t.textContent.trim()));
+  
+  const ubicacion = s('reel-ubic')?.value.trim() || '';
+  const vestuario = s('reel-vest')?.value.trim() || '';
+  
+  const storytelling = {
+    deseo: s('reel-story-deseo')?.value.trim() || '',
+    conflicto: s('reel-story-conflicto')?.value.trim() || '',
+    cambio: s('reel-story-cambio')?.value.trim() || ''
+  };
+
+  const hashtags = [];
+  document.querySelectorAll('#htwrap .htag').forEach(ht => {
+    let t = ht.textContent.replace('✖', '').replace('×', '').trim().replace(/\s/g, '');
+    if (t) hashtags.push(t.startsWith('#') ? t : '#' + t);
+  });
+
+  const copy = s('copyTxt')?.value.trim() || '';
+
+  // Hooks
+  const hooks = {
+    hook_a: {
+      tipo: s('ha-tipo')?.textContent.trim() || 'Hook 1: Ataque directo / Tabú',
+      verbal: s('ha-verb')?.value.trim() || '',
+      cuello: s('ha-cuello')?.value.trim() || '',
+      plano: s('ha-plano')?.value.trim() || '',
+      movimiento: s('ha-mov')?.value.trim() || '',
+      visual: s('ha-vis')?.value.trim() || '',
+      pip: s('ha-pip')?.value.trim() || '',
+      notas: s('ha-notas')?.value.trim() || '',
+      sonido: s('ha-sonido')?.value.trim() || ''
+    },
+    hook_b: {
+      tipo: s('hb-tipo')?.textContent.trim() || 'Hook 2: Pregunta incómoda de dolor',
+      verbal: s('hb-verb')?.value.trim() || '',
+      cuello: s('hb-cuello')?.value.trim() || '',
+      plano: s('hb-plano')?.value.trim() || '',
+      movimiento: s('hb-mov')?.value.trim() || '',
+      visual: s('hb-vis')?.value.trim() || '',
+      pip: s('hb-pip')?.value.trim() || '',
+      notas: s('hb-notas')?.value.trim() || '',
+      sonido: s('hb-sonido')?.value.trim() || ''
+    },
+    hook_c: {
+      tipo: s('hc-tipo')?.textContent.trim() || 'Hook 3: Dato contrarian científico',
+      verbal: s('hc-verb')?.value.trim() || '',
+      cuello: s('hc-cuello')?.value.trim() || '',
+      plano: s('hc-plano')?.value.trim() || '',
+      movimiento: s('hc-mov')?.value.trim() || '',
+      visual: s('hc-vis')?.value.trim() || '',
+      pip: s('hc-pip')?.value.trim() || '',
+      notas: s('hc-notas')?.value.trim() || '',
+      sonido: s('hc-sonido')?.value.trim() || ''
+    }
+  };
+
+  // CTA
+  const cta = {
+    verbal: s('cta-verbal')?.value.trim() || '',
+    visual: s('cta-visual')?.value.trim() || '',
+    kw: s('cta-kw')?.value.trim() || '',
+    tipo: s('cta-tipo')?.value || 'Implícito',
+    friccion: s('cta-friccion')?.value || 'Baja',
+    lead_magnet_nombre: s('cta-lm-nombre')?.value.trim() || '',
+    lead_magnet_url: s('cta-lm-url')?.value.trim() || '',
+    manychat_conectado: Boolean(s('cta-manychat')?.checked)
+  };
+
+  // Guion
+  const guion = [];
+  document.querySelectorAll('#guion-tbody tr').forEach(tr => {
+    let ti = tr.querySelector('.field-tiempo')?.value;
+    if (!ti) {
+      const start = tr.querySelector('.field-t-ini')?.value || '0';
+      const end = tr.querySelector('.field-t-fin')?.value || '3';
+      ti = `${start}–${end}s`;
+    }
+    const tp = tr.dataset.rowtype || 'hook';
+    const dia = tr.querySelector('.field-dialogo')?.value || '';
+    const pla = tr.querySelector('.field-plano')?.value || '';
+    const mov = tr.querySelector('.field-movimiento')?.value || '';
+    const tex = tr.querySelector('.field-texto')?.value || '';
+    const pip = tr.querySelector('.field-pip')?.value || '';
+    const not = tr.querySelector('.field-notas')?.value || '';
+
+    guion.push({
+      tipo: tp,
+      tiempo: ti,
+      dialogo: dia,
+      plano: pla,
+      movimiento: mov,
+      texto: tex,
+      pip: pip,
+      notas: not
+    });
+  });
+
+  return {
+    nombre: nombre || 'Reel sin título',
+    descripcion,
+    pilar,
+    pilar_secundario,
+    emocion,
+    emocion_secundaria,
+    obj_psicologico,
+    obj_secundario,
+    obj_algoritmico,
+    respuesta_buscada,
+    audiencia,
+    por_que_ahora,
+    fuente_idea,
+    metrica_exito,
+    funnel,
+    fase_plan,
+    duracion,
+    dia_recomendado,
+    formato,
+    tipo_edicion,
+    ubicacion,
+    vestuario,
+    storytelling,
+    hashtags,
+    copy,
+    hooks,
+    cta,
+    guion
+  };
+}
+
+function openExportModal() {
+  const payload = generateCurrentReelJSON();
+  const jsonStr = JSON.stringify(payload, null, 2);
+  
+  const textarea = document.getElementById('export-json-text');
+  if (textarea) textarea.value = jsonStr;
+  
+  const meta = document.getElementById('export-json-meta');
+  if (meta) {
+    const sceneCount = (payload.guion || []).length;
+    meta.textContent = `${sceneCount} escenas • ${payload.duracion || '45s'} • ${(jsonStr.length / 1024).toFixed(1)} KB`;
+  }
+
+  const btnCopy = document.getElementById('btn-copy-export-json');
+  if (btnCopy) {
+    btnCopy.innerHTML = '<i class="ti ti-copy"></i> Copiar al portapapeles';
+    btnCopy.style.background = '';
+  }
+
+  const modal = document.getElementById('modal-export');
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeExportModal() {
+  const modal = document.getElementById('modal-export');
+  if (modal) modal.style.display = 'none';
+}
+
+async function copyExportedJSON() {
+  const textarea = document.getElementById('export-json-text');
+  if (!textarea) return;
+  
+  try {
+    await navigator.clipboard.writeText(textarea.value);
+    const btn = document.getElementById('btn-copy-export-json');
+    if (btn) {
+      btn.innerHTML = '<i class="ti ti-check"></i> ¡Copiado con éxito!';
+      btn.style.background = '#059669';
+      setTimeout(() => {
+        btn.innerHTML = '<i class="ti ti-copy"></i> Copiar al portapapeles';
+        btn.style.background = '';
+      }, 2500);
+    }
+    if (typeof showToast === 'function') {
+      showToast('✅ JSON copiado al portapapeles. Pégalo en tu IA para darle feedback.');
+    }
+  } catch (err) {
+    textarea.select();
+    document.execCommand('copy');
+    if (typeof showToast === 'function') {
+      showToast('✅ JSON copiado al portapapeles.');
+    }
+  }
+}
+
+function downloadExportedJSON() {
+  const textarea = document.getElementById('export-json-text');
+  if (!textarea) return;
+  
+  const rawName = document.getElementById('reel-nombre')?.value.trim() || 'Reel';
+  const cleanName = rawName.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]/g, '_').substring(0, 45);
+  const fileName = `Reel_${cleanName || 'export'}.json`;
+
+  const blob = new Blob([textarea.value], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  if (typeof showToast === 'function') {
+    showToast(`📥 Archivo ${fileName} descargado.`);
+  }
+}
+
 function openImportModal() {
   const modal = document.getElementById('modal-import');
   if (modal) modal.style.display = 'flex';
@@ -4488,7 +5661,56 @@ window.openImportModal = openImportModal;
 window.closeImportModal = closeImportModal;
 window.handleJSONFileUpload = handleJSONFileUpload;
 window.ejecutarImportJSON = ejecutarImportJSON;
+window.openExportModal = openExportModal;
+window.closeExportModal = closeExportModal;
+window.copyExportedJSON = copyExportedJSON;
+window.downloadExportedJSON = downloadExportedJSON;
+window.generateCurrentReelJSON = generateCurrentReelJSON;
 </script>
+
+
+<!-- ══════════ MODAL: EXPORTAR JSON (FEEDBACK IA) ══════════ -->
+<div id="modal-export" style="display:none; position: fixed; inset: 0; z-index: 99999; background: rgba(10, 20, 25, 0.85); backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 20px;">
+  <div style="background: var(--surface1, #14262D); border: 1px solid rgba(42, 191, 176, 0.35); border-radius: 20px; width: 100%; max-width: 640px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.7); max-height: 90vh; display: flex; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <div style="font-size: 16px; font-weight: 600; color: var(--text, #F4F5F0); display: flex; align-items: center; gap: 8px;">
+        <i class="ti ti-file-export" style="color:var(--teal); font-size: 18px;"></i>
+        Exportar Reel a JSON (Retroalimentación IA)
+      </div>
+      <button onclick="closeExportModal()" style="background:none; border:none; color:var(--text3); cursor:pointer; font-size:18px; padding:4px;"><i class="ti ti-x"></i></button>
+    </div>
+    
+    <div style="font-size: 12px; color: var(--text3, #94a3b8); margin-bottom: 14px; line-height: 1.5;">
+      Este JSON contiene tu versión final editada (Ficha técnica, 3 hooks con cuello, CTA con Lead Magnet y el guion escena a escena). Cópialo para alimentar a tu IA o descárgalo como respaldo.
+    </div>
+
+    <!-- JSON Preview Box -->
+    <div style="position: relative; flex: 1; min-height: 260px; max-height: 380px; margin-bottom: 14px;">
+      <textarea id="export-json-text" readonly style="width: 100%; height: 100%; background: var(--surface2, #0d1b20); border: 1px solid var(--border, rgba(255,255,255,0.08)); border-radius: 12px; padding: 12px; font-family: monospace; font-size: 11.5px; color: #a5f3fc; line-height: 1.5; resize: none; outline: none;"></textarea>
+    </div>
+
+    <!-- Feedback Tip Banner -->
+    <div style="background: rgba(42, 191, 176, 0.08); border: 1px solid rgba(42, 191, 176, 0.2); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; font-size: 11px; color: var(--text2, #cbd5e1); display: flex; align-items: flex-start; gap: 8px; line-height: 1.4;">
+      <i class="ti ti-bulb" style="color:var(--teal); font-size: 16px; flex-shrink: 0; margin-top: 1px;"></i>
+      <div>
+        <strong style="color: #fff;">Tip para retroalimentar a tu IA:</strong> Pega este JSON en tu chat con la IA y dile: <em>«Aquí tienes mi versión final editada de este reel. Analiza los cambios que hice en hooks, diálogos y ritmo para calibrar las próximas propuestas a mi estilo exacto.»</em>
+      </div>
+    </div>
+
+    <!-- Modal Actions -->
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+      <div style="font-size: 11px; color: var(--text3, #64748b);" id="export-json-meta">Listo para exportar</div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn" onclick="downloadExportedJSON()" style="display: inline-flex; align-items: center; gap: 6px;">
+          <i class="ti ti-download"></i> Descargar .json
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-copy-export-json" onclick="copyExportedJSON()" style="display: inline-flex; align-items: center; gap: 6px;">
+          <i class="ti ti-copy"></i> Copiar al portapapeles
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ══════════ MODAL: IMPORTAR JSON ══════════ -->
 <div id="modal-import" style="display:none; position: fixed; inset: 0; z-index: 99999; background: rgba(10, 20, 25, 0.85); backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 20px;">

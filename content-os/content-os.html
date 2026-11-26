@@ -975,7 +975,15 @@
 
         if (clinicalDashBtn) {
             clinicalDashBtn.addEventListener('click', () => {
-                window.location.href = '/dashboard_admin';
+                try {
+                    if (window.top && window.top !== window) {
+                        window.top.location.href = '/dashboard_clinical';
+                    } else {
+                        window.location.href = '/dashboard_clinical';
+                    }
+                } catch (e) {
+                    window.location.href = '/dashboard_clinical';
+                }
             });
         }
 

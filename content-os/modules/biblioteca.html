@@ -472,6 +472,25 @@
             text-shadow: none;
         }
 
+        
+        .btn-card-dup {
+            flex: 0 0 34px !important;
+            color: var(--teal) !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .creative-card:hover .btn-card-dup {
+            color: var(--teal) !important;
+        }
+
+        .creative-card:hover .btn-card-dup:hover {
+            background: var(--teal) !important;
+            border-color: var(--teal) !important;
+            color: #0f1e24 !important;
+            box-shadow: 0 4px 12px rgba(42, 191, 176, 0.45) !important;
+            transform: translateY(-1px);
+        }
+
         .btn-card-del {
             flex: 0 0 34px !important;
             color: var(--danger) !important;
@@ -1555,6 +1574,9 @@
             <!-- FOOTER CON 4 BOTONES DE ACCIÓN -->
             <div class="dt-modal-foot">
                 <div>
+                    <button class="btn btn-ghost" style="color:var(--teal); border: 1px solid rgba(42, 191, 176, 0.35); margin-right: 8px;" onclick="window.duplicarFromDetalleModal()" title="Duplicar">
+                        <i class="ti ti-copy"></i> Duplicar
+                    </button>
                     <button class="btn btn-ghost" style="color:#ff8fab; border: 1px solid rgba(245, 90, 138, 0.35);" onclick="window.eliminarFromDetalleModal()">
                         <i class="ti ti-trash"></i> Eliminar
                     </button>
@@ -1920,6 +1942,7 @@
                             <button class="btn btn-card-act" onclick="window.editarPiece('${p.id}', '${p.type}')" title="Editar"><i class="ti ti-edit"></i> Editar</button>
                             <button class="btn btn-card-act" onclick="window.abrirModalProgramar('${p.id}', '${p.publish_date || ''}')" title="Agendar"><i class="ti ti-calendar"></i> Agendar</button>
                             <button class="btn btn-card-act" onclick="window.abrirModalPautar('${p.id}', '${safeTitle}', '${assetName}', '${hookText.replace(/'/g, "\\'")}')" title="Pautar"><i class="ti ti-speakerphone"></i> Pautar</button>
+                            <button class="btn btn-card-act btn-card-dup" onclick="window.duplicatePiece('${p.id}')" title="Duplicar creativo"><i class="ti ti-copy"></i></button>
                             <button class="btn btn-card-act btn-card-del" onclick="window.deletePiece('${p.id}')" title="Eliminar"><i class="ti ti-trash"></i></button>
                         </div>
                     </div>
@@ -2048,6 +2071,70 @@
         };
 
         // Action: Delete Piece (Soft-delete hacia el Archivo)
+        
+        // Action: Duplicate Piece
+        window.duplicatePiece = async (id) => {
+            const piece = allPieces.find(p => p.id === id);
+            if (!piece) return;
+            const title = piece.title || 'Creativo';
+
+            if (confirm(`¿Duplicar el creativo "${title}"?`)) {
+                try {
+                    let clonedContentData = {};
+                    if (piece.content_data) {
+                        if (typeof piece.content_data === 'object') {
+                            clonedContentData = JSON.parse(JSON.stringify(piece.content_data));
+                        } else if (typeof piece.content_data === 'string') {
+                            try {
+                                clonedContentData = JSON.parse(piece.content_data);
+                            } catch(e) {
+                                clonedContentData = {};
+                            }
+                        }
+                    }
+
+                    if (clonedContentData.ui_state) {
+                        clonedContentData.ui_state.exact_status = 'Borrador';
+                    }
+
+                    const newRecord = {
+                        title: `${title} (Copia)`,
+                        type: piece.type || 'reel',
+                        pillar: piece.pillar || '',
+                        platform: piece.platform || 'Instagram',
+                        status: 'en_creacion',
+                        publish_date: null,
+                        idea_id: piece.idea_id || null,
+                        content_data: clonedContentData,
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString()
+                    };
+
+                    const { data, error } = await supabase
+                        .from('content_pieces')
+                        .insert([newRecord])
+                        .select();
+
+                    if (error) throw error;
+
+                    showToast(`Creativo duplicado: "${newRecord.title}"`, "ti-copy");
+                    await logActivity('Duplicación', `Se duplicó el creativo "${title}" como "${newRecord.title}".`);
+                    loadLibraryContent();
+                } catch(e) {
+                    console.error("Error duplicating piece:", e);
+                    showToast("Error al duplicar creativo: " + e.message, "ti-alert-circle");
+                }
+            }
+        };
+
+        window.duplicarFromDetalleModal = () => {
+            const id = window.currentDetallePieceId;
+            if (id) {
+                window.duplicatePiece(id);
+                window.cerrarModalDetalle();
+            }
+        };
+
         window.deletePiece = async (id) => {
             if (confirm("¿Enviar este creativo al Archivo? Podrás restaurarlo o gestionarlo desde la papelera de Archivo.")) {
                 try {
