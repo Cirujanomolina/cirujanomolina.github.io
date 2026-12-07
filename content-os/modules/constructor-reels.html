@@ -1430,13 +1430,131 @@ tr.drag-over-bottom td {
 }
 .hk-compact-card {
   background: var(--surface2);
-  border-radius: var(--r-md);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   transition: border-color .2s, box-shadow .2s;
 }
-.hk-compact-card input, .hk-compact-card textarea {
+/* Custom Preset Dropdown Popover for Plano & Movimiento in Guion */
+.preset-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.preset-input-wrap input {
+  padding-right: 24px !important;
+}
+.preset-chevron-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all .15s;
+}
+.preset-chevron-btn:hover {
+  background: rgba(42,191,176,0.16);
+  color: var(--teal);
+}
+#guion-preset-popover {
+  position: fixed;
+  z-index: 999999;
+  background: var(--surface, #14262D);
+  border: 1px solid rgba(42,191,176,0.35);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  padding: 5px;
+  min-width: 210px;
+  max-height: 250px;
+  overflow-y: auto;
+  display: none;
+}
+.preset-pop-item {
+  padding: 7px 10px;
+  font-size: 11px;
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .12s, color .12s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.preset-pop-item:hover {
+  background: rgba(42,191,176,0.16);
+  color: var(--teal);
+}
+.preset-pop-item.selected {
+  background: rgba(42,191,176,0.22);
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.hk-group-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r-lg, 14px);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+/* Dashed divider borders below Hook+Cuello and above CTA in Guion table */
+#guion-tbody tr.frame-bottom td { border-bottom: 1.5px dashed rgba(42, 191, 176, 0.7) !important; }
+#guion-tbody tr.frame-cta td { border-top: 1.5px dashed rgba(90, 208, 160, 0.7) !important; }
+.hk-group-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.hk-group-box-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cta-cycle-pill {
+  padding: 4px 11px;
+  border-radius: 14px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--text2);
+  transition: all .15s;
+}
+.cta-cycle-pill:hover {
+  border-color: #5ad0a0;
+  color: #5ad0a0;
+}
+.cta-cycle-pill.active {
+  border-color: #5ad0a0 !important;
+  background: rgba(90,208,160,0.18) !important;
+  color: #5ad0a0 !important;
+  box-shadow: 0 0 8px rgba(90,208,160,0.2);
+}
+.hk-compact-card input, .hk-compact-card textarea, .hk-compact-card select {
   font-family: 'Archivo', sans-serif;
   border: 1px solid var(--border2);
   border-radius: 5px;
@@ -1538,7 +1656,7 @@ tr.drag-over-bottom td {
     <!-- Tabs blancos ordenados -->
     <div class="vb-nav">
       <div class="vbt tab active on" data-tab="info"   onclick="switchTab('info')"><i class="ti ti-file-text"></i>Ficha técnica</div>
-      <div class="vbt tab"        data-tab="hooks"  onclick="switchTab('hooks')"><i class="ti ti-bulb"></i>Hooks</div>
+      <div class="vbt tab"        data-tab="hooks"  onclick="switchTab('hooks')"><i class="ti ti-bulb"></i>Hooks y CTA</div>
       <div class="vbt tab"        data-tab="guion"  onclick="switchTab('guion')"><i class="ti ti-script"></i>Guion</div>
       <div class="vbt tab"        data-tab="brief"  onclick="switchTab('brief')"><i class="ti ti-photo"></i>Esquema visual</div>
       <div class="vbt tab"        data-tab="tareas" onclick="switchTab('tareas')"><i class="ti ti-checkbox"></i>Tareas</div>
@@ -2132,6 +2250,14 @@ tr.drag-over-bottom td {
                 <button type="button" class="hk-cycle-pill" id="hk-btn-3" onclick="switchActiveHookInGuion(3)" title="Cargar Hook 3 y su Cuello">⚡ Hook 3</button>
               </div>
 
+              <!-- SWITCHER DE CTA AL LADO DE HOOKS -->
+              <div id="guion-cta-switcher" style="display:inline-flex;align-items:center;gap:6px;padding:3px 8px;background:var(--surface2);border:1px solid var(--border2);border-radius:20px;">
+                <span style="font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700;margin-left:4px;">PROBAR CTA:</span>
+                <button type="button" class="cta-cycle-pill active" id="cta-btn-1" onclick="switchActiveCTAInGuion(1)" title="Cargar CTA 1 al cierre del Guión">🎯 CTA 1</button>
+                <button type="button" class="cta-cycle-pill" id="cta-btn-2" onclick="switchActiveCTAInGuion(2)" title="Cargar CTA 2 al cierre del Guión">🎯 CTA 2</button>
+                <button type="button" class="cta-cycle-pill" id="cta-btn-3" onclick="switchActiveCTAInGuion(3)" title="Cargar CTA 3 al cierre del Guión">🎯 CTA 3</button>
+              </div>
+
               <!-- LEYENDA DE 7 TIPOS -->
               <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--text3)">
                 <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#2abfb0"></div>Hook</div>
@@ -2142,6 +2268,11 @@ tr.drag-over-bottom td {
                 <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#facc15"></div>Conclusión</div>
                 <div style="display:inline-flex;align-items:center;gap:4px;"><div style="width:7px;height:7px;border-radius:50%;background:#5ad0a0"></div>CTA</div>
               </div>
+
+              <!-- BOTÓN SINCRONIZAR HACIA HOOKS Y CTA -->
+              <button type="button" id="btn-sync-guion-to-hooks" class="btn" onclick="syncGuionToHooksAndCTA()" title="Enviar los cambios de Hook, Cuello y CTA de este Guion hacia la pestaña Hooks y CTA" style="margin-left:auto;padding:4px 12px;font-size:10.5px;font-weight:600;border-radius:16px;background:rgba(42,191,176,0.14);border:1px solid var(--teal);color:var(--teal);display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:all .15s;">
+                <i class="ti ti-refresh"></i> Sincronizar
+              </button>
             </div>
             <div style="overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--border2);margin-bottom:10px">
               <table style="width:100%;border-collapse:collapse;font-size:11.5px;min-width:980px" id="guion-table">
@@ -2169,8 +2300,18 @@ tr.drag-over-bottom td {
 
         <!-- ── TAB: HOOKS & CTA ── -->
         <div class="tab-panel" id="panel-hooks">
-          <!-- FILA SUPERIOR: 3 CARDS DE HOOKS (Hook 1, Hook 2, Hook 3) -->
-          <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;margin-bottom:14px;">
+          <!-- CONTENEDOR SUPERIOR: 3 HOOKS + CUELLO -->
+          <div class="hk-group-box">
+            <div class="hk-group-box-head">
+              <div class="hk-group-box-title"><i class="ti ti-bolt" style="color:var(--teal);"></i> Hooks (0–3s) y Cuello de Enlace (3–6s)</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:10px;color:var(--text3);">3 variaciones de apertura para testear en el Guión</span>
+                <button type="button" id="btn-sync-hooks-to-guion" class="btn" onclick="syncHooksAndCTAToGuion('all')" title="Sincronizar Hook y CTA activos hacia la pestaña Guion" style="padding:3px 11px;font-size:10px;font-weight:600;border-radius:14px;background:rgba(42,191,176,0.14);border:1px solid var(--teal);color:var(--teal);display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:all .15s;">
+                  <i class="ti ti-refresh"></i> Sincronizar
+                </button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;margin-bottom:0;">
 
             <!-- HOOK 1 -->
             <div class="hk-compact-card" style="border-left:3.5px solid var(--teal);">
@@ -2326,69 +2467,239 @@ tr.drag-over-bottom td {
             </div>
 
           </div><!-- /grid 3 columns -->
+          </div>
 
-          <!-- FILA INFERIOR: CARD HORIZONTAL CALL TO ACTION (OCUPANDO TODO EL ANCHO) -->
-          <div class="card" style="margin-bottom:0;padding:12px 16px;background:var(--surface2);border:1px solid rgba(42,191,176,.18);border-radius:var(--r-md);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <div class="card-title" style="margin:0;font-size:12px;font-weight:700;"><i class="ti ti-message-circle" style="color:var(--teal);"></i> Call to Action (Cierre del Reel)</div>
-              <button type="button" class="btn" onclick="migrarHooksAlGuion(1)" style="padding:4px 14px;background:var(--teal);color:#0a1917;font-weight:700;font-size:10.5px;border-radius:18px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(42,191,176,0.25);">
-                <i class="ti ti-arrow-right"></i> Migrar al Guión
-              </button>
-            </div>
-            <div style="display:grid;grid-template-columns:2fr 1fr 1fr 130px 130px;gap:10px;align-items:center;">
-              <div>
-                <div class="hk-compact-label">CTA verbal <span style="font-weight:300;">(lo que dice al final)</span></div>
-                <input type="text" id="cta-verbal" placeholder='"Si esto resonó contigo, escríbeme — sin compromiso, solo hablamos."' value='"Si esto resonó contigo, escríbeme — sin compromiso, solo hablamos."' style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
-              </div>
-              <div>
-                <div class="hk-compact-label">CTA visual</div>
-                <input type="text" id="cta-visual" placeholder="Comparte · Escríbeme" value="Comparte · Escríbeme" style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
-              </div>
-              <div>
-                <div class="hk-compact-label">Palabra clave</div>
-                <input type="text" id="cta-kw" placeholder="Comenta LISTO y..." value="Comenta LISTO" style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
-              </div>
-              <div>
-                <div class="hk-compact-label">Tipo CTA</div>
-                <select id="cta-tipo" style="width:100%;height:30px;padding:0 8px;border-radius:5px;font-size:11px;background-color:rgba(0,0,0,0.2);border:1px solid var(--border2);color:var(--text2);outline:none;cursor:pointer;">
-                  <option value="Implícito">Implícito</option>
-                  <option value="Integrado">Integrado</option>
-                  <option value="Explícito">Explícito</option>
-                </select>
-              </div>
-              <div>
-                <div class="hk-compact-label">Fricción</div>
-                <select id="cta-friccion" style="width:100%;height:30px;padding:0 8px;border-radius:5px;font-size:11px;background-color:rgba(0,0,0,0.2);border:1px solid var(--border2);color:var(--text2);outline:none;cursor:pointer;">
-                  <option value="Baja">Baja (compartir)</option>
-                  <option value="Media">Media (escribir)</option>
-                  <option value="Alta">Alta (agendar)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- NUEVA LÍNEA: VINCULAR LEAD MAGNET (PDF / URL DRIVE) Y MANYCHAT CONECTADO -->
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);display:grid;grid-template-columns:220px 1fr 36px 190px;gap:10px;align-items:center;">
-              <div>
-                <div class="hk-compact-label" style="color:var(--teal);"><i class="ti ti-file-text"></i> Vincular Lead Magnet</div>
-                <input type="text" id="cta-lm-nombre" placeholder="Ej: Guía de 3 pasos (PDF)" style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
-              </div>
-              <div>
-                <div class="hk-compact-label"><i class="ti ti-link"></i> URL Drive / Enlace PDF / Recurso</div>
-                <input type="url" id="cta-lm-url" placeholder="https://drive.google.com/... (enlace a Drive o PDF)" style="width:100%;height:30px;font-size:11px;padding:4px 8px;border-radius:5px;border:1px solid var(--border2);background:rgba(0,0,0,0.2);color:var(--text);outline:none;">
-              </div>
-              <div style="padding-top:15px;">
-                <button type="button" class="btn" onclick="openLeadMagnetLink()" title="Abrir link de Drive / PDF en pestaña nueva" style="height:30px;width:34px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(42,191,176,0.12);border:1px solid var(--border2);border-radius:5px;color:var(--teal);cursor:pointer;">
-                  <i class="ti ti-external-link" style="font-size:14px;"></i>
+          <!-- CONTENEDOR INFERIOR: 3 CALL TO ACTION -->
+          <div class="hk-group-box" style="margin-bottom:0;border-color:rgba(90,208,160,0.22);">
+            <div class="hk-group-box-head">
+              <div class="hk-group-box-title"><i class="ti ti-message-circle" style="color:#5ad0a0;"></i> Call to Action (Cierre del Reel)</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:10px;color:var(--text3);">3 variaciones de cierre con Lead Magnet y ManyChat</span>
+                <button type="button" id="btn-sync-cta-to-guion" class="btn" onclick="syncHooksAndCTAToGuion('cta')" title="Sincronizar CTA activo hacia la pestaña Guion" style="padding:3px 11px;font-size:10px;font-weight:600;border-radius:14px;background:rgba(90,208,160,0.14);border:1px solid #5ad0a0;color:#5ad0a0;display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:all .15s;">
+                  <i class="ti ti-refresh"></i> Sincronizar
                 </button>
               </div>
-              <div style="padding-top:15px;">
-                <label id="label-manychat" style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:5px 12px;background:rgba(0,0,0,0.25);border:1px solid var(--border2);border-radius:20px;transition:all .15s;user-select:none;width:100%;box-sizing:border-box;">
-                  <input type="checkbox" id="cta-manychat" style="accent-color:var(--teal);width:14px;height:14px;cursor:pointer;" onchange="updateManyChatVisual(this)">
-                  <span style="font-size:10.5px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:5px;">
-                    <i class="ti ti-robot" style="color:#5ba3f5;font-size:13px;"></i> ManyChat conectado
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;">
+              
+            <!-- CTA 1 -->
+            <div class="hk-compact-card" style="border-left:3.5px solid #5ad0a0;padding:10px 12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--border2);">
+                <div>
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#5ad0a0;"><i class="ti ti-message-circle"></i> CTA 1</span>
+                  <span id="ca-subtipo" style="font-size:9px;color:var(--text3);margin-left:4px;">Conversación / Comentario</span>
+                </div>
+                <button type="button" class="btn" onclick="migrarCTAAlGuion(1)" style="padding:2px 8px;font-size:9.5px;background:rgba(90,208,160,0.14);border:1px solid #5ad0a0;border-radius:12px;color:#5ad0a0;cursor:pointer;" title="Migrar CTA 1 al cierre del Guión"><i class="ti ti-arrow-right"></i> Usar en Guión</button>
+              </div>
+
+              <!-- CTA Verbal -->
+              <div class="hk-compact-label">CTA Verbal <span style="font-weight:300;text-transform:none;">(lo que dice al final)</span></div>
+              <textarea id="ca-verbal" rows="2" style="width:100%;font-size:11px;padding:5px 7px;min-height:42px;margin-bottom:6px;resize:none;" placeholder='"Si esto resonó contigo, escríbeme..."'>"Si esto resonó contigo, escríbeme — sin compromiso, solo hablamos."</textarea>
+
+              <!-- CTA Visual & Palabra Clave -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">CTA Visual</div>
+                  <input type="text" id="ca-visual" value="Comparte · Escríbeme" placeholder="Comparte · Escríbeme" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <div>
+                  <div class="hk-compact-label">Palabra Clave</div>
+                  <input type="text" id="ca-kw" value="Comenta LISTO" placeholder="Comenta LISTO..." style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+              </div>
+
+              <!-- Tipo CTA & Fricción -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">Tipo CTA</div>
+                  <select id="ca-tipo" style="width:100%;height:27px;padding:0 6px;font-size:10.5px;cursor:pointer;">
+                    <option value="Implícito" selected>Implícito</option>
+                    <option value="Integrado">Integrado</option>
+                    <option value="Explícito">Explícito</option>
+                    <option value="Explícito con ManyChat">Explícito con ManyChat</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="hk-compact-label">Fricción</div>
+                  <select id="ca-friccion" style="width:100%;height:27px;padding:0 6px;font-size:10.5px;cursor:pointer;">
+                    <option value="Baja" selected>Baja (compartir)</option>
+                    <option value="Media">Media (escribir)</option>
+                    <option value="Alta">Alta (agendar)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Vincular Lead Magnet & URL -->
+              <div style="display:grid;grid-template-columns:1fr 1.25fr 28px;gap:5px;align-items:end;margin-bottom:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.06);">
+                <div>
+                  <div class="hk-compact-label" style="color:var(--teal);"><i class="ti ti-file-text"></i> Lead Magnet</div>
+                  <input type="text" id="ca-lm-nombre" placeholder="Ej: Guía PDF" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <div>
+                  <div class="hk-compact-label"><i class="ti ti-link"></i> URL Drive / PDF</div>
+                  <input type="url" id="ca-lm-url" placeholder="https://drive.google.com/..." style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <button type="button" class="btn" onclick="openLeadMagnetLink('ca')" title="Abrir enlace en pestaña nueva" style="height:26px;width:28px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(42,191,176,0.12);border:1px solid var(--border2);border-radius:5px;color:var(--teal);cursor:pointer;">
+                  <i class="ti ti-external-link" style="font-size:12px;"></i>
+                </button>
+              </div>
+
+              <!-- ManyChat conectado -->
+              <div>
+                <label id="ca-label-manychat" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:3px 10px;background:rgba(0,0,0,0.22);border:1px solid var(--border2);border-radius:16px;transition:all .15s;user-select:none;">
+                  <input type="checkbox" id="ca-manychat" style="accent-color:var(--teal);width:13px;height:13px;cursor:pointer;" onchange="updateManyChatVisual(this, 'ca')">
+                  <span style="font-size:10px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:4px;">
+                    <i class="ti ti-robot" style="color:#5ba3f5;font-size:12px;"></i> ManyChat conectado
                   </span>
                 </label>
               </div>
+            </div>
+              
+            <!-- CTA 2 -->
+            <div class="hk-compact-card" style="border-left:3.5px solid #38bdf8;padding:10px 12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--border2);">
+                <div>
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#38bdf8;"><i class="ti ti-message-circle"></i> CTA 2</span>
+                  <span id="cb-subtipo" style="font-size:9px;color:var(--text3);margin-left:4px;">Lead Magnet / ManyChat</span>
+                </div>
+                <button type="button" class="btn" onclick="migrarCTAAlGuion(2)" style="padding:2px 8px;font-size:9.5px;background:rgba(90,208,160,0.14);border:1px solid #38bdf8;border-radius:12px;color:#38bdf8;cursor:pointer;" title="Migrar CTA 2 al cierre del Guión"><i class="ti ti-arrow-right"></i> Usar en Guión</button>
+              </div>
+
+              <!-- CTA Verbal -->
+              <div class="hk-compact-label">CTA Verbal <span style="font-weight:300;text-transform:none;">(lo que dice al final)</span></div>
+              <textarea id="cb-verbal" rows="2" style="width:100%;font-size:11px;padding:5px 7px;min-height:42px;margin-bottom:6px;resize:none;" placeholder='"Si esto resonó contigo, escríbeme..."'>"Comenta GUÍA aquí abajo y te envío el test gratuito a tu mensaje directo."</textarea>
+
+              <!-- CTA Visual & Palabra Clave -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">CTA Visual</div>
+                  <input type="text" id="cb-visual" value="COMENTA «GUÍA» 👇" placeholder="Comparte · Escríbeme" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <div>
+                  <div class="hk-compact-label">Palabra Clave</div>
+                  <input type="text" id="cb-kw" value="GUÍA" placeholder="Comenta LISTO..." style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+              </div>
+
+              <!-- Tipo CTA & Fricción -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">Tipo CTA</div>
+                  <select id="cb-tipo" style="width:100%;height:27px;padding:0 6px;font-size:10.5px;cursor:pointer;">
+                    <option value="Implícito">Implícito</option>
+                    <option value="Integrado">Integrado</option>
+                    <option value="Explícito">Explícito</option>
+                    <option value="Explícito con ManyChat" selected>Explícito con ManyChat</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="hk-compact-label">Fricción</div>
+                  <select id="cb-friccion" style="width:100%;height:27px;padding:0 6px;font-size:10.5px;cursor:pointer;">
+                    <option value="Baja" selected>Baja (compartir)</option>
+                    <option value="Media">Media (escribir)</option>
+                    <option value="Alta">Alta (agendar)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Vincular Lead Magnet & URL -->
+              <div style="display:grid;grid-template-columns:1fr 1.25fr 28px;gap:5px;align-items:end;margin-bottom:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.06);">
+                <div>
+                  <div class="hk-compact-label" style="color:var(--teal);"><i class="ti ti-file-text"></i> Lead Magnet</div>
+                  <input type="text" id="cb-lm-nombre" placeholder="Ej: Guía PDF" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <div>
+                  <div class="hk-compact-label"><i class="ti ti-link"></i> URL Drive / PDF</div>
+                  <input type="url" id="cb-lm-url" placeholder="https://drive.google.com/..." style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <button type="button" class="btn" onclick="openLeadMagnetLink('cb')" title="Abrir enlace en pestaña nueva" style="height:26px;width:28px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(42,191,176,0.12);border:1px solid var(--border2);border-radius:5px;color:var(--teal);cursor:pointer;">
+                  <i class="ti ti-external-link" style="font-size:12px;"></i>
+                </button>
+              </div>
+
+              <!-- ManyChat conectado -->
+              <div>
+                <label id="cb-label-manychat" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:3px 10px;background:rgba(0,0,0,0.22);border:1px solid var(--border2);border-radius:16px;transition:all .15s;user-select:none;">
+                  <input type="checkbox" id="cb-manychat" style="accent-color:var(--teal);width:13px;height:13px;cursor:pointer;" onchange="updateManyChatVisual(this, 'cb')">
+                  <span style="font-size:10px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:4px;">
+                    <i class="ti ti-robot" style="color:#5ba3f5;font-size:12px;"></i> ManyChat conectado
+                  </span>
+                </label>
+              </div>
+            </div>
+              
+            <!-- CTA 3 -->
+            <div class="hk-compact-card" style="border-left:3.5px solid #f5935a;padding:10px 12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--border2);">
+                <div>
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#f5935a;"><i class="ti ti-message-circle"></i> CTA 3</span>
+                  <span id="cc-subtipo" style="font-size:9px;color:var(--text3);margin-left:4px;">Agendar Valoración</span>
+                </div>
+                <button type="button" class="btn" onclick="migrarCTAAlGuion(3)" style="padding:2px 8px;font-size:9.5px;background:rgba(90,208,160,0.14);border:1px solid #f5935a;border-radius:12px;color:#f5935a;cursor:pointer;" title="Migrar CTA 3 al cierre del Guión"><i class="ti ti-arrow-right"></i> Usar en Guión</button>
+              </div>
+
+              <!-- CTA Verbal -->
+              <div class="hk-compact-label">CTA Verbal <span style="font-weight:300;text-transform:none;">(lo que dice al final)</span></div>
+              <textarea id="cc-verbal" rows="2" style="width:100%;font-size:11px;padding:5px 7px;min-height:42px;margin-bottom:6px;resize:none;" placeholder='"Si esto resonó contigo, escríbeme..."'>"Haz clic en el enlace de mi perfil y agenda tu valoración inicial."</textarea>
+
+              <!-- CTA Visual & Palabra Clave -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">CTA Visual</div>
+                  <input type="text" id="cc-visual" value="AGENDA TU VALORACIÓN" placeholder="Comparte · Escríbeme" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <div>
+                  <div class="hk-compact-label">Palabra Clave</div>
+                  <input type="text" id="cc-kw" value="LINK EN BIO" placeholder="Comenta LISTO..." style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+              </div>
+
+              <!-- Tipo CTA & Fricción -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <div>
+                  <div class="hk-compact-label">Tipo CTA</div>
+                  <select id="cc-tipo" style="width:100%;height:27px;padding:0 6px;font-size:10.5px;cursor:pointer;">
+                    <option value="Implícito">Implícito</option>
+                    <option value="Integrado">Integrado</option>
+                    <option value="Explícito" selected>Explícito</option>
+                    <option value="Explícito con ManyChat">Explícito con ManyChat</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="hk-compact-label">Fricción</div>
+                  <select id="cc-friccion" style="width:100%;height:27px;padding:0 6px;font-size:10.5px;cursor:pointer;">
+                    <option value="Baja">Baja (compartir)</option>
+                    <option value="Media">Media (escribir)</option>
+                    <option value="Alta" selected>Alta (agendar)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Vincular Lead Magnet & URL -->
+              <div style="display:grid;grid-template-columns:1fr 1.25fr 28px;gap:5px;align-items:end;margin-bottom:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.06);">
+                <div>
+                  <div class="hk-compact-label" style="color:var(--teal);"><i class="ti ti-file-text"></i> Lead Magnet</div>
+                  <input type="text" id="cc-lm-nombre" placeholder="Ej: Guía PDF" style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <div>
+                  <div class="hk-compact-label"><i class="ti ti-link"></i> URL Drive / PDF</div>
+                  <input type="url" id="cc-lm-url" placeholder="https://drive.google.com/..." style="width:100%;font-size:10.5px;padding:4px 6px;">
+                </div>
+                <button type="button" class="btn" onclick="openLeadMagnetLink('cc')" title="Abrir enlace en pestaña nueva" style="height:26px;width:28px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(42,191,176,0.12);border:1px solid var(--border2);border-radius:5px;color:var(--teal);cursor:pointer;">
+                  <i class="ti ti-external-link" style="font-size:12px;"></i>
+                </button>
+              </div>
+
+              <!-- ManyChat conectado -->
+              <div>
+                <label id="cc-label-manychat" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:3px 10px;background:rgba(0,0,0,0.22);border:1px solid var(--border2);border-radius:16px;transition:all .15s;user-select:none;">
+                  <input type="checkbox" id="cc-manychat" style="accent-color:var(--teal);width:13px;height:13px;cursor:pointer;" onchange="updateManyChatVisual(this, 'cc')">
+                  <span style="font-size:10px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:4px;">
+                    <i class="ti ti-robot" style="color:#5ba3f5;font-size:12px;"></i> ManyChat conectado
+                  </span>
+                </label>
+              </div>
+            </div>
             </div>
           </div>
         </div><!-- /panel-hooks -->
@@ -2434,6 +2745,18 @@ tr.drag-over-bottom td {
             <div class="cl-bar-wrap"><div class="cl-bar" id="clbar" style="width:10%"></div></div>
             <div style="font-size:10.5px;color:var(--text3);margin-bottom:14px" id="clmeta">2 de 20 subtareas completadas</div>
             <div id="taskroot"></div>
+          </div>
+
+          <div class="card" id="card-jornada-asignada" style="margin-top:14px;">
+            <div class="card-head" style="margin-bottom:8px;">
+              <div class="card-title"><i class="ti ti-calendar-event" style="color:#8b5cf6;"></i>Fecha de la jornada de producción asignada</div>
+            </div>
+            <div id="reel-jornada-asignada-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--border2);font-size:12px;color:var(--text3);">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <i class="ti ti-calendar-off" style="font-size:16px;"></i>
+                <span>Sin jornada de producción asignada</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -3056,6 +3379,7 @@ function applyRowType(tr, type) {
     label.textContent = ROW_TYPE_NAMES[t] || 'Hook';
     label.style.color = ROW_DOT[t];
   }
+  if (typeof updateGuionFrameBorders === 'function') updateGuionFrameBorders();
 }
 
 function addGuionRow(d = {}, insertAfterTr = null) {
@@ -3122,8 +3446,8 @@ function addGuionRow(d = {}, insertAfterTr = null) {
       </div>
     </td>
     <td style="${tdStyle}"><textarea class="field-dialogo" style="width:100%;background:transparent;border:none;padding:8px 10px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11.5px;outline:none;resize:none;line-height:1.55;min-height:68px;" placeholder="Diálogo / Acción">${dialogoVal}</textarea></td>
-    <td style="${tdStyle}width:120px;"><div style="padding:6px 6px;"><input list="plano-presets" class="field-plano" value="${planoVal}" placeholder="Plano / Cámara" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:6px;padding:6px 8px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11px;outline:none;"></div></td>
-    <td style="${tdStyle}width:115px;"><div style="padding:6px 6px;"><input list="movimiento-presets" class="field-movimiento" value="${movVal}" placeholder="Movimiento" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:6px;padding:6px 8px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11px;outline:none;"></div></td>
+    <td style="${tdStyle}width:120px;"><div style="padding:6px 6px;"><div class="preset-input-wrap"><input type="text" class="field-plano" value="${planoVal}" placeholder="Plano / Cámara" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:6px;padding:6px 8px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11px;outline:none;"><button type="button" class="preset-chevron-btn" onclick="openPresetMenu(event, this, 'plano-presets')" title="Ver opciones de plano"><i class="ti ti-chevron-down" style="font-size:12px;"></i></button></div></div></td>
+    <td style="${tdStyle}width:115px;"><div style="padding:6px 6px;"><div class="preset-input-wrap"><input type="text" class="field-movimiento" value="${movVal}" placeholder="Movimiento" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:6px;padding:6px 8px;color:var(--text);font-family:'Archivo',sans-serif;font-size:11px;outline:none;"><button type="button" class="preset-chevron-btn" onclick="openPresetMenu(event, this, 'movimiento-presets')" title="Ver opciones de movimiento"><i class="ti ti-chevron-down" style="font-size:12px;"></i></button></div></div></td>
     <td style="${tdStyle}width:110px;"><textarea class="field-texto" style="width:100%;background:transparent;border:none;padding:8px 8px;color:var(--teal);font-family:'Cormorant Garamond',serif;font-size:12.5px;font-style:italic;outline:none;resize:none;line-height:1.45;min-height:68px;" placeholder="Texto pantalla">${textoVal}</textarea></td>
     <td style="${tdStyle}width:105px;"><textarea class="field-pip" style="width:100%;background:transparent;border:none;padding:8px 8px;color:#5ba3f5;font-family:'Archivo',sans-serif;font-size:11px;outline:none;resize:none;line-height:1.45;min-height:68px;" placeholder="PIP / B-roll">${pipVal}</textarea></td>
     <td style="${tdStyle}width:105px;"><textarea class="field-notas" style="width:100%;background:transparent;border:none;padding:8px 8px;color:rgba(244,245,240,.55);font-family:'Archivo',sans-serif;font-size:11px;outline:none;resize:none;line-height:1.45;min-height:68px;" placeholder="Notas">${notasVal}</textarea></td>
@@ -3193,6 +3517,23 @@ function duplicateGuionRow(id) {
   showToast('📋 Escena duplicada');
 }
 
+function updateGuionFrameBorders() {
+  const rows = Array.from(document.querySelectorAll('#guion-tbody tr'));
+  rows.forEach((tr, idx) => {
+    tr.classList.remove('frame-sides', 'frame-top', 'frame-bottom', 'frame-cta');
+    const type = tr.dataset.rowtype || 'hook';
+    const nextType = idx < rows.length - 1 ? (rows[idx + 1].dataset.rowtype || '') : '';
+
+    if (type === 'hook' && nextType !== 'cuello') {
+      tr.classList.add('frame-bottom');
+    } else if (type === 'cuello') {
+      tr.classList.add('frame-bottom');
+    } else if (type === 'cta') {
+      tr.classList.add('frame-cta');
+    }
+  });
+}
+
 function renumberGuionRows() {
   const rows = document.querySelectorAll('#guion-tbody tr');
   rows.forEach((tr, idx) => {
@@ -3201,6 +3542,7 @@ function renumberGuionRows() {
       numEl.textContent = String(idx + 1).padStart(2, '0');
     }
   });
+  updateGuionFrameBorders();
   updateRowMeta();
 }
 
@@ -3282,7 +3624,11 @@ function fillGuionRow(tr, data) {
   const not = tr.querySelector('.field-notas'); if (not && data.notas !== undefined) not.value = data.notas;
 }
 
+let activeHookNum = 1;
+let activeCTANum = 1;
+
 function switchActiveHookInGuion(hookNum) {
+  activeHookNum = hookNum;
   [1, 2, 3].forEach(n => {
     const btn = document.getElementById(`hk-btn-${n}`);
     if (btn) {
@@ -3334,6 +3680,85 @@ function migrarHooksAlGuion(hookNum = 1) {
   showToast(`✅ Hook ${hookNum} y Cuello migrados al Guión`);
 }
 
+function getCTAData(ctaNum) {
+  const prefix = ctaNum === 1 ? 'ca' : (ctaNum === 2 ? 'cb' : 'cc');
+  const verbal = document.getElementById(`${prefix}-verbal`)?.value.trim() || '';
+  const visual = document.getElementById(`${prefix}-visual`)?.value.trim() || '';
+  const kw = document.getElementById(`${prefix}-kw`)?.value.trim() || '';
+  const tipo = document.getElementById(`${prefix}-tipo`)?.value || 'Implícito';
+  const friccion = document.getElementById(`${prefix}-friccion`)?.value || 'Baja';
+  const lmNombre = document.getElementById(`${prefix}-lm-nombre`)?.value.trim() || '';
+  const manychat = document.getElementById(`${prefix}-manychat`)?.checked || false;
+
+  const pipParts = [];
+  if (kw) pipParts.push(`KW: ${kw}`);
+  if (lmNombre) pipParts.push(`Lead Magnet: ${lmNombre}`);
+
+  const notaParts = [`${tipo} · Fricción ${friccion}`];
+  if (manychat) notaParts.push('ManyChat activo');
+
+  return {
+    tipo: 'cta',
+    dialogo: verbal,
+    texto: visual,
+    pip: pipParts.join(' · '),
+    notas: notaParts.join(' | ')
+  };
+}
+
+function switchActiveCTAInGuion(ctaNum) {
+  activeCTANum = ctaNum;
+  [1, 2, 3].forEach(n => {
+    const btn = document.getElementById(`cta-btn-${n}`);
+    if (btn) {
+      btn.classList.toggle('active', n === ctaNum);
+    }
+  });
+
+  const ctaData = getCTAData(ctaNum);
+  const tbody = document.getElementById('guion-tbody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  // Find existing CTA row (prefer last one if multiple)
+  let ctaRow = null;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (rows[i].dataset.rowtype === 'cta') {
+      ctaRow = rows[i];
+      break;
+    }
+  }
+
+  if (!ctaRow) {
+    ctaRow = addGuionRow({
+      ...ctaData,
+      plano: 'Primer plano',
+      movimiento: 'Estático'
+    });
+  } else {
+    // Preserve existing tiempo, plano, movimiento if already filled
+    const existingTime = ctaRow.querySelector('.field-tiempo')?.value;
+    const existingPlano = ctaRow.querySelector('.field-plano')?.value;
+    const existingMov = ctaRow.querySelector('.field-movimiento')?.value;
+    fillGuionRow(ctaRow, {
+      ...ctaData,
+      tiempo: existingTime || '40–45s',
+      plano: existingPlano || 'Primer plano',
+      movimiento: existingMov || 'Estático'
+    });
+  }
+
+  highlightRow(ctaRow);
+  renumberGuionRows();
+  showToast(`🎯 Cierre del Guión actualizado con CTA ${ctaNum}`);
+}
+
+function migrarCTAAlGuion(ctaNum = 1) {
+  switchActiveCTAInGuion(ctaNum);
+  if (typeof switchTab === 'function') {
+    switchTab('guion');
+  }
+  showToast(`✅ CTA ${ctaNum} migrado al cierre del Guión`);
+}
+
 // Window exports
 window.addGuionRow = addGuionRow;
 window.delRow = delRow;
@@ -3345,9 +3770,235 @@ window.stepFinalSec = stepFinalSec;
 window.updateTimeOutput = updateTimeOutput;
 window.switchActiveHookInGuion = switchActiveHookInGuion;
 window.migrarHooksAlGuion = migrarHooksAlGuion;
+window.switchActiveCTAInGuion = switchActiveCTAInGuion;
 
-function openLeadMagnetLink() {
-  const url = document.getElementById('cta-lm-url')?.value.trim();
+function flashSyncButton(btnId) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<i class="ti ti-check"></i> ¡Sincronizado!';
+  btn.style.background = 'rgba(16, 185, 129, 0.22)';
+  setTimeout(() => {
+    btn.innerHTML = orig;
+    btn.style.background = '';
+  }, 1800);
+}
+
+function syncGuionToHooksAndCTA() {
+  const rows = Array.from(document.querySelectorAll('#guion-tbody tr'));
+  if (!rows.length) {
+    showToast('⚠️ No hay escenas en el Guion para sincronizar');
+    return;
+  }
+
+  const hPrefix = activeHookNum === 1 ? 'ha' : (activeHookNum === 2 ? 'hb' : 'hc');
+  const cPrefix = activeCTANum === 1 ? 'ca' : (activeCTANum === 2 ? 'cb' : 'cc');
+
+  const hookRow = rows.find(r => r.dataset.rowtype === 'hook') || rows[0];
+  const cuelloRow = rows.find(r => r.dataset.rowtype === 'cuello') || rows[1];
+  let ctaRow = null;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (rows[i].dataset.rowtype === 'cta') {
+      ctaRow = rows[i];
+      break;
+    }
+  }
+
+  const syncedParts = [];
+
+  if (hookRow) {
+    const dialogo = hookRow.querySelector('.field-dialogo')?.value ?? '';
+    const plano = hookRow.querySelector('.field-plano')?.value ?? '';
+    const mov = hookRow.querySelector('.field-movimiento')?.value ?? '';
+    const texto = hookRow.querySelector('.field-texto')?.value ?? '';
+    const pip = hookRow.querySelector('.field-pip')?.value ?? '';
+    const notas = hookRow.querySelector('.field-notas')?.value ?? '';
+
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+    setVal(`${hPrefix}-verb`, dialogo);
+    setVal(`${hPrefix}-plano`, plano);
+    setVal(`${hPrefix}-escena`, plano);
+    setVal(`${hPrefix}-mov`, mov);
+    setVal(`${hPrefix}-vis`, texto);
+    setVal(`${hPrefix}-pip`, pip);
+    setVal(`${hPrefix}-notas`, notas);
+    setVal(`${hPrefix}-sonido`, notas);
+    syncedParts.push(`Hook ${activeHookNum}`);
+  }
+
+  if (cuelloRow) {
+    const cDialogo = cuelloRow.querySelector('.field-dialogo')?.value ?? '';
+    const cEl = document.getElementById(`${hPrefix}-cuello`);
+    if (cEl) cEl.value = cDialogo;
+    syncedParts.push('Cuello');
+  }
+
+  if (ctaRow) {
+    const ctaDialogo = ctaRow.querySelector('.field-dialogo')?.value ?? '';
+    const ctaTexto = ctaRow.querySelector('.field-texto')?.value ?? '';
+    const vEl = document.getElementById(`${cPrefix}-verbal`);
+    const visEl = document.getElementById(`${cPrefix}-visual`);
+    if (vEl) vEl.value = ctaDialogo;
+    if (visEl) visEl.value = ctaTexto;
+    syncedParts.push(`CTA ${activeCTANum}`);
+  }
+
+  flashSyncButton('btn-sync-guion-to-hooks');
+  showToast(`🔄 Sincronizado hacia Hooks y CTA (${syncedParts.join(' · ')})`);
+}
+
+function syncHooksAndCTAToGuion(scope = 'all') {
+  if (scope === 'all' || scope === 'hook') {
+    const { hookData, cuelloData } = getHookData(activeHookNum);
+    const tbody = document.getElementById('guion-tbody');
+    const rows = tbody.querySelectorAll('tr');
+    let row1 = rows[0];
+    if (!row1) row1 = addGuionRow(hookData);
+    else fillGuionRow(row1, hookData);
+    highlightRow(row1);
+
+    let row2 = rows[1];
+    if (!row2) row2 = addGuionRow(cuelloData);
+    else fillGuionRow(row2, cuelloData);
+    highlightRow(row2);
+  }
+
+  if (scope === 'all' || scope === 'cta') {
+    const ctaData = getCTAData(activeCTANum);
+    const tbody = document.getElementById('guion-tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    let ctaRow = null;
+    for (let i = rows.length - 1; i >= 0; i--) {
+      if (rows[i].dataset.rowtype === 'cta') {
+        ctaRow = rows[i];
+        break;
+      }
+    }
+    if (!ctaRow) {
+      ctaRow = addGuionRow({ ...ctaData, plano: 'Primer plano', movimiento: 'Estático' });
+    } else {
+      const existingTime = ctaRow.querySelector('.field-tiempo')?.value;
+      const existingPlano = ctaRow.querySelector('.field-plano')?.value;
+      const existingMov = ctaRow.querySelector('.field-movimiento')?.value;
+      fillGuionRow(ctaRow, {
+        ...ctaData,
+        tiempo: existingTime || '40–45s',
+        plano: existingPlano || 'Primer plano',
+        movimiento: existingMov || 'Estático'
+      });
+    }
+    highlightRow(ctaRow);
+  }
+
+  renumberGuionRows();
+  flashSyncButton(scope === 'cta' ? 'btn-sync-cta-to-guion' : 'btn-sync-hooks-to-guion');
+  showToast(scope === 'cta'
+    ? `🔄 CTA ${activeCTANum} sincronizado con el Guion`
+    : `🔄 Hook ${activeHookNum}, Cuello y CTA ${activeCTANum} sincronizados con el Guion`
+  );
+}
+
+window.migrarCTAAlGuion = migrarCTAAlGuion;
+window.syncGuionToHooksAndCTA = syncGuionToHooksAndCTA;
+window.syncHooksAndCTAToGuion = syncHooksAndCTAToGuion;
+
+let activePresetInput = null;
+function openPresetMenu(e, btn, datalistId) {
+  e.stopPropagation();
+  const input = btn.parentElement.querySelector('input');
+  if (!input) return;
+
+  let pop = document.getElementById('guion-preset-popover');
+  if (!pop) {
+    pop = document.createElement('div');
+    pop.id = 'guion-preset-popover';
+    document.body.appendChild(pop);
+  }
+
+  // Toggle closed if clicking same button while open
+  if (pop.style.display === 'block' && activePresetInput === input) {
+    pop.style.display = 'none';
+    activePresetInput = null;
+    return;
+  }
+
+  activePresetInput = input;
+  const dl = document.getElementById(datalistId);
+  const options = dl ? Array.from(dl.querySelectorAll('option')).map(o => o.value) : [];
+  const currentVal = (input.value || '').trim().toLowerCase();
+
+  pop.innerHTML = options.map(opt => {
+    const isSel = opt.toLowerCase() === currentVal;
+    return `<div class="preset-pop-item${isSel ? ' selected' : ''}" data-val="${opt.replace(/"/g, '&quot;')}">
+      <span>${opt}</span>${isSel ? '<i class="ti ti-check" style="font-size:12px;"></i>' : ''}
+    </div>`;
+  }).join('');
+
+  pop.querySelectorAll('.preset-pop-item').forEach(item => {
+    item.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const val = item.getAttribute('data-val');
+      if (activePresetInput) {
+        activePresetInput.value = val;
+        activePresetInput.dispatchEvent(new Event('input', { bubbles: true }));
+        activePresetInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      pop.style.display = 'none';
+      activePresetInput = null;
+    });
+  });
+
+  const rect = input.getBoundingClientRect();
+  pop.style.display = 'block';
+  const popHeight = pop.offsetHeight || 220;
+  const spaceBelow = window.innerHeight - rect.bottom;
+  const topPos = spaceBelow >= popHeight + 8 ? rect.bottom + 4 : Math.max(8, rect.top - popHeight - 4);
+  const leftPos = Math.min(rect.left, window.innerWidth - 230);
+
+  pop.style.top = topPos + 'px';
+  pop.style.left = leftPos + 'px';
+  pop.style.minWidth = Math.max(rect.width, 210) + 'px';
+}
+
+document.addEventListener('click', (e) => {
+  const pop = document.getElementById('guion-preset-popover');
+  if (pop && pop.style.display === 'block' && !pop.contains(e.target)) {
+    pop.style.display = 'none';
+    activePresetInput = null;
+  }
+});
+
+window.openPresetMenu = openPresetMenu;
+
+function renderReelJornadaAsignada(j) {
+  const box = document.getElementById('reel-jornada-asignada-box');
+  if (!box) return;
+  if (!j || !j.fecha) {
+    box.style.borderColor = 'var(--border2)';
+    box.style.background = 'var(--surface2)';
+    box.innerHTML = `<div style="display:flex;align-items:center;gap:8px;color:var(--text3);">
+      <i class="ti ti-calendar-off" style="font-size:16px;"></i>
+      <span>Sin jornada de producción asignada</span>
+    </div>`;
+    return;
+  }
+  box.style.borderColor = 'rgba(139, 92, 246, 0.45)';
+  box.style.background = 'linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(42, 191, 176, 0.10))';
+  box.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;color:var(--text);">
+      <i class="ti ti-calendar-check" style="font-size:18px;color:#8b5cf6;"></i>
+      <div>
+        <div style="font-weight:700;font-size:13px;">${j.fecha}${j.hora_inicio ? ' · ' + j.hora_inicio : ''}</div>
+        ${j.lugar ? `<div style="font-size:11px;color:var(--text3);margin-top:2px;"><i class="ti ti-map-pin"></i> ${j.lugar}</div>` : ''}
+      </div>
+    </div>
+    <span style="padding:3px 10px;border-radius:14px;background:rgba(139,92,246,0.18);color:#8b5cf6;font-size:10.5px;font-weight:700;">Programado en Jornada</span>
+  `;
+}
+window.renderReelJornadaAsignada = renderReelJornadaAsignada;
+
+function openLeadMagnetLink(prefix = 'ca') {
+  const url = (document.getElementById(`${prefix}-lm-url`) || document.getElementById('cta-lm-url'))?.value.trim();
   if (!url) {
     showToast('⚠️ Ingresa una URL de Google Drive o PDF primero');
     return;
@@ -3356,8 +4007,8 @@ function openLeadMagnetLink() {
   window.open(targetUrl, '_blank');
 }
 
-function updateManyChatVisual(chk) {
-  const lbl = document.getElementById('label-manychat');
+function updateManyChatVisual(chk, prefix = 'ca') {
+  const lbl = document.getElementById(`${prefix}-label-manychat`) || document.getElementById('label-manychat');
   if (!lbl) return;
   if (chk && chk.checked) {
     lbl.style.borderColor = 'var(--teal)';
@@ -3365,7 +4016,7 @@ function updateManyChatVisual(chk) {
     lbl.style.boxShadow = '0 0 8px rgba(42,191,176,0.25)';
   } else if (lbl) {
     lbl.style.borderColor = 'var(--border2)';
-    lbl.style.background = 'rgba(0,0,0,0.25)';
+    lbl.style.background = 'rgba(0,0,0,0.22)';
     lbl.style.boxShadow = 'none';
   }
 }
@@ -3779,19 +4430,38 @@ function fillFromAI(r) {
   mapHook('hb', hB);
   mapHook('hc', hC);
 
-  // CTA y Lead Magnet
-  const ctaObj = r.cta || {};
-  if (s('cta-verbal'))   s('cta-verbal').value   = ctaObj.verbal || r.cta_verbal || '';
-  if (s('cta-visual'))   s('cta-visual').value   = ctaObj.visual || r.cta_visual || '';
-  if (s('cta-kw'))       s('cta-kw').value        = ctaObj.kw || r.cta_kw || '';
-  if (s('cta-tipo'))     s('cta-tipo').value      = ctaObj.tipo || r.cta_tipo || 'Implícito';
-  if (s('cta-friccion')) s('cta-friccion').value  = ctaObj.friccion || r.cta_friccion || 'Baja';
-  if (s('cta-lm-nombre')) s('cta-lm-nombre').value = ctaObj.lead_magnet_nombre || r.lead_magnet_nombre || (r.lead_magnet && r.lead_magnet.nombre) || '';
-  if (s('cta-lm-url')) s('cta-lm-url').value = ctaObj.lead_magnet_url || r.lead_magnet_url || (r.lead_magnet && r.lead_magnet.url) || '';
-  if (s('cta-manychat')) {
-    const mcVal = ctaObj.manychat_conectado !== undefined ? ctaObj.manychat_conectado : (r.manychat_conectado !== undefined ? r.manychat_conectado : false);
-    s('cta-manychat').checked = Boolean(mcVal);
-  }
+  // CTAs y Lead Magnet (soporta r.ctas.{cta_a,cta_b,cta_c} o legado r.cta)
+  const cA = (r.ctas && (r.ctas.cta_a || r.ctas[0])) || r.cta_a || r.cta || {};
+  const cB = (r.ctas && (r.ctas.cta_b || r.ctas[1])) || r.cta_b || {};
+  const cC = (r.ctas && (r.ctas.cta_c || r.ctas[2])) || r.cta_c || {};
+
+  const mapCTA = (prefix, c, isFirst = false) => {
+    if (!c) return;
+    const verbal = c.verbal || (isFirst ? r.cta_verbal : '') || '';
+    const visual = c.visual || (isFirst ? r.cta_visual : '') || '';
+    const kw = c.kw || (isFirst ? r.cta_kw : '') || '';
+    const tipo = c.tipo || (isFirst ? r.cta_tipo : '') || 'Implícito';
+    const friccion = c.friccion || (isFirst ? r.cta_friccion : '') || 'Baja';
+    const lmNombre = c.lead_magnet_nombre || (isFirst ? (r.lead_magnet_nombre || (r.lead_magnet && r.lead_magnet.nombre)) : '') || '';
+    const lmUrl = c.lead_magnet_url || (isFirst ? (r.lead_magnet_url || (r.lead_magnet && r.lead_magnet.url)) : '') || '';
+    const mcVal = c.manychat_conectado !== undefined ? c.manychat_conectado : (isFirst && r.manychat_conectado !== undefined ? r.manychat_conectado : false);
+
+    if (s(prefix + '-subtipo') && c.subtipo) s(prefix + '-subtipo').textContent = c.subtipo;
+    if (s(prefix + '-verbal') && (verbal || Object.keys(c).length > 0)) s(prefix + '-verbal').value = verbal;
+    if (s(prefix + '-visual') && (visual || Object.keys(c).length > 0)) s(prefix + '-visual').value = visual;
+    if (s(prefix + '-kw') && (kw || Object.keys(c).length > 0)) s(prefix + '-kw').value = kw;
+    if (s(prefix + '-tipo') && tipo) s(prefix + '-tipo').value = tipo;
+    if (s(prefix + '-friccion') && friccion) s(prefix + '-friccion').value = friccion;
+    if (s(prefix + '-lm-nombre')) s(prefix + '-lm-nombre').value = lmNombre;
+    if (s(prefix + '-lm-url')) s(prefix + '-lm-url').value = lmUrl;
+    if (s(prefix + '-manychat')) {
+      s(prefix + '-manychat').checked = Boolean(mcVal);
+      if (typeof updateManyChatVisual === 'function') updateManyChatVisual(s(prefix + '-manychat'), prefix);
+    }
+  };
+  mapCTA('ca', cA, true);
+  mapCTA('cb', cB, false);
+  mapCTA('cc', cC, false);
   if (s('brief-musica')) s('brief-musica').value  = r.musica    || '';
   if (s('brief-imagen')) s('brief-imagen').value  = r.imagen    || '';
   if (s('brief-historias')) s('brief-historias').value = r.historias || '';
@@ -3897,6 +4567,8 @@ async function loadReel(id) {
       }
       content = content || {};
       window.loadedRawContentData = content;
+      window.currentJornadaAsignada = content.jornada_asignada || null;
+      if (typeof renderReelJornadaAsignada === 'function') renderReelJornadaAsignada(window.currentJornadaAsignada);
       const uiState = content.ui_state || {};
       
       // Set pilar
@@ -4075,26 +4747,32 @@ async function loadReel(id) {
       loadHookSet('hb', hooks.hook_b);
       loadHookSet('hc', hooks.hook_c);
       
-      // CTA & Lead Magnet
-      const cta = content.cta || {};
-      const lm = content.lead_magnet || {};
-      if (document.getElementById('cta-verbal')) document.getElementById('cta-verbal').value = cta.verbal || '';
-      if (document.getElementById('cta-visual')) document.getElementById('cta-visual').value = cta.visual || '';
-      if (document.getElementById('cta-kw')) document.getElementById('cta-kw').value = cta.kw || '';
-      if (document.getElementById('cta-tipo')) document.getElementById('cta-tipo').value = cta.tipo || 'Implícito';
-      if (document.getElementById('cta-friccion')) document.getElementById('cta-friccion').value = cta.friccion || 'Baja';
-
-      const lmNombre = lm.nombre || cta.lead_magnet_nombre || '';
-      const lmUrl = lm.url || cta.lead_magnet_url || '';
-      const mcConectado = lm.manychat_conectado !== undefined ? lm.manychat_conectado : (cta.manychat_conectado || false);
-
-      if (document.getElementById('cta-lm-nombre')) document.getElementById('cta-lm-nombre').value = lmNombre;
-      if (document.getElementById('cta-lm-url')) document.getElementById('cta-lm-url').value = lmUrl;
-      const mcChk = document.getElementById('cta-manychat');
-      if (mcChk) {
-        mcChk.checked = !!mcConectado;
-        if (typeof updateManyChatVisual === 'function') updateManyChatVisual(mcChk);
-      }
+      // CTAs & Lead Magnet (soporta ctas.{cta_a,cta_b,cta_c} o legado cta)
+      const ctas = content.ctas || {};
+      const legacyCta = content.cta || {};
+      const legacyLm = content.lead_magnet || {};
+      const loadCtaSet = (prefix, cData, isFirst = false) => {
+        if (!cData) return;
+        if (document.getElementById(`${prefix}-subtipo`) && cData.subtipo) document.getElementById(`${prefix}-subtipo`).textContent = cData.subtipo;
+        if (document.getElementById(`${prefix}-verbal`)) document.getElementById(`${prefix}-verbal`).value = cData.verbal || '';
+        if (document.getElementById(`${prefix}-visual`)) document.getElementById(`${prefix}-visual`).value = cData.visual || '';
+        if (document.getElementById(`${prefix}-kw`)) document.getElementById(`${prefix}-kw`).value = cData.kw || '';
+        if (document.getElementById(`${prefix}-tipo`)) document.getElementById(`${prefix}-tipo`).value = cData.tipo || 'Implícito';
+        if (document.getElementById(`${prefix}-friccion`)) document.getElementById(`${prefix}-friccion`).value = cData.friccion || 'Baja';
+        const lmN = cData.lead_magnet_nombre || (isFirst ? legacyLm.nombre : '') || '';
+        const lmU = cData.lead_magnet_url || (isFirst ? legacyLm.url : '') || '';
+        const mcOn = cData.manychat_conectado !== undefined ? cData.manychat_conectado : (isFirst && legacyLm.manychat_conectado !== undefined ? legacyLm.manychat_conectado : false);
+        if (document.getElementById(`${prefix}-lm-nombre`)) document.getElementById(`${prefix}-lm-nombre`).value = lmN;
+        if (document.getElementById(`${prefix}-lm-url`)) document.getElementById(`${prefix}-lm-url`).value = lmU;
+        const mcChk = document.getElementById(`${prefix}-manychat`);
+        if (mcChk) {
+          mcChk.checked = !!mcOn;
+          if (typeof updateManyChatVisual === 'function') updateManyChatVisual(mcChk, prefix);
+        }
+      };
+      loadCtaSet('ca', ctas.cta_a || legacyCta, true);
+      if (ctas.cta_b) loadCtaSet('cb', ctas.cta_b, false);
+      if (ctas.cta_c) loadCtaSet('cc', ctas.cta_c, false);
       
       // Cover image / portada
       let coverVal = content.cover_image || content.portada || content.thumbnail || data.cover_image || '';
@@ -4292,21 +4970,28 @@ async function saveReel() {
       }
     };
     
-    const cta = {
-      verbal: document.getElementById('cta-verbal')?.value || '',
-      visual: document.getElementById('cta-visual')?.value || '',
-      kw: document.getElementById('cta-kw')?.value || '',
-      tipo: document.getElementById('cta-tipo')?.value || 'Implícito',
-      friccion: document.getElementById('cta-friccion')?.value || 'Baja',
-      lead_magnet_nombre: document.getElementById('cta-lm-nombre')?.value || '',
-      lead_magnet_url: document.getElementById('cta-lm-url')?.value || '',
-      manychat_conectado: document.getElementById('cta-manychat')?.checked || false
+    const readCtaSet = (prefix) => ({
+      subtipo: document.getElementById(`${prefix}-subtipo`)?.textContent.trim() || '',
+      verbal: document.getElementById(`${prefix}-verbal`)?.value || '',
+      visual: document.getElementById(`${prefix}-visual`)?.value || '',
+      kw: document.getElementById(`${prefix}-kw`)?.value || '',
+      tipo: document.getElementById(`${prefix}-tipo`)?.value || 'Implícito',
+      friccion: document.getElementById(`${prefix}-friccion`)?.value || 'Baja',
+      lead_magnet_nombre: document.getElementById(`${prefix}-lm-nombre`)?.value || '',
+      lead_magnet_url: document.getElementById(`${prefix}-lm-url`)?.value || '',
+      manychat_conectado: document.getElementById(`${prefix}-manychat`)?.checked || false
+    });
+    const ctas = {
+      cta_a: readCtaSet('ca'),
+      cta_b: readCtaSet('cb'),
+      cta_c: readCtaSet('cc')
     };
+    const cta = ctas.cta_a;
     
     const lead_magnet = {
-      nombre: document.getElementById('cta-lm-nombre')?.value || '',
-      url: document.getElementById('cta-lm-url')?.value || '',
-      manychat_conectado: document.getElementById('cta-manychat')?.checked || false
+      nombre: cta.lead_magnet_nombre || '',
+      url: cta.lead_magnet_url || '',
+      manychat_conectado: cta.manychat_conectado || false
     };
     
     const brief = {
@@ -4432,12 +5117,14 @@ async function saveReel() {
       copy,
       hashtags,
       hooks,
+      ctas,
       cta,
       lead_magnet,
       brief,
       references,
       guion,
-      tasks_states
+      tasks_states,
+      jornada_asignada: window.currentJornadaAsignada || (window.loadedRawContentData && window.loadedRawContentData.jornada_asignada) || null
     };
     
     const row = {
@@ -5224,17 +5911,24 @@ function generateCurrentReelJSON() {
     }
   };
 
-  // CTA
-  const cta = {
-    verbal: s('cta-verbal')?.value.trim() || '',
-    visual: s('cta-visual')?.value.trim() || '',
-    kw: s('cta-kw')?.value.trim() || '',
-    tipo: s('cta-tipo')?.value || 'Implícito',
-    friccion: s('cta-friccion')?.value || 'Baja',
-    lead_magnet_nombre: s('cta-lm-nombre')?.value.trim() || '',
-    lead_magnet_url: s('cta-lm-url')?.value.trim() || '',
-    manychat_conectado: Boolean(s('cta-manychat')?.checked)
+  // CTAs (3 opciones)
+  const readExportCta = (prefix) => ({
+    subtipo: s(`${prefix}-subtipo`)?.textContent.trim() || '',
+    verbal: s(`${prefix}-verbal`)?.value.trim() || '',
+    visual: s(`${prefix}-visual`)?.value.trim() || '',
+    kw: s(`${prefix}-kw`)?.value.trim() || '',
+    tipo: s(`${prefix}-tipo`)?.value || 'Implícito',
+    friccion: s(`${prefix}-friccion`)?.value || 'Baja',
+    lead_magnet_nombre: s(`${prefix}-lm-nombre`)?.value.trim() || '',
+    lead_magnet_url: s(`${prefix}-lm-url`)?.value.trim() || '',
+    manychat_conectado: Boolean(s(`${prefix}-manychat`)?.checked)
+  });
+  const ctas = {
+    cta_a: readExportCta('ca'),
+    cta_b: readExportCta('cb'),
+    cta_c: readExportCta('cc')
   };
+  const cta = ctas.cta_a;
 
   // Guion
   const guion = [];
@@ -5292,6 +5986,7 @@ function generateCurrentReelJSON() {
     hashtags,
     copy,
     hooks,
+    ctas,
     cta,
     guion
   };
